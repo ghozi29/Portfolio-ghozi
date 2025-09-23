@@ -1172,6 +1172,13 @@ form .button-area {
   font-size: 1.5rem;
   animation: pound 0.35s infinite alternate;
 }
+
+.desc ul {
+    padding-left: 20px;
+    margin: 0;
+    list-style-type: disc;
+}
+
 @-webkit-keyframes pound {
   to {
     transform: scale(1.1);
