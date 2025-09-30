@@ -44,24 +44,22 @@
         </nav>
 </header>
 <!-- navbar ends -->
-<button onclick="toggleMusic()" style="position:fixed; bottom:20px; left:20px; z-index:9999;">
-  🎵 Play / Pause
-</button>
-
-<audio id="bg-music" loop>
+<audio id="bg-music" autoplay loop muted>
   <source src="./assets/music/Victory.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-  function toggleMusic() {
-    let audio = document.getElementById("bg-music");
-    if (audio.paused) {
+  const audio = document.getElementById("bg-music");
+
+  // begitu user klik halaman, unmute musik
+  document.addEventListener("click", () => {
+    if (audio.muted) {
+      audio.muted = false;
       audio.play();
-    } else {
-      audio.pause();
     }
-  }
+  });
 </script>
+
 
 
 <!-- hero section starts -->
