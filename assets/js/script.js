@@ -1,5 +1,5 @@
-import { readJson, renderProjects } from './project-cards.js?v=8';
-import { enableTilt } from './interactions.js?v=8';
+import { readJson, renderProjects } from './project-cards.js?v=9';
+import { enableTilt } from './interactions.js?v=9';
 
 const skillsContainer = document.querySelector('#skillsContainer');
 const skillFilters = document.querySelector('#skillFilters');
@@ -7,6 +7,7 @@ const skillFilterStatus = document.querySelector('#skillFilterStatus');
 const projectsContainer = document.querySelector('#work .box-container');
 const form = document.querySelector('#contact-form');
 const contactStatus = document.querySelector('#contact-status');
+const contactVisual = document.querySelector('.contact-visual');
 const music = document.querySelector('#bg-music');
 const musicToggle = document.querySelector('#music-toggle');
 
@@ -93,6 +94,22 @@ readJson('./skills.json')
 readJson('./projects/projects.json')
     .then(projects => renderProjects(projectsContainer, projects.filter(project => project.category !== 'android').slice(0, 6)))
     .catch(() => { projectsContainer.textContent = 'Projects are temporarily unavailable.'; });
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.target === contactVisual) {
+                contactVisual.toggleAttribute('data-visible', entry.isIntersecting);
+            } else {
+                document.body.classList.toggle('contact-in-view', entry.isIntersecting);
+            }
+        }
+    });
+    observer.observe(contactVisual);
+    observer.observe(contactVisual.parentElement);
+} else {
+    contactVisual.setAttribute('data-visible', '');
+}
 
 let emailLibrary;
 function loadEmailLibrary() {

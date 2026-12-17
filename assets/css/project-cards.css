@@ -19,7 +19,7 @@
 }
 
 .project-preview {
-  height: calc(100% - 6rem);
+  height: calc(100% - 5rem);
   overflow: hidden;
   border-radius: 0.5rem 0.5rem 0 0;
   background: #fff;
@@ -56,7 +56,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 6rem;
+  min-height: 5rem;
   padding: 0.7rem 1.2rem;
   background: #ffd900;
   list-style: none;
@@ -69,7 +69,7 @@
 
 .project-details summary::after {
   content: "+";
-  font-size: 2rem;
+  font-size: 1.8rem;
   line-height: 1;
 }
 
@@ -89,7 +89,7 @@
 }
 
 .project-details h3 {
-  font-size: clamp(1.6rem, 2vw, 1.85rem);
+  font-size: clamp(13px, 1.35vw, 15px);
   line-height: 1.25;
   text-transform: none;
   overflow-wrap: anywhere;
@@ -107,7 +107,7 @@
 }
 
 .project-description p {
-  font-size: 1.5rem;
+  font-size: clamp(13px, 1.25vw, 14px);
   line-height: 1.5;
   text-align: left;
   text-transform: none;
@@ -133,7 +133,7 @@
   border-radius: 0.5rem;
   color: #fff;
   background: #0c0c0c;
-  font-size: 1.4rem;
+  font-size: 13px;
 }
 
 .project-links a:hover {
