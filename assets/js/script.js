@@ -1,5 +1,5 @@
-import { readJson, renderProjects } from './project-cards.js?v=6';
-import { enableTilt } from './interactions.js?v=6';
+import { readJson, renderProjects } from './project-cards.js?v=7';
+import { enableTilt } from './interactions.js?v=7';
 
 const skillsContainer = document.querySelector('#skillsContainer');
 const projectsContainer = document.querySelector('#work .box-container');
@@ -53,7 +53,7 @@ readJson('./skills.json')
     .catch(() => { document.querySelector('#skills-status').textContent = 'Skills are temporarily unavailable.'; });
 
 readJson('./projects/projects.json')
-    .then(projects => renderProjects(projectsContainer, projects.slice(0, 10).filter(project => project.category !== 'android')))
+    .then(projects => renderProjects(projectsContainer, projects.filter(project => project.category !== 'android').slice(0, 6)))
     .catch(() => { projectsContainer.textContent = 'Projects are temporarily unavailable.'; });
 
 let emailLibrary;

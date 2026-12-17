@@ -84,7 +84,7 @@ document.addEventListener('pointermove', event => {
     ], { duration: 460, easing: 'ease-out' }).addEventListener('finish', () => star.remove(), { once: true });
 }, { passive: true });
 
-document.querySelectorAll('.experience .timeline .content, .education .box-container .box')
+document.querySelectorAll('.experience-card, .education .box-container .box')
     .forEach(card => enableTilt(card, card, 4));
 
 document.addEventListener('portfolio-motion-change', () => {
