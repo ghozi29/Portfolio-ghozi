@@ -7,10 +7,10 @@
     <meta name="keywords" content="Ghozi Yusuf Matdoan, portfolio, ghozi, Embeded System, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
     <meta name="description" content="Welcome to Ghozi Portfolio.  Embeded System, Internet of Things, Web Enthusiast" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css?v=8">
-    <link rel="stylesheet" href="./assets/css/project-cards.css">
-    <link rel="stylesheet" href="./assets/css/interactions.css?v=8">
-    <link rel="stylesheet" href="./assets/css/experience.css?v=8">
+    <link rel="stylesheet" href="./assets/css/style.css?v=9">
+    <link rel="stylesheet" href="./assets/css/project-cards.css?v=9">
+    <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
+    <link rel="stylesheet" href="./assets/css/experience.css?v=9">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Favicon -->
@@ -220,41 +220,42 @@
 
 <!-- contact section starts -->
 <section class="contact" id="contact">
-  
-  <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
+  <h2 class="heading"><i class="fas fa-headset" aria-hidden="true"></i> Get in <span>Touch</span></h2>
 
-  <div class="container">
-    <div class="content">
-      <div class="image-box">
-        <img src="./assets/images/contact1.png" loading="lazy" decoding="async" alt="">
+  <div class="contact-card">
+    <div class="contact-visual" aria-hidden="true">
+      <img src="./assets/images/contact-automation.webp" width="720" height="900"
+           loading="lazy" decoding="async" alt="">
+    </div>
+    <form id="contact-form" class="contact-form">
+      <div class="contact-fields">
+        <label class="contact-field">
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label class="contact-field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label class="contact-field contact-field-wide">
+          <span>Phone <small>(optional)</small></span>
+          <input type="tel" name="phone" autocomplete="tel">
+        </label>
+        <label class="contact-field contact-field-wide">
+          <span>Message</span>
+          <textarea name="message" rows="4" required></textarea>
+        </label>
       </div>
-    <form id="contact-form">
-      
-      <div class="form-group">
-        <div class="field">
-          <input type="text" name="name" placeholder="Name" required>
-          <i class='fas fa-user'></i>
-        </div>
-        <div class="field">
-          <input type="text" name="email" placeholder="Email" required>
-          <i class='fas fa-envelope'></i>
-        </div>
-        <div class="field">
-          <input type="text" name="phone" placeholder="Phone">
-          <i class='fas fa-phone-alt'></i>
-        </div>
-        <div class="message">
-        <textarea placeholder="Message" name="message" required></textarea>
-        <i class="fas fa-comment-dots"></i>
-        </div>
-        </div>
-      <div class="button-area">
-        <button type="submit">
-          Submit <i class="fa fa-paper-plane"></i></button>
+      <div class="contact-actions">
+        <button type="submit" class="contact-submit">
+          Send message <i class="fas fa-paper-plane" aria-hidden="true"></i>
+        </button>
+        <a href="https://wa.me/6285776254687" class="contact-whatsapp" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+        </a>
       </div>
       <p id="contact-status" role="status"></p>
     </form>
-  </div>
   </div>
 </section>
 <!-- contact section ends -->
@@ -313,8 +314,8 @@
 
 <script src="./assets/js/navigation.js" defer></script>
 <script src="./assets/js/particles.min.js" defer></script>
-<script type="module" src="./assets/js/app.js?v=8"></script>
-<script type="module" src="./assets/js/script.js?v=8"></script>
+<script type="module" src="./assets/js/app.js?v=9"></script>
+<script type="module" src="./assets/js/script.js?v=9"></script>
 
 </body>
 </html>

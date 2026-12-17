@@ -1,4 +1,4 @@
-import { isMotionEnabled } from './interactions.js?v=8';
+import { isMotionEnabled } from './interactions.js?v=9';
 
 if (typeof window.particlesJS === 'function') {
     particlesJS('particles-js', {
