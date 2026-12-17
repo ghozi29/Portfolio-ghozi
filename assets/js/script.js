@@ -7,10 +7,42 @@ const contactStatus = document.querySelector('#contact-status');
 const music = document.querySelector('#bg-music');
 const musicToggle = document.querySelector('#music-toggle');
 
+const canTilt = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+function enableTilt(element) {
+    element.addEventListener('pointermove', event => {
+        if (!canTilt.matches || event.pointerType !== 'mouse') return;
+
+        const bounds = element.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        element.style.setProperty('--tilt-x', `${-y * 18}deg`);
+        element.style.setProperty('--tilt-y', `${x * 18}deg`);
+    });
+    element.addEventListener('pointerleave', () => {
+        element.style.removeProperty('--tilt-x');
+        element.style.removeProperty('--tilt-y');
+    });
+}
+
 function renderSkills(skills) {
     const fragment = document.createDocumentFragment();
+    const lists = new Map();
 
-    for (const { name, icon } of skills) {
+    for (const { name, icon, category } of skills) {
+        if (!lists.has(category)) {
+            const group = document.createElement('div');
+            group.className = 'skill-group';
+            const heading = document.createElement('h3');
+            heading.textContent = category;
+            const list = document.createElement('ul');
+            list.className = 'skill-list';
+
+            group.append(heading, list);
+            fragment.append(group);
+            lists.set(category, list);
+        }
+
         const item = document.createElement('li');
         const image = document.createElement('img');
         image.width = 40;
@@ -24,18 +56,26 @@ function renderSkills(skills) {
         const label = document.createElement('span');
         label.textContent = name;
         item.append(image, label);
-        fragment.append(item);
+        lists.get(category).append(item);
     }
 
     skillsContainer.replaceChildren(fragment);
 }
+
+document.querySelectorAll('[data-tilt]').forEach(enableTilt);
 
 readJson('./skills.json')
     .then(renderSkills)
     .catch(() => { document.querySelector('#skills-status').textContent = 'Skills are temporarily unavailable.'; });
 
 readJson('./projects/projects.json')
-    .then(projects => renderProjects(projectsContainer, projects.slice(0, 10).filter(project => project.category !== 'android')))
+    .then(projects => {
+        renderProjects(projectsContainer, projects.slice(0, 10).filter(project => project.category !== 'android'));
+        for (const card of projectsContainer.querySelectorAll('.project-card')) {
+            card.setAttribute('data-tilt', '');
+            enableTilt(card);
+        }
+    })
     .catch(() => { projectsContainer.textContent = 'Projects are temporarily unavailable.'; });
 
 let emailLibrary;
