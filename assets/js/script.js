@@ -1,5 +1,5 @@
 import { readJson, renderProjects } from './project-cards.js?v=9';
-import { enableTilt } from './interactions.js?v=9';
+import { enableTilt, isMotionEnabled } from './interactions.js?v=9';
 
 const skillsContainer = document.querySelector('#skillsContainer');
 const skillFilters = document.querySelector('#skillFilters');
@@ -11,6 +11,57 @@ const contactVisual = document.querySelector('.contact-visual');
 const contactCard = contactVisual.closest('.contact-card');
 const music = document.querySelector('#bg-music');
 const musicToggle = document.querySelector('#music-toggle');
+
+function initializeAboutGallery(gallery) {
+    const stack = gallery.querySelector('.about-photo-stack');
+    const controls = gallery.querySelector('.about-photo-controls');
+    const photos = [...stack.querySelectorAll('.about-photo')];
+    const buttons = [...controls.querySelectorAll('button')];
+    let activeIndex = 0;
+    let inView = !('IntersectionObserver' in window);
+    let timer;
+
+    function showPhoto(index) {
+        activeIndex = index;
+        photos.forEach((photo, photoIndex) => {
+            const active = photoIndex === index;
+            photo.classList.toggle('is-active', active);
+            photo.setAttribute('aria-hidden', String(!active));
+            buttons[photoIndex].setAttribute('aria-pressed', String(active));
+        });
+    }
+
+    function scheduleNextPhoto() {
+        clearTimeout(timer);
+        if (!inView || document.hidden || !isMotionEnabled() || gallery.matches(':hover, :focus-within')) return;
+
+        timer = setTimeout(() => {
+            showPhoto((activeIndex + 1) % photos.length);
+            scheduleNextPhoto();
+        }, 5200);
+    }
+
+    buttons.forEach((button, index) => {
+        button.addEventListener('click', () => showPhoto(index));
+    });
+    controls.hidden = false;
+    enableTilt(gallery, stack, 5);
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            inView = entry.intersectionRatio >= 0.15;
+            scheduleNextPhoto();
+        }, { threshold: 0.15 }).observe(stack);
+    }
+    for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+        gallery.addEventListener(event, () => requestAnimationFrame(scheduleNextPhoto));
+    }
+    document.addEventListener('visibilitychange', scheduleNextPhoto);
+    document.addEventListener('portfolio-motion-change', scheduleNextPhoto);
+    scheduleNextPhoto();
+}
+
+initializeAboutGallery(document.querySelector('.about-gallery'));
 
 function renderSkills(skills) {
     const fragment = document.createDocumentFragment();

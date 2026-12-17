@@ -26,9 +26,7 @@ if (typeof window.particlesJS === 'function') {
 const particleCanvas = window.pJSDom?.at(-1)?.pJS;
 const hero = document.querySelector('#home');
 const typing = document.querySelector('#hero-typing');
-const remainder = document.querySelector('#hero-typing-remainder');
-const roles = Array.from(document.querySelectorAll('.hero-role-sizer .hero-role-title'),
-    label => label.textContent);
+const roles = ['Internet of Things Enthusiast', 'Automation Enthusiast'];
 
 let heroVisible = true;
 let role = 0;
@@ -40,7 +38,6 @@ function advanceText() {
     const text = roles[role];
     typedLength += deleting ? -1 : 1;
     typing.textContent = text.slice(0, typedLength);
-    remainder.textContent = text.slice(typedLength);
 
     let delay = deleting ? 30 : 55;
     if (typedLength === 0) {
@@ -77,7 +74,6 @@ function syncHeroMotion() {
             typedLength = roles[0].length;
             deleting = true;
             typing.textContent = roles[0];
-            remainder.textContent = '';
         }
     }
 }

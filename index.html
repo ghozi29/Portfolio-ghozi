@@ -7,11 +7,11 @@
     <meta name="keywords" content="Ghozi Yusuf Matdoan, portfolio, ghozi, Embeded System, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
     <meta name="description" content="Welcome to Ghozi Portfolio.  Embeded System, Internet of Things, Web Enthusiast" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/palette.css?v=11">
-    <link rel="stylesheet" href="./assets/css/style.css?v=11">
-    <link rel="stylesheet" href="./assets/css/project-cards.css?v=11">
+    <link rel="stylesheet" href="./assets/css/palette.css?v=13">
+    <link rel="stylesheet" href="./assets/css/style.css?v=13">
+    <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
-    <link rel="stylesheet" href="./assets/css/experience.css?v=11">
+    <link rel="stylesheet" href="./assets/css/experience.css?v=12">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Favicon -->
@@ -46,10 +46,9 @@
     <h2>Hi There,<br/> I'm Ghozi Yusuf<span> Matdoan</span></h2>
     <p class="hero-role">
       <span class="hero-role-accessible">I'm interested in the Internet of Things and automation.</span>
-      <span class="hero-role-visual" aria-hidden="true">
-        <span class="hero-role-sizer">I'm an <span class="hero-role-title">Internet of Things Enthusiast</span></span>
-        <span class="hero-role-sizer">I'm an <span class="hero-role-title">Automation Enthusiast</span></span>
-        <span class="hero-role-line">I'm an <span class="hero-role-title"><span id="hero-typing">Internet of Things Enthusiast</span><span id="hero-typing-remainder"></span></span></span>
+      <span class="hero-role-visual notranslate" translate="no" aria-hidden="true">
+        <span class="hero-role-prefix">I'm an</span>
+        <span id="hero-typing" class="hero-role-title">Internet of Things Enthusiast</span>
       </span>
     </p>
     <div class="hero-actions">
@@ -69,10 +68,10 @@
       </div>
     </div>
 <div class="image" data-tilt>
-    <img src="./assets/images/ghoziformal-420.webp"
-         srcset="./assets/images/ghoziformal-420.webp 420w, ./assets/images/ghoziformal-840.webp 840w"
+    <img src="./assets/images/ghozi-portrait-420.webp"
+         srcset="./assets/images/ghozi-portrait-420.webp 420w, ./assets/images/ghozi-portrait-840.webp 840w"
          sizes="(max-width: 850px) min(70vw, 260px), min(29vw, 420px)"
-         width="840" height="840" fetchpriority="high" alt="Ghozi Yusuf Matdoan">
+         width="840" height="1260" fetchpriority="high" alt="Formal portrait of Ghozi Yusuf Matdoan">
 </div>
 </section>
 <!-- hero section ends -->
@@ -84,12 +83,23 @@
     
     <div class="row">
 
-    <div class="image" data-tilt>
-        <img src="./assets/images/ghozisamping.jpg" loading="lazy" decoding="async" alt="Ghozi Yusuf Matdoan">
+    <div class="about-gallery" aria-label="Photos of Ghozi">
+        <div class="about-photo-stack" id="about-photos">
+            <figure class="about-photo is-active">
+              <img src="./assets/images/ghozi-about-graduation.webp" width="600" height="800" loading="lazy" decoding="async" alt="Ghozi Yusuf Matdoan in his graduation attire">
+            </figure>
+            <figure class="about-photo" aria-hidden="true">
+              <img src="./assets/images/ghozi-about-traditional.webp" width="600" height="771" loading="lazy" decoding="async" alt="Ghozi Yusuf Matdoan in traditional attire">
+            </figure>
+        </div>
+        <div class="about-photo-controls" role="group" aria-label="Select a photo" hidden>
+            <button type="button" aria-pressed="true" aria-controls="about-photos" aria-label="Show photo 1"></button>
+            <button type="button" aria-pressed="false" aria-controls="about-photos" aria-label="Show photo 2"></button>
+        </div>
     </div>
     <div class="content">
         <h3>I'm Ghozi</h3>
-        <span class="tag">Maintenance &amp; Engineering Supervisor</span>
+        <span class="tag">Electrical Engineer</span>
 
         <p>I work as a Maintenance &amp; Engineering Supervisor in the pharmaceutical industry. I hold a bachelor's degree in Electrical Engineering with a concentration in Instrumentation and Control. I oversee maintenance for production machinery and utility systems, coordinate foremen and technicians, prepare technical documentation, and report directly to my manager.</p>
 
@@ -249,7 +259,7 @@
         </label>
         <label class="contact-field contact-field-wide">
           <span>Message</span>
-          <textarea name="message" rows="4" required></textarea>
+          <textarea name="message" rows="3" required></textarea>
         </label>
       </div>
       <div class="contact-actions">
@@ -320,8 +330,8 @@
 
 <script src="./assets/js/navigation.js" defer></script>
 <script src="./assets/js/particles.min.js" defer></script>
-<script type="module" src="./assets/js/app.js?v=11"></script>
-<script type="module" src="./assets/js/script.js?v=10"></script>
+<script type="module" src="./assets/js/app.js?v=12"></script>
+<script type="module" src="./assets/js/script.js?v=12"></script>
 
 </body>
 </html>
