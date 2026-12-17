@@ -8,12 +8,12 @@
   text-decoration: none;
   outline: none; border: none;
   text-transform:capitalize;
-  transition: all .2s linear;
 }
 html{
   font-size: 62.5%;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
 }
 body{
   background: #f7f7f7;
@@ -111,7 +111,7 @@ header .navbar ul li a:hover{
   color: rgb(24, 2, 63);
   display: none;
 }
-@media(max-width:768px){
+@media(max-width:900px){
   #menu{
       display: block;
   }
@@ -467,3 +467,41 @@ header .navbar ul li a:hover{
   top: calc(100% - 12rem);
 }
 /* scroll top ends */
+
+#menu {
+  background: transparent;
+  min-width: 44px;
+  min-height: 44px;
+  line-height: 1;
+}
+#menu::before {
+  content: "☰";
+}
+#menu[aria-expanded="true"]::before {
+  content: "×";
+}
+#menu:focus-visible,
+header .navbar a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  header .navbar {
+    visibility: hidden;
+    height: calc(100dvh - 6.5rem);
+    overflow-y: auto;
+  }
+  header .navbar.nav-toggle {
+    visibility: visible;
+  }
+  header .navbar ul li {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

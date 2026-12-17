@@ -1,0 +1,91 @@
+.work .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: clamp(1.4rem, 2vw, 2.4rem);
+  max-width: 120rem;
+  margin: 2.4rem auto;
+  color: #fff;
+  font-size: 1.6rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+  color: #111436;
+  box-shadow: 0 0.5rem 1.6rem rgb(0 0 0 / 22%);
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #e9eaf3;
+}
+
+.project-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.6rem;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.project-details h3,
+.project-details p {
+  text-transform: none;
+}
+
+.project-details h3 {
+  font-size: clamp(1.7rem, 2vw, 2rem);
+  line-height: 1.3;
+}
+
+.project-details p {
+  flex: 1;
+  color: #353952;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.project-links:empty {
+  display: none;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.5rem;
+  color: #fff;
+  background: #211055;
+  font-size: 1.4rem;
+}
+
+.project-links a:hover {
+  background: #4800ad;
+}
+
+.project-links a:focus-visible {
+  outline: 2px solid #4800ad;
+  outline-offset: 3px;
+}

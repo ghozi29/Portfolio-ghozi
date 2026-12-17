@@ -8,30 +8,22 @@
     <meta name="description" content="Welcome to Ghozi Portfolio.  Embeded System, Internet of Things, Web Enthusiast" />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/project-cards.css">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Favicon -->
-    <link id='favicon' rel="shortcut icon" href="./assets/images/ghoziformal.png" type="image/x-png">
+    <link rel="icon" href="./assets/images/favhand.png" type="image/png">
     <title>Portfolio | Ghozi Yusuf Matdoan</title>
-    <script type="module">
-      import { fairyDustCursor } from "https://unpkg.com/cursor-effects@latest/dist/esm.js";
-      //new cursoreffects.springyEmojiCursor({ emoji: "🤷‍♂️" });
-      new fairyDustCursor();
-    </script>
 </head>
-<body oncontextmenu="return false">
-
-<!-- pre loader -->
-<!-- <div class="loader-container">
-  <img draggable="false" src="./assets/images/preloader.gif" alt="">
-</div> -->
+<body>
 
 <!-- navbar starts -->
 <header>
-        <a href="/" class="logo"><i class="fab fa-node-js"></i> Ghozi</a>
+        <a href="./" class="logo"><i class="fab fa-node-js"></i> Ghozi</a>
 
-        <div id="menu" class="fas fa-bars"></div>
-        <nav class="navbar">
+        <button type="button" id="menu" aria-label="Open navigation"
+                aria-controls="main-nav" aria-expanded="false"></button>
+        <nav class="navbar" id="main-nav" aria-label="Main navigation">
             <ul>
             <li><a class="active" href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -44,33 +36,11 @@
         </nav>
 </header>
 <!-- navbar ends -->
-<audio id="bg-music" autoplay loop muted>
-  <source src="./assets/music/Victory.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-  const audio = document.getElementById("bg-music");
-
-  // begitu user klik halaman, unmute musik
-  document.addEventListener("click", () => {
-    if (audio.muted) {
-      audio.muted = false;
-      audio.play();
-    }
-  });
-</script>
-
-
-
-
-
 <!-- hero section starts -->
 <section class="home" id="home">
-    <div id="particles-js"></div>
-
     <div class="content">
     <h2>Hi There,<br/> I'm Ghozi Yusuf<span> Matdoan</span></h2>
-    <p>I'm into <span class="typing-text"></span></p>
+    <p>Automation Engineer · IoT Developer</p>
     <a href="#about" class="btn"><span>About Me</span>
       <i class="fas fa-arrow-circle-down"></i>
     </a>
@@ -85,7 +55,10 @@
       </div>
     </div>
 <div class="image">
-    <img draggable="false" class="tilt" src="./assets/images/ghoziformal.png" alt="">
+    <img src="./assets/images/ghoziformal-420.webp"
+         srcset="./assets/images/ghoziformal-420.webp 420w, ./assets/images/ghoziformal-840.webp 840w"
+         sizes="(max-width: 450px) 70vw, (max-width: 960px) 55vw, 30vw"
+         width="840" height="840" fetchpriority="high" alt="Ghozi Yusuf Matdoan">
 </div>
 </section>
 <!-- hero section ends -->
@@ -98,13 +71,13 @@
     <div class="row">
 
     <div class="image">
-        <img draggable="false" class="tilt" src="./assets/images/ghozisamping.jpg" alt="">
+        <img src="./assets/images/ghozisamping.jpg" loading="lazy" decoding="async" alt="Ghozi Yusuf Matdoan">
     </div>
     <div class="content">
-        <h3>I'am Ghozi</h3>
+        <h3>I'm Ghozi</h3>
         <span class="tag">Automation Engineer</span>
         
-        <p>My name is Ghozi Yusuf Matdoan, a Bachelor of Electrical Engineering with a concentration in Instrumentation and Control. I am currently working in the fastener manufacturing industry as an Electrical Maintenance Engineer. My responsibilities include maintenance, development, and troubleshooting of industrial machines that utilize PLC-based systems, inverters, and high-voltage electrical panels.
+        <p>My name is Ghozi Yusuf Matdoan, a Bachelor of Electrical Engineering with a concentration in Instrumentation and Control. I have worked at PT Catur Dakwah Crane Farmasi since December 2025. My previous experience in fastener manufacturing includes maintaining, developing, and troubleshooting industrial machines with PLC-based systems, inverters, and high-voltage electrical panels.
 
 I have expertise in using and programming PLCs, configuring inverters, and developing IoT-based systems. In addition, I have experience in PCB fabrication, electrical panel assembly, designing low-voltage electronic circuits, and I am proficient in reading and interpreting electrical schematics.</p>
         
@@ -135,18 +108,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
     <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
 
-    <div class="container">
-          <div class="row" id="skillsContainer">
-
-            <!-- <div class="bar">
-              <div class="info">
-                <img src="https://img.icons8.com/color/48/000000/adobe-xd.png"/>
-                <span>AdobeXD</span>
-              </div>
-            </div> -->
-
-      </div>
-</div>
+    <div class="skills-groups" id="skillsContainer"></div>
 </section>
 <!-- skills section ends -->
 
@@ -162,7 +124,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
     <div class="box">
         <div class="image">
-        <img draggable="false" src="./assets/images/educat/universitas.png" alt="">
+        <img src="./assets/images/educat/universitas.png" loading="lazy" decoding="async" alt="">
         </div>
         <div class="content">
         <h3>Electrical Engineering</h3>
@@ -173,7 +135,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
     <div class="box">
       <div class="image">
-      <img draggable="false" src="./assets/images/educat/sekolah.png" alt="">
+      <img src="./assets/images/educat/sekolah.png" loading="lazy" decoding="async" alt="">
       </div>
       <div class="content">
       <h3>MIPA (Math & Science)</h3>
@@ -192,28 +154,10 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
   <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
 
-  <div class="box-container">
-
-    <!-- <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/portfolio1.PNG" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Portfolio Website</h3>
-        </div>
-        <div class="desc">
-          <p>Personal portfolio website. Don't need much info about it, just scroll down. You're here only!</p>
-          <div class="btns">
-            <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div> -->
-
-</div>
+  <div class="box-container"></div>
 
 <div class="viewall">
-  <a href="/projects/index.html" class="btn"><span>View All</span>
+  <a href="./projects/" class="btn"><span>View All</span>
     <i class="fas fa-arrow-right"></i>
 </a>
 </div>
@@ -227,19 +171,30 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
   <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
 
   <div class="timeline">
-      
-<div class="container right">
+    <div class="container right">
       <div class="content">
         <div class="tag">
-          <h2>PT.Camar Fastener Indonesia</h2>
+          <h2>PT Catur Dakwah Crane Farmasi</h2>
         </div>
         <div class="desc">
-            <h3>Electrical Maintenance Specialist with hands-on experience in Hydraulic, Pneumatic, PLC, Inverter, and Motor Systems.</h3>
-            <p>Maret 2025 - Now</p>
+          <p><time datetime="2025-12">December 2025</time> – Present</p>
         </div>
       </div>
     </div>
-      <div class="container left">
+
+      
+<div class="container left">
+      <div class="content">
+        <div class="tag">
+          <h2>PT Camar Fastener Indonesia</h2>
+        </div>
+        <div class="desc">
+            <h3>Electrical Maintenance Specialist with hands-on experience in Hydraulic, Pneumatic, PLC, Inverter, and Motor Systems.</h3>
+            <p>Started March 2025</p>
+        </div>
+      </div>
+    </div>
+      <div class="container right">
       <div class="content">
         <div class="tag">
           <h2>Electrical Freelancer</h2>
@@ -259,7 +214,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 </div>
       </div>
     </div>
-            <div class="container right">
+            <div class="container left">
       <div class="content">
         <div class="tag">
           <h2>Competency Training-BBPVP Serang</h2>
@@ -271,7 +226,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
       </div>
     </div>
       
-    <div class="container left">
+    <div class="container right">
       <div class="content">
         <div class="tag">
           <h2>Internship-PT. Origin Wiracipta Lestari</h2>
@@ -283,7 +238,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
       </div>
     </div>
 
-    <div class="container right">
+    <div class="container left">
       <div class="content">
         <div class="tag">
           <h2>Laboratory Assistent-UNTIRTA</h2>
@@ -295,7 +250,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
       </div>
     </div>
 
-    <div class="container left">
+    <div class="container right">
       <div class="content">
         <div class="tag">
           <h2>Teaching Assistant</h2>
@@ -307,7 +262,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
       </div>
     </div>
 
-    <div class="container right">
+    <div class="container left">
         <div class="content">
           <div class="tag">
             <h2>Service Handphone Specialist</h2>
@@ -319,7 +274,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
         </div>
       </div>
 
-   <div class="container left">
+   <div class="container right">
       <div class="content">
         <div class="tag">
           <h2> Teach Robotic(SMAN 2 Krakatau Steel)</h2>
@@ -331,7 +286,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
       </div>
     </div>
 
-    <div class="container right">
+    <div class="container left">
       <div class="content">
         <div class="tag">
           <h2>Untirta Robotic Club (URC)</h2>
@@ -343,7 +298,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
       </div>
     </div>
 
-    <div class="container left">
+    <div class="container right">
       <div class="content">
         <div class="tag">
           <h2>Internship-PT. Orbit Academy Ventura</h2>
@@ -355,7 +310,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
       </div>
     </div>
 
-    <div class="container right">
+    <div class="container left">
       <div class="content">
         <div class="tag">
           <h2>Internship- Artificial IntelleganceI, Funtional Device, Photovoltaic Laboratory</h2>
@@ -370,7 +325,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
     </div>
 
   <div class="morebtn">
-    <a href="/experience/index.html" class="btn"><span>View All</span>
+    <a href="./experience/" class="btn"><span>View All</span>
       <i class="fas fa-arrow-right"></i>
   </a>
   </div>
@@ -388,7 +343,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
   <div class="container">
     <div class="content">
       <div class="image-box">
-        <img draggable="false" src="./assets/images/contact1.png" alt="">
+        <img src="./assets/images/contact1.png" loading="lazy" decoding="async" alt="">
       </div>
     <form id="contact-form">
       
@@ -414,6 +369,7 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
         <button type="submit">
           Submit <i class="fa fa-paper-plane"></i></button>
       </div>
+      <p id="contact-status" role="status"></p>
     </form>
   </div>
   </div>
@@ -428,7 +384,9 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
       <div class="box">
           <h3>Ghozi Portfolio</h3>
-          <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br/> <br/> Keep Rising 🚀. Connect with me over live chat!</p>
+          <p>Thank you for visiting my personal portfolio website. Connect with me on social media or WhatsApp.</p>
+          <button type="button" id="music-toggle" aria-controls="bg-music">Play background music</button>
+          <audio id="bg-music" preload="none" loop src="./assets/music/Victory.mp3"></audio>
       </div>
 
       <div class="box">
@@ -462,45 +420,16 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 </section>
 <!-- footer section ends -->
 
+<a class="whatsapp-link" href="https://wa.me/6285776254687" aria-label="Chat on WhatsApp"
+   target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+
 <!-- scroll top btn -->
-<a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
+<a href="#home" aria-label="Back to top" class="fas fa-angle-up" id="scroll-top"></a>
 <!-- scroll back to top -->
 
 
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
-<!-- jquery cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- typed.js cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.5/typed.min.js" integrity="sha512-1KbKusm/hAtkX5FScVR5G36wodIMnVd/aP04af06iyQTkD17szAMGNmxfNH+tEuFp3Og/P5G32L1qEC47CZbUQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- particle.js links -->
-<script src="./assets/js/particles.min.js"></script>
-<script src="./assets/js/app.js"></script>
-
-<!-- vanilla tilt.js links -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- scroll reveal anim -->
-<script src="https://unpkg.com/scrollreveal"></script>
-
-<script async src='https://d2mpatx37cqexb.cloudfront.net/delightchat-whatsapp-widget/embeds/embed.min.js'></script>
-        <script>
-          var wa_btnSetting = {"btnColor":"#16BE45","ctaText":"WhatsApp Us","cornerRadius":40,"marginBottom":20,"marginLeft":20,"marginRight":20,"btnPosition":"right","whatsAppNumber":"6285776254687","welcomeMessage":"Selamat Siang Bapak Ghozi Yusuf Matdoan","zIndex":999999,"btnColorScheme":"light"};
-          window.onload = () => {
-            _waEmbed(wa_btnSetting);
-          };
-        </script>
-      
-<script
-      type="text/javascript"
-      src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"
-    ></script>
-
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
-
-<script src="./assets/js/script.js"></script>
-
+<script src="./assets/js/navigation.js" defer></script>
+<script type="module" src="./assets/js/script.js"></script>
 
 </body>
 </html>
