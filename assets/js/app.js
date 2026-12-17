@@ -1,9 +1,30 @@
-import { isMotionEnabled } from './interactions.js?v=7';
+import { isMotionEnabled } from './interactions.js?v=8';
 
-import { createCircuitBackdrop } from './circuit-backdrop.js';
+if (typeof window.particlesJS === 'function') {
+    particlesJS('particles-js', {
+        particles: {
+            number: { value: window.innerWidth <= 850 ? 30 : 52, density: { enable: false } },
+            color: { value: '#42206c' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.6 },
+            size: { value: 4, random: true },
+            line_linked: { enable: true, distance: 145, color: '#5d377f', opacity: 0.45, width: 1 },
+            move: { enable: false, speed: 3.6 },
+        },
+        interactivity: {
+            events: {
+                onhover: { enable: window.matchMedia('(any-hover: hover)').matches, mode: 'repulse' },
+                onclick: { enable: false },
+                resize: true,
+            },
+            modes: { repulse: { distance: 95 } },
+        },
+        retina_detect: true,
+    });
+}
 
+const particleCanvas = window.pJSDom?.at(-1)?.pJS;
 const hero = document.querySelector('#home');
-const runBackdrop = createCircuitBackdrop(hero.querySelector('.hero-circuit'));
 const typing = document.querySelector('#hero-typing');
 const roles = [
     typing.textContent,
@@ -38,7 +59,15 @@ function advanceText() {
 function syncHeroMotion() {
     const animate = heroVisible && !document.hidden && isMotionEnabled();
 
-    runBackdrop(animate);
+    if (particleCanvas && particleCanvas.particles.move.enable !== animate) {
+        particleCanvas.particles.move.enable = animate;
+        if (animate) {
+            particleCanvas.fn.vendors.draw();
+        } else {
+            cancelAnimationFrame(particleCanvas.fn.drawAnimFrame);
+        }
+    }
+
     typing.classList.toggle('is-typing', animate);
     if (animate) {
         typingTimer ??= setTimeout(advanceText, 1700);
