@@ -7,10 +7,10 @@
     <meta name="keywords" content="Ghozi Yusuf Matdoan, portfolio, ghozi, Embeded System, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
     <meta name="description" content="Welcome to Ghozi Portfolio.  Embeded System, Internet of Things, Web Enthusiast" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css?v=7">
+    <link rel="stylesheet" href="./assets/css/style.css?v=8">
     <link rel="stylesheet" href="./assets/css/project-cards.css">
-    <link rel="stylesheet" href="./assets/css/interactions.css?v=7">
-    <link rel="stylesheet" href="./assets/css/experience.css?v=7">
+    <link rel="stylesheet" href="./assets/css/interactions.css?v=8">
+    <link rel="stylesheet" href="./assets/css/experience.css?v=8">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Favicon -->
@@ -40,7 +40,7 @@
 <!-- navbar ends -->
 <!-- hero section starts -->
 <section class="home" id="home">
-    <canvas class="hero-circuit" aria-hidden="true"></canvas>
+    <div id="particles-js" aria-hidden="true"></div>
     <div class="content">
     <h2>Hi There,<br/> I'm Ghozi Yusuf<span> Matdoan</span></h2>
     <p class="hero-role">
@@ -84,12 +84,12 @@
     </div>
     <div class="content">
         <h3>I'm Ghozi</h3>
-        <span class="tag">Automation Engineer</span>
-        
-        <p>My name is Ghozi Yusuf Matdoan, a Bachelor of Electrical Engineering with a concentration in Instrumentation and Control. I have worked at PT Catur Dakwah Crane Farmasi since December 2025. My previous experience in fastener manufacturing includes maintaining, developing, and troubleshooting industrial machines with PLC-based systems, inverters, and high-voltage electrical panels.
+        <span class="tag">Maintenance &amp; Engineering Supervisor</span>
 
-I have expertise in using and programming PLCs, configuring inverters, and developing IoT-based systems. In addition, I have experience in PCB fabrication, electrical panel assembly, designing low-voltage electronic circuits, and I am proficient in reading and interpreting electrical schematics.</p>
-        
+        <p>I work as a Maintenance &amp; Engineering Supervisor in the pharmaceutical industry. I hold a bachelor's degree in Electrical Engineering with a concentration in Instrumentation and Control. I oversee maintenance for production machinery and utility systems, coordinate foremen and technicians, prepare technical documentation, and report directly to my manager.</p>
+
+        <p>Alongside team leadership and operations management, my technical expertise includes PLC programming, inverter configuration, IoT development, web development, and machine learning. I also design low-voltage electronic systems and printed circuit boards and analyze electrical schematics.</p>
+
         <div class="box-container">
             <!-- <div class="box">
               <p><span> age: </span> 20</p>
@@ -117,7 +117,9 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
     <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
 
+    <div class="skill-filters" id="skillFilters" role="group" aria-label="Filter skills by category" hidden></div>
     <div class="skills-groups" id="skillsContainer"></div>
+    <p class="skill-filter-status" id="skillFilterStatus" role="status"></p>
     <p id="skills-status" role="status"></p>
 </section>
 <!-- skills section ends -->
@@ -310,8 +312,9 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
 
 <script src="./assets/js/navigation.js" defer></script>
-<script type="module" src="./assets/js/app.js?v=7"></script>
-<script type="module" src="./assets/js/script.js?v=7"></script>
+<script src="./assets/js/particles.min.js" defer></script>
+<script type="module" src="./assets/js/app.js?v=8"></script>
+<script type="module" src="./assets/js/script.js?v=8"></script>
 
 </body>
 </html>

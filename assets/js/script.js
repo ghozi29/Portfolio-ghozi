@@ -1,7 +1,9 @@
-import { readJson, renderProjects } from './project-cards.js?v=7';
-import { enableTilt } from './interactions.js?v=7';
+import { readJson, renderProjects } from './project-cards.js?v=8';
+import { enableTilt } from './interactions.js?v=8';
 
 const skillsContainer = document.querySelector('#skillsContainer');
+const skillFilters = document.querySelector('#skillFilters');
+const skillFilterStatus = document.querySelector('#skillFilterStatus');
 const projectsContainer = document.querySelector('#work .box-container');
 const form = document.querySelector('#contact-form');
 const contactStatus = document.querySelector('#contact-status');
@@ -16,6 +18,7 @@ function renderSkills(skills) {
         if (!lists.has(category)) {
             const group = document.createElement('div');
             group.className = 'skill-group';
+            group.dataset.skillCategory = category;
             const heading = document.createElement('h3');
             heading.textContent = category;
             const list = document.createElement('ul');
@@ -44,7 +47,42 @@ function renderSkills(skills) {
     }
 
     skillsContainer.replaceChildren(fragment);
+    renderSkillFilters(lists.keys());
 }
+
+function renderSkillFilters(categories) {
+    const filterItems = [['All skills', ''], ...Array.from(categories, category => [category, category])];
+    skillFilters.replaceChildren(...filterItems.map(([label, category]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'skill-filter';
+        button.dataset.category = category;
+        button.textContent = label;
+        button.setAttribute('aria-controls', 'skillsContainer');
+        button.setAttribute('aria-pressed', String(!category));
+        return button;
+    }));
+    skillFilters.hidden = false;
+}
+
+skillFilters.addEventListener('click', event => {
+    const selected = event.target.closest('.skill-filter');
+    if (!selected) return;
+    const category = selected.dataset.category;
+
+    for (const button of skillFilters.querySelectorAll('.skill-filter')) {
+        button.setAttribute('aria-pressed', String(button === selected));
+    }
+
+    let visibleCount = 0;
+    for (const group of skillsContainer.querySelectorAll('.skill-group')) {
+        group.hidden = Boolean(category) && group.dataset.skillCategory !== category;
+        if (!group.hidden) visibleCount += group.querySelectorAll('.skill-list > li').length;
+    }
+    skillFilterStatus.textContent = category
+        ? `${visibleCount} skills in ${category}.`
+        : `Showing all ${visibleCount} skills.`;
+});
 
 document.querySelectorAll('[data-tilt]').forEach(photo => enableTilt(photo, photo.querySelector('img'), 15));
 
