@@ -7,9 +7,9 @@
     <meta name="keywords" content="Ghozi Yusuf Matdoan, portfolio, ghozi, Embeded System, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
     <meta name="description" content="Welcome to Ghozi Portfolio.  Embeded System, Internet of Things, Web Enthusiast" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/style.css?v=6">
     <link rel="stylesheet" href="./assets/css/project-cards.css">
-    <link rel="stylesheet" href="./assets/css/interactions.css">
+    <link rel="stylesheet" href="./assets/css/interactions.css?v=6">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Favicon -->
@@ -46,9 +46,12 @@
       <span class="hero-role-accessible">I'm into automation engineering, IoT, Android repair, web development, and machine learning.</span>
       <span class="hero-role-visual" aria-hidden="true">I'm into <span id="hero-typing">Automation Engineering &amp; IoT</span></span>
     </p>
-    <a href="#about" class="btn"><span>About Me</span>
-      <i class="fas fa-arrow-circle-down"></i>
-    </a>
+    <div class="hero-actions">
+      <a href="#about" class="btn"><span>About Me</span>
+        <i class="fas fa-arrow-circle-down" aria-hidden="true"></i>
+      </a>
+      <button type="button" class="motion-toggle" id="motion-toggle" hidden>Pause animations</button>
+    </div>
     <div class="socials">
         <ul class="social-icons">
           <li><a class="linkedin" aria-label="LinkedIn" href="https://linkedin.com/in/ghozi-yusuf-matdoan" target="_blank"><i class="fab fa-linkedin"></i></a></li> 
@@ -303,8 +306,8 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
 <script src="./assets/js/navigation.js" defer></script>
 <script src="./assets/js/particles.min.js" defer></script>
-<script src="./assets/js/app.js" defer></script>
-<script type="module" src="./assets/js/script.js"></script>
+<script type="module" src="./assets/js/app.js?v=6"></script>
+<script type="module" src="./assets/js/script.js?v=6"></script>
 
 </body>
 </html>

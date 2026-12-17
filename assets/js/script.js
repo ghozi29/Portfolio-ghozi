@@ -1,5 +1,5 @@
-import { readJson, renderProjects } from './project-cards.js';
-import { enableTilt } from './interactions.js';
+import { readJson, renderProjects } from './project-cards.js?v=6';
+import { enableTilt } from './interactions.js?v=6';
 
 const skillsContainer = document.querySelector('#skillsContainer');
 const projectsContainer = document.querySelector('#work .box-container');
@@ -39,14 +39,14 @@ function renderSkills(skills) {
         const label = document.createElement('span');
         label.textContent = name;
         item.append(image, label);
-        enableTilt(item, item, 5);
+        enableTilt(item, item, 7);
         lists.get(category).append(item);
     }
 
     skillsContainer.replaceChildren(fragment);
 }
 
-document.querySelectorAll('[data-tilt]').forEach(photo => enableTilt(photo, photo.querySelector('img')));
+document.querySelectorAll('[data-tilt]').forEach(photo => enableTilt(photo, photo.querySelector('img'), 15));
 
 readJson('./skills.json')
     .then(renderSkills)
