@@ -548,7 +548,7 @@ html[data-motion="on"] .about-photo.is-rotating-back {
 .skills {
   min-height: 0;
   padding-bottom: 3rem;
-  background: #7045ac;
+  background: linear-gradient(to bottom, #57059e, #4a00e0);
 }
 .skills .heading {
   color: var(--portfolio-white);
