@@ -796,27 +796,41 @@ html[data-motion="on"] .skill-list li:active img {
 
 /* contact section starts */
 .contact {
-  background: #f1edf9;
+  background: radial-gradient(ellipse at 18% 15%, #214b58, transparent 58%), #102b3b;
 }
 
 .contact-card {
   display: grid;
-  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-  max-width: 105rem;
-  margin: 2.4rem auto 0;
-  overflow: hidden;
-  border: 1px solid #ded6eb;
-  border-radius: 1.5rem;
-  background: #fff;
-  box-shadow: 0 10px 28px rgb(40 14 76 / 9%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2.3rem, 4vw, 5.6rem);
+  max-width: 110rem;
+  margin-inline: auto;
+}
+
+.contact .heading {
+  color: #fff;
+  font-size: clamp(3rem, 4.4vw, 5.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-align: left;
+  text-transform: none;
+}
+
+.contact .heading span {
+  color: #ffcf78;
 }
 
 .contact-visual {
   position: relative;
   isolation: isolate;
-  min-height: 39rem;
+  aspect-ratio: 4 / 3;
+  margin-top: 1.7rem;
   overflow: hidden;
-  background: #221434;
+  border: 1px solid rgb(198 241 242 / 27%);
+  border-radius: 1.35rem;
+  background: #0b2535;
+  box-shadow: 0 14px 36px rgb(3 12 23 / 22%);
 }
 
 .contact-visual img {
@@ -827,36 +841,41 @@ html[data-motion="on"] .skill-list li:active img {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transform-origin: 45% 24%;
 }
 
 .contact-visual::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(112deg, transparent 28%, rgb(205 157 255 / 29%) 47%, transparent 66%);
+  background: radial-gradient(ellipse at 74% 37%, rgb(255 188 77 / 30%), transparent 53%);
+  mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
   content: "";
 }
 
 html[data-motion="on"] .contact-visual[data-visible] img {
-  animation: contact-image-drift 7s ease-in-out infinite alternate;
+  animation: contact-image-drift 6s ease-in-out infinite alternate;
 }
 html[data-motion="on"] .contact-visual[data-visible]::after {
-  animation: contact-light-sweep 5.2s ease-in-out infinite;
+  animation: contact-panel-glow 4s ease-in-out infinite;
 }
 @keyframes contact-image-drift {
   from { transform: scale(1.015) translateY(0); }
-  to { transform: scale(1.055) translateY(-1%); }
+  to { transform: scale(1.065) translateY(0.5%); }
 }
-@keyframes contact-light-sweep {
-  0%, 16% { transform: translateX(-65%); opacity: 0; }
-  42% { opacity: 0.85; }
-  72%, 100% { transform: translateX(65%); opacity: 0; }
+@keyframes contact-panel-glow {
+  0%, 100% { opacity: 0.14; }
+  48% { opacity: 0.75; }
 }
 
 .contact-form {
   min-width: 0;
   padding: clamp(1.7rem, 3.5vw, 3.5rem);
+  border: 1px solid #e0e8e8;
+  border-radius: 1.35rem;
+  background: #fffefa;
+  box-shadow: 0 14px 36px rgb(3 12 23 / 25%);
 }
 .contact-fields {
   display: grid;
@@ -867,7 +886,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   display: grid;
   align-content: start;
   gap: 0.5rem;
-  color: #211332;
+  color: #182d3b;
   font-size: 1.45rem;
   font-weight: 600;
 }
@@ -875,7 +894,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   grid-column: 1 / -1;
 }
 .contact-field small {
-  color: #62566c;
+  color: #51616a;
   font-size: 0.84em;
   font-weight: 400;
   text-transform: none;
@@ -885,10 +904,10 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   width: 100%;
   min-height: 44px;
   padding: 0.7rem 1rem;
-  border: 1px solid #cfc6df;
+  border: 1px solid #bfccd0;
   border-radius: 0.65rem;
-  background: #faf8fd;
-  color: #211332;
+  background: #f5f8f7;
+  color: #182d3b;
   font: 400 16px / 1.45 "Nunito", sans-serif;
   text-transform: none;
 }
@@ -897,8 +916,8 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   resize: vertical;
 }
 .contact-field :is(input, textarea):focus {
-  border-color: #5c2ba7;
-  outline: 2px solid #d6bdf7;
+  border-color: #236878;
+  outline: 2px solid #b2dce2;
   outline-offset: 1px;
   background: #fff;
 }
@@ -922,28 +941,28 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   text-transform: none;
 }
 .contact-submit {
-  border: 1px solid #2506ad;
-  background: #2506ad;
-  color: #fff;
+  border: 1px solid #f6c46b;
+  background: #ffcf78;
+  color: #172a37;
   cursor: pointer;
 }
 .contact-submit:hover {
-  background: #1d0485;
+  background: #f2b951;
 }
 .contact-submit:disabled {
   opacity: 0.67;
   cursor: wait;
 }
 .contact-whatsapp {
-  border: 1px solid #daceeb;
-  background: #f8f4ff;
-  color: #492084;
+  border: 1px solid #bccdd0;
+  background: #f1f7f6;
+  color: #1a5360;
 }
 .contact-whatsapp:hover {
-  background: #efe4fc;
+  background: #e1efee;
 }
 .contact-actions :focus-visible {
-  outline: 2px solid #5c2ba7;
+  outline: 2px solid #246b78;
   outline-offset: 3px;
 }
 
@@ -952,7 +971,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
     grid-template-columns: minmax(0, 1fr);
   }
   .contact-visual {
-    min-height: clamp(15rem, 43vw, 25rem);
+    margin-top: 1.15rem;
   }
   .contact-in-view :is(.whatsapp-link, #scroll-top) {
     visibility: hidden;
