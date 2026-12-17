@@ -38,9 +38,10 @@
 <!-- navbar ends -->
 <!-- hero section starts -->
 <section class="home" id="home">
+    <div id="particles-js" aria-hidden="true"></div>
     <div class="content">
     <h2>Hi There,<br/> I'm Ghozi Yusuf<span> Matdoan</span></h2>
-    <p>Automation Engineer · IoT Developer</p>
+    <p>I'm into <span>Automation Engineering &amp; IoT</span></p>
     <a href="#about" class="btn"><span>About Me</span>
       <i class="fas fa-arrow-circle-down"></i>
     </a>
@@ -57,7 +58,7 @@
 <div class="image">
     <img src="./assets/images/ghoziformal-420.webp"
          srcset="./assets/images/ghoziformal-420.webp 420w, ./assets/images/ghoziformal-840.webp 840w"
-         sizes="(max-width: 450px) 70vw, (max-width: 960px) 55vw, 30vw"
+         sizes="(max-width: 850px) min(70vw, 260px), min(29vw, 420px)"
          width="840" height="840" fetchpriority="high" alt="Ghozi Yusuf Matdoan">
 </div>
 </section>
@@ -108,7 +109,8 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
     <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
 
-    <div class="skills-groups" id="skillsContainer"></div>
+    <ul class="skill-list" id="skillsContainer"></ul>
+    <p id="skills-status" role="status"></p>
 </section>
 <!-- skills section ends -->
 
@@ -429,6 +431,8 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
 
 <script src="./assets/js/navigation.js" defer></script>
+<script src="./assets/js/particles.min.js" defer></script>
+<script src="./assets/js/app.js" defer></script>
 <script type="module" src="./assets/js/script.js"></script>
 
 </body>
