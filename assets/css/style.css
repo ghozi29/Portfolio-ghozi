@@ -195,6 +195,8 @@ header .navbar ul li a:hover {
   max-width: 42rem;
   height: auto;
   aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 27%;
   border-radius: 50%;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
@@ -227,31 +229,33 @@ header .navbar ul li a:hover {
   white-space: nowrap;
 }
 .hero-role-visual {
-  display: grid;
+  display: flex;
+  align-items: start;
+  gap: 0.28em;
+  line-height: 1.45;
   color: var(--portfolio-ink);
-}
-.hero-role-line,
-.hero-role-sizer {
-  grid-area: 1 / 1;
   text-transform: none;
 }
-.hero-role-title,
-.hero-role-title span {
+.hero-role-prefix {
+  text-transform: none;
+}
+.hero-role-title {
+  display: inline-block;
+  height: 1.45em;
   color: var(--portfolio-purple);
+  white-space: nowrap;
   text-transform: none;
-  white-space: pre-wrap;
 }
-.hero-role-sizer,
-#hero-typing-remainder {
-  visibility: hidden;
+.hero-role-title.is-typing {
+  border-inline-end: 0.08em solid currentColor;
+  padding-inline-end: 0.08em;
 }
-#hero-typing.is-typing::after {
-  position: absolute;
-  width: 0.08em;
-  height: 0.85em;
-  margin: 0.22em 0 0 0.08em;
-  background: currentColor;
-  content: "";
+@media (max-width: 375px) {
+  .hero-role-visual {
+    display: grid;
+    grid-auto-rows: 1.45em;
+    gap: 0;
+  }
 }
 .hero-actions {
   display: flex;
@@ -385,22 +389,83 @@ header .navbar ul li a:hover {
   flex-wrap: wrap;
   padding: 4rem;
 }
-.about .row .image {
-  text-align: center;
+.about-gallery {
   flex: 1 1 34%;
+  align-self: center;
+  width: 100%;
 }
-.about .row .image img {
-  margin: 2rem auto;
-  width: min(100%, 30rem);
-  height: auto;
-  border-radius: 5%;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
-  mix-blend-mode: luminosity;
-  transition: 0.3s;
+.about-photo-stack {
+  position: relative;
+  isolation: isolate;
+  width: min(86%, 30rem);
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+}
+.about-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 1.2rem;
+  background: var(--portfolio-tint);
+  box-shadow: 0 8px 22px rgb(38 18 73 / 18%);
+  transform: translate(7%, 2%) rotate(6deg) scale(0.96);
+}
+.about-photo.is-active {
+  z-index: 1;
+  transform: translate(0, 0) rotate(-2deg);
+}
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.66);
+}
+.about-photo.is-active img {
+  filter: grayscale(0.65) brightness(0.9);
+}
+.about-gallery:hover .about-photo.is-active img,
+.about-gallery:focus-within .about-photo.is-active img {
+  filter: grayscale(0) brightness(1.04);
+}
+html[data-motion="on"] .about-photo {
+  transition: transform 550ms cubic-bezier(.2, .7, .3, 1);
+}
+html[data-motion="on"] .about-photo img {
+  transition: filter 350ms ease;
+}
+.about-photo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.7rem;
+}
+.about-photo-controls[hidden] {
+  display: none;
+}
+.about-photo-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
 }
-.about .row .image img:hover {
-  mix-blend-mode: normal;
+.about-photo-controls button::after {
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid var(--portfolio-purple);
+  border-radius: 50%;
+  content: "";
+}
+.about-photo-controls button[aria-pressed="true"]::after {
+  background: var(--portfolio-purple);
+}
+.about-photo-controls button:focus-visible {
+  outline: 2px solid var(--portfolio-purple);
 }
 .about .row .content {
   flex: 1 1 43%;
@@ -478,13 +543,11 @@ header .navbar ul li a:hover {
   .about .row {
     flex-direction: column;
   }
-  .about .row .image {
+  .about-gallery {
     margin-top: 2rem;
   }
-  .about .row .image img {
-    margin: 0 auto;
-    width: min(80%, 260px);
-    mix-blend-mode: normal;
+  .about-photo-stack {
+    width: min(76%, 23rem);
   }
   .about .row {
     padding: 0.5rem;
@@ -504,7 +567,11 @@ header .navbar ul li a:hover {
 .skills {
   min-height: 0;
   padding-bottom: 3rem;
-  background: var(--portfolio-lavender);
+  background: var(--portfolio-purple-section);
+}
+.skills .heading,
+.skills .heading span {
+  color: var(--portfolio-white);
 }
 .skill-filters {
   display: flex;
@@ -520,23 +587,23 @@ header .navbar ul li a:hover {
 .skill-filter {
   min-height: 44px;
   padding: 0.45rem 1.1rem;
-  border: 1px solid var(--portfolio-border);
+  border: 1px solid rgb(255 255 255 / 48%);
   border-radius: 999px;
-  background: var(--portfolio-white);
-  color: var(--portfolio-purple-dark);
+  background: rgb(255 255 255 / 9%);
+  color: var(--portfolio-white);
   font: 600 clamp(13px, 1.2vw, 14px) / 1.25 "Nunito", sans-serif;
   cursor: pointer;
 }
 .skill-filter:hover {
-  background: var(--portfolio-tint);
+  background: rgb(255 255 255 / 20%);
 }
 .skill-filter[aria-pressed="true"] {
-  border-color: var(--portfolio-purple);
-  background: var(--portfolio-purple);
-  color: var(--portfolio-white);
+  border-color: var(--portfolio-tint);
+  background: var(--portfolio-tint);
+  color: var(--portfolio-purple-dark);
 }
 .skill-filter:focus-visible {
-  outline: 2px solid var(--portfolio-purple);
+  outline: 2px solid var(--portfolio-white);
   outline-offset: 3px;
 }
 .skill-filter-status {
@@ -553,20 +620,24 @@ header .navbar ul li a:hover {
   margin: 2rem auto 0;
   padding: 0;
 }
+.skill-group {
+  padding: clamp(0.9rem, 2vw, 1.55rem);
+  border: 1px solid rgb(255 255 255 / 23%);
+  border-radius: 0.95rem;
+  background: rgb(255 255 255 / 12%);
+}
 .skill-group:not([hidden]) ~ .skill-group:not([hidden]) {
-  margin-top: 1.4rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--portfolio-border);
+  margin-top: 1.2rem;
 }
 .skill-group h3 {
-  margin-bottom: 0.7rem;
-  color: var(--portfolio-ink);
+  margin-bottom: 0.8rem;
+  color: var(--portfolio-white);
   font-size: clamp(1.7rem, 2vw, 2rem);
   line-height: 1.3;
 }
 .skill-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.9rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
   gap: 0.6rem;
   list-style: none;
 }
@@ -616,7 +687,7 @@ html[data-motion="on"] .skill-list li:active img {
   overflow-wrap: anywhere;
 }
 #skills-status {
-  color: var(--portfolio-ink);
+  color: var(--portfolio-white);
   text-align: center;
 }
 .skills-groups:empty,
@@ -745,7 +816,11 @@ html[data-motion="on"] .skill-list li:active img {
 
 /* work section starts */
 .work {
-  background: var(--portfolio-lavender);
+  background: var(--portfolio-purple-section);
+}
+.work .heading,
+.work .heading span {
+  color: var(--portfolio-white);
 }
 .work h2 {
   padding: 1rem;
@@ -760,10 +835,10 @@ html[data-motion="on"] .skill-list li:active img {
   padding: 1.6rem 3rem;
   border-radius: 0.5em;
   transition: 0.5s;
-  color: var(--portfolio-white);
+  color: var(--portfolio-purple-dark);
   font-weight: 700;
-  background: var(--portfolio-purple);
-  border: 2px solid var(--portfolio-purple);
+  background: var(--portfolio-white);
+  border: 2px solid var(--portfolio-white);
   text-align: center;
 }
 .work .viewall .btn span {
@@ -777,8 +852,8 @@ html[data-motion="on"] .skill-list li:active img {
   transition: 0.3s;
 }
 .work .viewall .btn:hover {
-  background: var(--portfolio-purple-dark);
-  border-color: var(--portfolio-purple-dark);
+  background: var(--portfolio-tint);
+  border-color: var(--portfolio-tint);
 }
 .work .viewall .btn:hover i {
   transform: translateX(5px);
@@ -788,22 +863,23 @@ html[data-motion="on"] .skill-list li:active img {
 
 
 /* contact section starts */
-.contact {
-  background: var(--portfolio-lavender);
+#contact {
+  padding-block: clamp(2.7rem, 4vw, 4.6rem);
+  background: linear-gradient(150deg, var(--portfolio-white), var(--portfolio-lavender));
 }
 
 .contact-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(2.3rem, 4vw, 5.6rem);
-  max-width: 110rem;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  max-width: 91rem;
   margin-inline: auto;
 }
 
 .contact .heading {
   color: var(--portfolio-ink);
-  font-size: clamp(3rem, 4.4vw, 5.5rem);
+  font-size: clamp(2.7rem, 3.1vw, 4rem);
   letter-spacing: -0.04em;
   line-height: 1.15;
   text-align: left;
@@ -814,7 +890,8 @@ html[data-motion="on"] .skill-list li:active img {
   position: relative;
   isolation: isolate;
   aspect-ratio: 4 / 3;
-  margin-top: 1.7rem;
+  max-width: 35rem;
+  margin-top: 1.1rem;
   overflow: hidden;
   border: 1px solid var(--portfolio-border);
   border-radius: 1.35rem;
@@ -860,7 +937,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
 
 .contact-form {
   min-width: 0;
-  padding: clamp(1.7rem, 3.5vw, 3.5rem);
+  padding: clamp(1.35rem, 2.4vw, 2.35rem);
   border: 1px solid var(--portfolio-border);
   border-radius: 1.35rem;
   background: var(--portfolio-white);
@@ -869,7 +946,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
 .contact-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1rem;
 }
 .contact-field {
   display: grid;
@@ -901,7 +978,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   text-transform: none;
 }
 .contact-field textarea {
-  min-height: 10rem;
+  min-height: 8rem;
   resize: vertical;
 }
 .contact-field :is(input, textarea):focus {
@@ -915,7 +992,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem 1.35rem;
-  margin-top: 1.7rem;
+  margin-top: 1.15rem;
 }
 .contact-submit,
 .contact-whatsapp {
@@ -960,6 +1037,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
     grid-template-columns: minmax(0, 1fr);
   }
   .contact-visual {
+    width: min(100%, 31rem);
     margin-top: 1.15rem;
   }
   .contact-in-view :is(.whatsapp-link, #scroll-top) {

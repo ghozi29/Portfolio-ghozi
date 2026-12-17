@@ -157,8 +157,12 @@ header .navbar ul li a:hover{
 
 /* work section starts */
 .work{
-  background: var(--portfolio-lavender);
+  background: var(--portfolio-purple-section);
   margin-top: 5rem;
+}
+.work .heading,
+.work .heading span {
+  color: var(--portfolio-white);
 }
 .work h2{
   padding: 1rem;
@@ -184,15 +188,15 @@ header .navbar ul li a:hover{
   font-weight: 500;
 }
 .work .button-group .btn:focus-visible {
-  outline: 2px solid var(--portfolio-purple);
+  outline: 2px solid var(--portfolio-white);
   outline-offset: 3px;
 }
 .work .button-group .btn:hover{
   background-color: var(--portfolio-tint);
 }
 .work .button-group .btn.is-checked{
-  background-color: var(--portfolio-purple);
-  color: var(--portfolio-white);
+  background-color: var(--portfolio-tint);
+  color: var(--portfolio-purple-dark);
 }
 /* back to home button */
 .backbtn{
