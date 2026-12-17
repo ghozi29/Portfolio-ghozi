@@ -17,7 +17,7 @@ html {
   scroll-padding-top: 6.5rem;
 }
 body {
-  background: #f7f7f7;
+  background: var(--portfolio-white);
   font-family: "Poppins", sans-serif;
 }
 p{
@@ -64,12 +64,12 @@ section {
 }
 .heading {
   font-size: 3.5rem;
-  color: rgb(32, 32, 32);
+  color: var(--portfolio-ink);
   font-weight: 800;
   text-align: center;
 }
 .heading span {
-  color: rgb(115, 3, 167);
+  color: var(--portfolio-purple);
 }
 header .logo {
   font-size: 1.9rem;
@@ -102,8 +102,8 @@ header .navbar ul li a {
 }
 header .navbar ul li a.active,
 header .navbar ul li a:hover {
-  color: #011aff;
-  border-bottom: 0.2rem solid #011aff;
+  color: var(--portfolio-purple);
+  border-bottom: 0.2rem solid var(--portfolio-purple);
   padding: 0.5rem 0;
 }
 /* navbar ends */
@@ -127,7 +127,7 @@ header .navbar ul li a:hover {
     height: 100%;
     text-align: left;
     align-items: flex-start;
-    background-color: #0e0f31;
+    background-color: var(--portfolio-footer);
   }
   header .navbar ul {
     flex-flow: column;
@@ -152,7 +152,7 @@ header .navbar ul li a:hover {
     padding: 1rem;
     color: #fff;
     border-radius: 0.5rem;
-    border-bottom: 0.5rem solid #011aff;
+    border-bottom: 0.5rem solid var(--portfolio-purple);
   }
   .fa-times {
     transform: rotate(180deg);
@@ -173,6 +173,7 @@ header .navbar ul li a:hover {
   min-height: 100svh;
   padding-top: 8.5rem;
   isolation: isolate;
+  background: var(--portfolio-lavender);
 }
 .home #particles-js {
   position: absolute;
@@ -201,10 +202,10 @@ header .navbar ul li a:hover {
   font-size: clamp(3.5rem, 4vw, 5rem);
   line-height: 1.25;
   font-weight: 800;
-  color: #002057;
+  color: var(--portfolio-ink);
 }
 .home .content h2 span {
-  color: #ff7b00;
+  color: #b75308;
 }
 .home .content p {
   font-size: clamp(1.8rem, 2vw, 2.5rem);
@@ -214,7 +215,6 @@ header .navbar ul li a:hover {
   padding: 1rem 0;
 }
 .hero-role {
-  min-block-size: 3.9em;
   line-height: 1.35;
 }
 .hero-role-accessible {
@@ -226,28 +226,32 @@ header .navbar ul li a:hover {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-#hero-typing {
-  color: rgb(148, 8, 8);
+.hero-role-visual {
+  display: grid;
+  color: var(--portfolio-ink);
+}
+.hero-role-line,
+.hero-role-sizer {
+  grid-area: 1 / 1;
+  text-transform: none;
+}
+.hero-role-title,
+.hero-role-title span {
+  color: var(--portfolio-purple);
+  text-transform: none;
+  white-space: pre-wrap;
+}
+.hero-role-sizer,
+#hero-typing-remainder {
+  visibility: hidden;
 }
 #hero-typing.is-typing::after {
-  content: "";
-  display: inline-block;
-  width: 0.09em;
-  height: 0.9em;
-  margin-inline-start: 0.12em;
-  vertical-align: -0.04em;
+  position: absolute;
+  width: 0.08em;
+  height: 0.85em;
+  margin: 0.22em 0 0 0.08em;
   background: currentColor;
-  animation: hero-caret 0.9s steps(1, end) infinite;
-}
-@keyframes hero-caret {
-  50% {
-    opacity: 0;
-  }
-}
-@media (min-width: 1200px) {
-  .hero-role {
-    min-block-size: 2.15em;
-  }
+  content: "";
 }
 .hero-actions {
   display: flex;
@@ -438,7 +442,7 @@ header .navbar ul li a:hover {
   text-transform: none;
 }
 .about .row .content .box-container .box p span {
-  color: #011aff;
+  color: var(--portfolio-purple);
 }
 .resumebtn {
   margin-top: 3rem;
@@ -500,13 +504,7 @@ header .navbar ul li a:hover {
 .skills {
   min-height: 0;
   padding-bottom: 3rem;
-  background: linear-gradient(to bottom, #57059e, #4a00e0);
-}
-.skills .heading {
-  color: #fff;
-}
-.skills .heading span {
-  color: rgb(255, 230, 0);
+  background: var(--portfolio-lavender);
 }
 .skill-filters {
   display: flex;
@@ -522,23 +520,23 @@ header .navbar ul li a:hover {
 .skill-filter {
   min-height: 44px;
   padding: 0.45rem 1.1rem;
-  border: 1px solid rgb(255 255 255 / 65%);
+  border: 1px solid var(--portfolio-border);
   border-radius: 999px;
-  background: rgb(255 255 255 / 10%);
-  color: #fff;
+  background: var(--portfolio-white);
+  color: var(--portfolio-purple-dark);
   font: 600 clamp(13px, 1.2vw, 14px) / 1.25 "Nunito", sans-serif;
   cursor: pointer;
 }
 .skill-filter:hover {
-  background: rgb(255 255 255 / 23%);
+  background: var(--portfolio-tint);
 }
 .skill-filter[aria-pressed="true"] {
-  border-color: #ffe600;
-  background: #ffe600;
-  color: #250644;
+  border-color: var(--portfolio-purple);
+  background: var(--portfolio-purple);
+  color: var(--portfolio-white);
 }
 .skill-filter:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--portfolio-purple);
   outline-offset: 3px;
 }
 .skill-filter-status {
@@ -558,11 +556,11 @@ header .navbar ul li a:hover {
 .skill-group:not([hidden]) ~ .skill-group:not([hidden]) {
   margin-top: 1.4rem;
   padding-top: 1.2rem;
-  border-top: 1px solid rgb(255 255 255 / 34%);
+  border-top: 1px solid var(--portfolio-border);
 }
 .skill-group h3 {
   margin-bottom: 0.7rem;
-  color: #fff;
+  color: var(--portfolio-ink);
   font-size: clamp(1.7rem, 2vw, 2rem);
   line-height: 1.3;
 }
@@ -618,7 +616,7 @@ html[data-motion="on"] .skill-list li:active img {
   overflow-wrap: anywhere;
 }
 #skills-status {
-  color: #fff;
+  color: var(--portfolio-ink);
   text-align: center;
 }
 .skills-groups:empty,
@@ -640,7 +638,7 @@ html[data-motion="on"] .skill-list li:active img {
 
 /* education section starts */
 .education {
-  background: #e5ecfb;
+  background: var(--portfolio-white);
   min-height: 80vh;
 }
 .education .qoute {
@@ -747,15 +745,10 @@ html[data-motion="on"] .skill-list li:active img {
 
 /* work section starts */
 .work {
-  /* background: #010124; */
-  background: linear-gradient(to bottom, #000031, #00002c);
+  background: var(--portfolio-lavender);
 }
 .work h2 {
-  color: #fff;
   padding: 1rem;
-}
-.work .heading span {
-  color: rgb(255, 230, 0);
 }
 .work .viewall {
   display: flex;
@@ -767,10 +760,10 @@ html[data-motion="on"] .skill-list li:active img {
   padding: 1.6rem 3rem;
   border-radius: 0.5em;
   transition: 0.5s;
-  color: rgb(255, 255, 255);
+  color: var(--portfolio-white);
   font-weight: 700;
-  border: 2px solid #fff;
-  box-shadow: 0px 5px 10px rgba(65, 84, 241, 0.4);
+  background: var(--portfolio-purple);
+  border: 2px solid var(--portfolio-purple);
   text-align: center;
 }
 .work .viewall .btn span {
@@ -784,8 +777,8 @@ html[data-motion="on"] .skill-list li:active img {
   transition: 0.3s;
 }
 .work .viewall .btn:hover {
-  background: #fff;
-  color: #000;
+  background: var(--portfolio-purple-dark);
+  border-color: var(--portfolio-purple-dark);
 }
 .work .viewall .btn:hover i {
   transform: translateX(5px);
@@ -796,7 +789,7 @@ html[data-motion="on"] .skill-list li:active img {
 
 /* contact section starts */
 .contact {
-  background: radial-gradient(ellipse at 18% 15%, #214b58, transparent 58%), #102b3b;
+  background: var(--portfolio-lavender);
 }
 
 .contact-card {
@@ -809,16 +802,12 @@ html[data-motion="on"] .skill-list li:active img {
 }
 
 .contact .heading {
-  color: #fff;
+  color: var(--portfolio-ink);
   font-size: clamp(3rem, 4.4vw, 5.5rem);
   letter-spacing: -0.04em;
   line-height: 1.15;
   text-align: left;
   text-transform: none;
-}
-
-.contact .heading span {
-  color: #ffcf78;
 }
 
 .contact-visual {
@@ -827,10 +816,10 @@ html[data-motion="on"] .skill-list li:active img {
   aspect-ratio: 4 / 3;
   margin-top: 1.7rem;
   overflow: hidden;
-  border: 1px solid rgb(198 241 242 / 27%);
+  border: 1px solid var(--portfolio-border);
   border-radius: 1.35rem;
-  background: #0b2535;
-  box-shadow: 0 14px 36px rgb(3 12 23 / 22%);
+  background: var(--portfolio-tint);
+  box-shadow: 0 14px 36px rgb(52 29 90 / 10%);
 }
 
 .contact-visual img {
@@ -847,7 +836,7 @@ html[data-motion="on"] .skill-list li:active img {
 .contact-visual::after {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 74% 37%, rgb(255 188 77 / 30%), transparent 53%);
+  background: radial-gradient(ellipse at 74% 37%, rgb(116 75 167 / 12%), transparent 53%);
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
@@ -872,10 +861,10 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
 .contact-form {
   min-width: 0;
   padding: clamp(1.7rem, 3.5vw, 3.5rem);
-  border: 1px solid #e0e8e8;
+  border: 1px solid var(--portfolio-border);
   border-radius: 1.35rem;
-  background: #fffefa;
-  box-shadow: 0 14px 36px rgb(3 12 23 / 25%);
+  background: var(--portfolio-white);
+  box-shadow: 0 14px 36px rgb(52 29 90 / 12%);
 }
 .contact-fields {
   display: grid;
@@ -886,7 +875,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   display: grid;
   align-content: start;
   gap: 0.5rem;
-  color: #182d3b;
+  color: var(--portfolio-ink);
   font-size: 1.45rem;
   font-weight: 600;
 }
@@ -894,7 +883,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   grid-column: 1 / -1;
 }
 .contact-field small {
-  color: #51616a;
+  color: var(--portfolio-muted);
   font-size: 0.84em;
   font-weight: 400;
   text-transform: none;
@@ -904,10 +893,10 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   width: 100%;
   min-height: 44px;
   padding: 0.7rem 1rem;
-  border: 1px solid #bfccd0;
+  border: 1px solid var(--portfolio-border-strong);
   border-radius: 0.65rem;
-  background: #f5f8f7;
-  color: #182d3b;
+  background: var(--portfolio-lavender);
+  color: var(--portfolio-ink);
   font: 400 16px / 1.45 "Nunito", sans-serif;
   text-transform: none;
 }
@@ -916,8 +905,8 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   resize: vertical;
 }
 .contact-field :is(input, textarea):focus {
-  border-color: #236878;
-  outline: 2px solid #b2dce2;
+  border-color: var(--portfolio-purple);
+  outline: 2px solid var(--portfolio-tint);
   outline-offset: 1px;
   background: #fff;
 }
@@ -941,28 +930,28 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   text-transform: none;
 }
 .contact-submit {
-  border: 1px solid #f6c46b;
-  background: #ffcf78;
-  color: #172a37;
+  border: 1px solid var(--portfolio-purple);
+  background: var(--portfolio-purple);
+  color: var(--portfolio-white);
   cursor: pointer;
 }
 .contact-submit:hover {
-  background: #f2b951;
+  background: var(--portfolio-purple-dark);
 }
 .contact-submit:disabled {
   opacity: 0.67;
   cursor: wait;
 }
 .contact-whatsapp {
-  border: 1px solid #bccdd0;
-  background: #f1f7f6;
-  color: #1a5360;
+  border: 1px solid var(--portfolio-border);
+  background: var(--portfolio-lavender);
+  color: var(--portfolio-purple-dark);
 }
 .contact-whatsapp:hover {
-  background: #e1efee;
+  background: var(--portfolio-tint);
 }
 .contact-actions :focus-visible {
-  outline: 2px solid #246b78;
+  outline: 2px solid var(--portfolio-purple);
   outline-offset: 3px;
 }
 
@@ -990,7 +979,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
 .footer {
   min-height: auto;
   padding-top: 0;
-  background: rgb(0, 1, 43);
+  background: var(--portfolio-footer);
 }
 .footer .box-container {
   display: flex;
@@ -1141,7 +1130,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   min-height: 44px;
   padding: 0.7rem 1.3rem;
   border-radius: 999px;
-  background: #13784a;
+  background: var(--portfolio-purple-dark);
   color: #fff;
   font-size: 1.4rem;
   font-weight: 600;
@@ -1155,7 +1144,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
 #music-toggle {
   padding: 0.7rem 1rem;
   border-radius: 0.5rem;
-  color: #0e0f31;
+  color: var(--portfolio-footer);
   background: #fff;
   font: inherit;
   cursor: pointer;
