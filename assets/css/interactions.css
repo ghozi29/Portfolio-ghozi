@@ -12,15 +12,21 @@
   text-shadow: 0 1px 2px rgb(30 10 62 / 45%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-tilt-surface] {
-    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    transition: transform 180ms ease-out;
-  }
+html[data-motion="on"] [data-tilt-surface] {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 150ms ease-out, translate 160ms ease-out, box-shadow 160ms ease-out;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cursor-stars {
-    display: none;
-  }
+html[data-motion="on"] [data-tilt-active] {
+  animation: card-wobble 440ms ease-out;
+}
+
+@keyframes card-wobble {
+  25% { rotate: -2deg; }
+  55% { rotate: 1.4deg; }
+  78% { rotate: -0.7deg; }
+}
+
+html[data-motion="off"] .cursor-stars {
+  display: none;
 }

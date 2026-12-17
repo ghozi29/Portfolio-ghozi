@@ -247,8 +247,33 @@ header .navbar ul li a:hover {
     min-block-size: 2.15em;
   }
 }
-.home .btn {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.4rem;
   margin-top: 1rem;
+}
+.motion-toggle {
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #402085;
+  font: 600 clamp(13px, 1.25vw, 15px) "Nunito", sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.motion-toggle:hover,
+.motion-toggle:focus-visible {
+  background: #eee5ff;
+}
+.motion-toggle:focus-visible {
+  outline: 2px solid #4a00a5;
+  outline-offset: 2px;
+}
+.home .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -335,8 +360,8 @@ header .navbar ul li a:hover {
   }
 }
 
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home #particles-js {
+@media (any-hover: hover) {
+  html[data-motion="on"] .home #particles-js {
     pointer-events: auto;
   }
 }
@@ -515,6 +540,12 @@ header .navbar ul li a:hover {
   font-weight: 600;
   line-height: 1.25;
   box-shadow: 0 2px 5px rgb(25 0 49 / 18%);
+}
+html[data-motion="on"] .skill-list li[data-tilt-active] {
+  position: relative;
+  z-index: 1;
+  translate: 0 -2px;
+  box-shadow: 0 0 0 2px #e9d2ff, 0 5px 14px rgb(25 0 49 / 32%);
 }
 .skill-list img {
   grid-column: 1;
