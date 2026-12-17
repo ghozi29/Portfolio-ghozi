@@ -6,10 +6,15 @@ particlesJS('particles-js', {
         opacity: { value: 0.45 },
         size: { value: 4, random: true },
         line_linked: { enable: true, distance: 150, color: '#000000', opacity: 0.32, width: 1 },
-        move: { enable: false, speed: 1.4 },
+        move: { enable: false, speed: 2.7 },
     },
     interactivity: {
-        events: { onhover: { enable: false }, onclick: { enable: false }, resize: true },
+        events: {
+            onhover: { enable: window.matchMedia('(any-hover: hover)').matches, mode: 'repulse' },
+            onclick: { enable: false },
+            resize: true,
+        },
+        modes: { repulse: { distance: 95 } },
     },
     retina_detect: true,
 });

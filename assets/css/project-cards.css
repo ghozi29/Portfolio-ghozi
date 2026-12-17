@@ -13,17 +13,27 @@
   min-width: 0;
   aspect-ratio: 5 / 4;
   border-radius: 0.5rem;
-  overflow: hidden;
   background: #fff;
   color: #171717;
   box-shadow: 0 0.7rem 1rem rgb(0 0 0 / 30%);
 }
 
-.project-card > img {
+.project-preview {
+  height: calc(100% - 6rem);
+  overflow: hidden;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: #fff;
+}
+
+.project-preview img {
   display: block;
   width: 100%;
-  height: calc(100% - 6rem);
+  height: 100%;
   object-fit: contain;
+}
+
+.project-card:has(.project-details[open]) {
+  z-index: 1;
 }
 
 .project-details {
@@ -31,7 +41,14 @@
   inset: auto 0 0;
   max-height: 100%;
   overflow: auto;
+  border-radius: 0 0 0.5rem 0.5rem;
   background: #fff;
+}
+
+.project-details[data-hover-open] {
+  max-height: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.7rem 1rem rgb(0 0 0 / 30%);
 }
 
 .project-details summary {
@@ -58,6 +75,12 @@
 
 .project-details[open] summary::after {
   content: "−";
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-details summary:not(:focus-visible)::after {
+    content: none;
+  }
 }
 
 .project-details summary:focus-visible {

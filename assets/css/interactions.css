@@ -1,0 +1,26 @@
+.cursor-stars {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cursor-stars span {
+  position: absolute;
+  font: 16px/1 sans-serif;
+  text-shadow: 0 1px 2px rgb(30 10 62 / 45%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-tilt-surface] {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 180ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-stars {
+    display: none;
+  }
+}
