@@ -7,9 +7,10 @@
     <meta name="keywords" content="Ghozi Yusuf Matdoan, portfolio, ghozi, Embeded System, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
     <meta name="description" content="Welcome to Ghozi Portfolio.  Embeded System, Internet of Things, Web Enthusiast" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css?v=6">
+    <link rel="stylesheet" href="./assets/css/style.css?v=7">
     <link rel="stylesheet" href="./assets/css/project-cards.css">
-    <link rel="stylesheet" href="./assets/css/interactions.css?v=6">
+    <link rel="stylesheet" href="./assets/css/interactions.css?v=7">
+    <link rel="stylesheet" href="./assets/css/experience.css?v=7">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Favicon -->
@@ -39,7 +40,7 @@
 <!-- navbar ends -->
 <!-- hero section starts -->
 <section class="home" id="home">
-    <div id="particles-js" aria-hidden="true"></div>
+    <canvas class="hero-circuit" aria-hidden="true"></canvas>
     <div class="content">
     <h2>Hi There,<br/> I'm Ghozi Yusuf<span> Matdoan</span></h2>
     <p class="hero-role">
@@ -176,38 +177,42 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
 <!-- experience section starts -->
 <section class="experience" id="experience">
-
-  <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
-
-  <div class="timeline">
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>PT Catur Dakwah Crane Farmasi</h2>
+  <h2 class="heading"><i class="fas fa-briefcase" aria-hidden="true"></i> Experience</h2>
+  <ol class="experience-list">
+    <li class="experience-item">
+      <article class="experience-card experience-card--current">
+        <div class="experience-card-heading">
+          <div>
+            <h3>PT Catur Dakwah Crane Farmasi</h3>
+            <p class="experience-role">Maintenance &amp; Engineering Supervisor</p>
+          </div>
+          <p class="experience-period"><time datetime="2025-12">Dec 2025</time> <span aria-hidden="true">–</span><span class="sr-only"> to </span> Present</p>
         </div>
-        <div class="desc">
-          <p><time datetime="2025-12">December 2025</time> – Present</p>
+        <ul class="experience-duties">
+          <li>Prepare corrective and preventive action (CAPA) documentation and standard operating procedures.</li>
+          <li>Create 2D and 3D engineering drawings in AutoCAD.</li>
+        </ul>
+      </article>
+    </li>
+    <li class="experience-item">
+      <article class="experience-card">
+        <div class="experience-card-heading">
+          <div>
+            <h3>PT Camar Fastener Indonesia</h3>
+            <p class="experience-role">Electrical Maintenance Engineer</p>
+          </div>
+          <p class="experience-period"><time datetime="2025-03">Mar 2025</time> <span aria-hidden="true">–</span><span class="sr-only"> to </span> <time datetime="2025-11">Nov 2025</time></p>
         </div>
-      </div>
-    </div>
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>PT Camar Fastener Indonesia</h2>
-        </div>
-        <div class="desc">
-            <h3>Electrical Maintenance Specialist with hands-on experience in Hydraulic, Pneumatic, PLC, Inverter, and Motor Systems.</h3>
-            <p>Started March 2025</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="morebtn">
-    <a href="./experience/" class="btn"><span>View All</span>
-      <i class="fas fa-arrow-right" aria-hidden="true"></i>
-    </a>
-  </div>
+        <ul class="experience-duties">
+          <li>Maintained industrial machinery using electrical test instruments.</li>
+          <li>Troubleshot PLC-controlled equipment, variable-frequency drives, and pneumatic systems.</li>
+        </ul>
+      </article>
+    </li>
+  </ol>
+  <a href="./experience/" class="experience-link">
+    <span>View All</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+  </a>
 </section>
 <!-- experience section ends -->
 
@@ -305,9 +310,8 @@ I have expertise in using and programming PLCs, configuring inverters, and devel
 
 
 <script src="./assets/js/navigation.js" defer></script>
-<script src="./assets/js/particles.min.js" defer></script>
-<script type="module" src="./assets/js/app.js?v=6"></script>
-<script type="module" src="./assets/js/script.js?v=6"></script>
+<script type="module" src="./assets/js/app.js?v=7"></script>
+<script type="module" src="./assets/js/script.js?v=7"></script>
 
 </body>
 </html>
