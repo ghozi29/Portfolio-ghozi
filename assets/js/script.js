@@ -8,6 +8,7 @@ const projectsContainer = document.querySelector('#work .box-container');
 const form = document.querySelector('#contact-form');
 const contactStatus = document.querySelector('#contact-status');
 const contactVisual = document.querySelector('.contact-visual');
+const contactCard = contactVisual.closest('.contact-card');
 const music = document.querySelector('#bg-music');
 const musicToggle = document.querySelector('#music-toggle');
 
@@ -106,7 +107,7 @@ if ('IntersectionObserver' in window) {
         }
     });
     observer.observe(contactVisual);
-    observer.observe(contactVisual.parentElement);
+    observer.observe(contactCard);
 } else {
     contactVisual.setAttribute('data-visible', '');
 }
