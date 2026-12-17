@@ -1,4 +1,5 @@
 import { readJson, renderProjects } from './project-cards.js';
+import { enableTilt } from './interactions.js';
 
 const skillsContainer = document.querySelector('#skillsContainer');
 const projectsContainer = document.querySelector('#work .box-container');
@@ -6,24 +7,6 @@ const form = document.querySelector('#contact-form');
 const contactStatus = document.querySelector('#contact-status');
 const music = document.querySelector('#bg-music');
 const musicToggle = document.querySelector('#music-toggle');
-
-const canTilt = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-
-function enableTilt(element) {
-    element.addEventListener('pointermove', event => {
-        if (!canTilt.matches || event.pointerType !== 'mouse') return;
-
-        const bounds = element.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        element.style.setProperty('--tilt-x', `${-y * 18}deg`);
-        element.style.setProperty('--tilt-y', `${x * 18}deg`);
-    });
-    element.addEventListener('pointerleave', () => {
-        element.style.removeProperty('--tilt-x');
-        element.style.removeProperty('--tilt-y');
-    });
-}
 
 function renderSkills(skills) {
     const fragment = document.createDocumentFragment();
@@ -56,26 +39,21 @@ function renderSkills(skills) {
         const label = document.createElement('span');
         label.textContent = name;
         item.append(image, label);
+        enableTilt(item, item, 5);
         lists.get(category).append(item);
     }
 
     skillsContainer.replaceChildren(fragment);
 }
 
-document.querySelectorAll('[data-tilt]').forEach(enableTilt);
+document.querySelectorAll('[data-tilt]').forEach(photo => enableTilt(photo, photo.querySelector('img')));
 
 readJson('./skills.json')
     .then(renderSkills)
     .catch(() => { document.querySelector('#skills-status').textContent = 'Skills are temporarily unavailable.'; });
 
 readJson('./projects/projects.json')
-    .then(projects => {
-        renderProjects(projectsContainer, projects.slice(0, 10).filter(project => project.category !== 'android'));
-        for (const card of projectsContainer.querySelectorAll('.project-card')) {
-            card.setAttribute('data-tilt', '');
-            enableTilt(card);
-        }
-    })
+    .then(projects => renderProjects(projectsContainer, projects.slice(0, 10).filter(project => project.category !== 'android')))
     .catch(() => { projectsContainer.textContent = 'Projects are temporarily unavailable.'; });
 
 let emailLibrary;
