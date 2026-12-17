@@ -18,11 +18,16 @@ export function renderProjects(container, projects) {
         image.decoding = 'async';
         image.src = new URL(`../images/projects/${encodeURIComponent(project.image)}.webp`, import.meta.url);
 
-        const details = document.createElement('div');
+        const details = document.createElement('details');
         details.className = 'project-details';
 
+        const summary = document.createElement('summary');
         const title = document.createElement('h3');
         title.textContent = project.name;
+        summary.append(title);
+
+        const content = document.createElement('div');
+        content.className = 'project-description';
         const description = document.createElement('p');
         description.textContent = project.desc;
         const links = document.createElement('div');
@@ -39,7 +44,8 @@ export function renderProjects(container, projects) {
             links.append(link);
         }
 
-        details.append(title, description, links);
+        content.append(description, links);
+        details.append(summary, content);
         card.append(image, details);
         fragment.append(card);
     }

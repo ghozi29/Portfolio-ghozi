@@ -7,37 +7,24 @@ const contactStatus = document.querySelector('#contact-status');
 const music = document.querySelector('#bg-music');
 const musicToggle = document.querySelector('#music-toggle');
 
-function renderSkills(groups) {
+function renderSkills(skills) {
     const fragment = document.createDocumentFragment();
 
-    for (const { title, items } of groups) {
-        const group = document.createElement('div');
-        group.className = 'skill-group';
+    for (const { name, icon } of skills) {
+        const item = document.createElement('li');
+        const image = document.createElement('img');
+        image.width = 40;
+        image.height = 40;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('error', () => image.remove(), { once: true });
+        image.src = icon;
 
-        const heading = document.createElement('h3');
-        heading.textContent = title;
-        const list = document.createElement('ul');
-        list.className = 'skill-list';
-
-        for (const { name, icon } of items) {
-            const item = document.createElement('li');
-            const image = document.createElement('img');
-            image.width = 36;
-            image.height = 36;
-            image.alt = '';
-            image.loading = 'lazy';
-            image.decoding = 'async';
-            image.addEventListener('error', () => image.remove(), { once: true });
-            image.src = icon;
-
-            const label = document.createElement('span');
-            label.textContent = name;
-            item.append(image, label);
-            list.append(item);
-        }
-
-        group.append(heading, list);
-        fragment.append(group);
+        const label = document.createElement('span');
+        label.textContent = name;
+        item.append(image, label);
+        fragment.append(item);
     }
 
     skillsContainer.replaceChildren(fragment);
@@ -45,7 +32,7 @@ function renderSkills(groups) {
 
 readJson('./skills.json')
     .then(renderSkills)
-    .catch(() => { skillsContainer.textContent = 'Skills are temporarily unavailable.'; });
+    .catch(() => { document.querySelector('#skills-status').textContent = 'Skills are temporarily unavailable.'; });
 
 readJson('./projects/projects.json')
     .then(projects => renderProjects(projectsContainer, projects.slice(0, 10).filter(project => project.category !== 'android')))
