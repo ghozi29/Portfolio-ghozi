@@ -14,51 +14,46 @@ const musicToggle = document.querySelector('#music-toggle');
 
 function initializeAboutGallery(gallery) {
     const stack = gallery.querySelector('.about-photo-stack');
-    const controls = gallery.querySelector('.about-photo-controls');
     const photos = [...stack.querySelectorAll('.about-photo')];
-    const buttons = [...controls.querySelectorAll('button')];
     let activeIndex = 0;
     let inView = !('IntersectionObserver' in window);
     let timer;
 
-    function showPhoto(index) {
-        activeIndex = index;
-        photos.forEach((photo, photoIndex) => {
-            const active = photoIndex === index;
-            photo.classList.toggle('is-active', active);
-            photo.setAttribute('aria-hidden', String(!active));
-            buttons[photoIndex].setAttribute('aria-pressed', String(active));
-        });
+    function rotatePhotos() {
+        const outgoing = photos[activeIndex];
+        outgoing.classList.remove('is-active');
+        outgoing.classList.add('is-rotating-back');
+        outgoing.setAttribute('aria-hidden', 'true');
+
+        activeIndex = (activeIndex + 1) % photos.length;
+        const incoming = photos[activeIndex];
+        incoming.classList.remove('is-rotating-back');
+        incoming.classList.add('is-active');
+        incoming.removeAttribute('aria-hidden');
     }
 
-    function scheduleNextPhoto() {
-        clearTimeout(timer);
-        if (!inView || document.hidden || !isMotionEnabled() || gallery.matches(':hover, :focus-within')) return;
-
-        timer = setTimeout(() => {
-            showPhoto((activeIndex + 1) % photos.length);
-            scheduleNextPhoto();
-        }, 5200);
+    function syncPhotoRotation() {
+        const playing = inView && !document.hidden && isMotionEnabled();
+        if (playing && timer === undefined) {
+            timer = setInterval(rotatePhotos, 2000);
+        } else if (!playing && timer !== undefined) {
+            clearInterval(timer);
+            timer = undefined;
+        }
     }
 
-    buttons.forEach((button, index) => {
-        button.addEventListener('click', () => showPhoto(index));
+    stack.addEventListener('animationend', event => {
+        if (event.animationName === 'photo-rotate-back') event.target.classList.remove('is-rotating-back');
     });
-    controls.hidden = false;
-    enableTilt(gallery, stack, 5);
-
     if ('IntersectionObserver' in window) {
         new IntersectionObserver(([entry]) => {
             inView = entry.intersectionRatio >= 0.15;
-            scheduleNextPhoto();
+            syncPhotoRotation();
         }, { threshold: 0.15 }).observe(stack);
     }
-    for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
-        gallery.addEventListener(event, () => requestAnimationFrame(scheduleNextPhoto));
-    }
-    document.addEventListener('visibilitychange', scheduleNextPhoto);
-    document.addEventListener('portfolio-motion-change', scheduleNextPhoto);
-    scheduleNextPhoto();
+    document.addEventListener('visibilitychange', syncPhotoRotation);
+    document.addEventListener('portfolio-motion-change', syncPhotoRotation);
+    syncPhotoRotation();
 }
 
 initializeAboutGallery(document.querySelector('.about-gallery'));
@@ -139,7 +134,7 @@ skillFilters.addEventListener('click', event => {
 
 document.querySelectorAll('[data-tilt]').forEach(photo => enableTilt(photo, photo.querySelector('img'), 15));
 
-readJson('./skills.json')
+readJson('./skills.json?v=14')
     .then(renderSkills)
     .catch(() => { document.querySelector('#skills-status').textContent = 'Skills are temporarily unavailable.'; });
 

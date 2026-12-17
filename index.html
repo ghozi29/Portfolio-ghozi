@@ -8,7 +8,7 @@
     <meta name="description" content="Welcome to Ghozi Portfolio.  Embeded System, Internet of Things, Web Enthusiast" />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./assets/css/palette.css?v=13">
-    <link rel="stylesheet" href="./assets/css/style.css?v=13">
+    <link rel="stylesheet" href="./assets/css/style.css?v=14">
     <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
     <link rel="stylesheet" href="./assets/css/experience.css?v=12">
@@ -68,10 +68,8 @@
       </div>
     </div>
 <div class="image" data-tilt>
-    <img src="./assets/images/ghozi-portrait-420.webp"
-         srcset="./assets/images/ghozi-portrait-420.webp 420w, ./assets/images/ghozi-portrait-840.webp 840w"
-         sizes="(max-width: 850px) min(70vw, 260px), min(29vw, 420px)"
-         width="840" height="1260" fetchpriority="high" alt="Formal portrait of Ghozi Yusuf Matdoan">
+    <img src="./assets/images/ghozi-portrait-original.jpg"
+         width="853" height="1280" fetchpriority="high" alt="Formal portrait of Ghozi Yusuf Matdoan">
 </div>
 </section>
 <!-- hero section ends -->
@@ -83,18 +81,14 @@
     
     <div class="row">
 
-    <div class="about-gallery" aria-label="Photos of Ghozi">
-        <div class="about-photo-stack" id="about-photos">
+    <div class="about-gallery" role="group" aria-label="Photos of Ghozi">
+        <div class="about-photo-stack">
             <figure class="about-photo is-active">
               <img src="./assets/images/ghozi-about-graduation.webp" width="600" height="800" loading="lazy" decoding="async" alt="Ghozi Yusuf Matdoan in his graduation attire">
             </figure>
             <figure class="about-photo" aria-hidden="true">
               <img src="./assets/images/ghozi-about-traditional.webp" width="600" height="771" loading="lazy" decoding="async" alt="Ghozi Yusuf Matdoan in traditional attire">
             </figure>
-        </div>
-        <div class="about-photo-controls" role="group" aria-label="Select a photo" hidden>
-            <button type="button" aria-pressed="true" aria-controls="about-photos" aria-label="Show photo 1"></button>
-            <button type="button" aria-pressed="false" aria-controls="about-photos" aria-label="Show photo 2"></button>
         </div>
     </div>
     <div class="content">
@@ -235,13 +229,11 @@
 
 <!-- contact section starts -->
 <section class="contact" id="contact">
+  <h2 class="heading" id="contact-heading">Get in <span>Touch</span></h2>
   <div class="contact-card">
-    <div class="contact-intro">
-      <h2 class="heading" id="contact-heading">Get in <span>Touch</span></h2>
-      <div class="contact-visual">
-        <img src="./assets/images/contact-technician-illustration.webp" width="960" height="720"
-             loading="lazy" decoding="async" alt="Illustration of an automation technician using a tablet beside a PLC cabinet">
-      </div>
+    <div class="contact-visual">
+      <img src="./assets/images/contact-technician-illustration.webp" width="960" height="720"
+           loading="lazy" decoding="async" alt="Illustration of an automation technician using a tablet beside a PLC cabinet">
     </div>
     <form id="contact-form" class="contact-form" aria-labelledby="contact-heading">
       <div class="contact-fields">
@@ -321,7 +313,7 @@
 <!-- footer section ends -->
 
 <a class="whatsapp-link" href="https://wa.me/6285776254687" aria-label="Chat on WhatsApp"
-   target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+   target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
 
 <!-- scroll top btn -->
 <a href="#home" aria-label="Back to top" class="fas fa-angle-up" id="scroll-top"></a>
@@ -331,7 +323,7 @@
 <script src="./assets/js/navigation.js" defer></script>
 <script src="./assets/js/particles.min.js" defer></script>
 <script type="module" src="./assets/js/app.js?v=12"></script>
-<script type="module" src="./assets/js/script.js?v=12"></script>
+<script type="module" src="./assets/js/script.js?v=14"></script>
 
 </body>
 </html>
