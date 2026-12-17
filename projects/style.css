@@ -160,9 +160,11 @@ header .navbar ul li a:hover{
   background: var(--portfolio-purple-section);
   margin-top: 5rem;
 }
-.work .heading,
-.work .heading span {
+.work .heading {
   color: var(--portfolio-white);
+}
+.work .heading span {
+  color: var(--portfolio-yellow);
 }
 .work h2{
   padding: 1rem;
@@ -257,7 +259,7 @@ header .navbar ul li a:hover{
   right: 2rem;
   padding: 1rem 1.5rem;
   font-size: 2rem;
-  background: #ffae00;
+  background: var(--portfolio-yellow);
   color: rgb(13, 0, 44);
   border-radius: 5rem;
   transition: 1s linear;

@@ -569,9 +569,11 @@ html[data-motion="on"] .about-photo img {
   padding-bottom: 3rem;
   background: var(--portfolio-purple-section);
 }
-.skills .heading,
-.skills .heading span {
+.skills .heading {
   color: var(--portfolio-white);
+}
+.skills .heading span {
+  color: var(--portfolio-yellow);
 }
 .skill-filters {
   display: flex;
@@ -818,9 +820,11 @@ html[data-motion="on"] .skill-list li:active img {
 .work {
   background: var(--portfolio-purple-section);
 }
-.work .heading,
-.work .heading span {
+.work .heading {
   color: var(--portfolio-white);
+}
+.work .heading span {
+  color: var(--portfolio-yellow);
 }
 .work h2 {
   padding: 1rem;
@@ -1082,7 +1086,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
 }
 .footer .box-container .box p i {
   padding-right: 1rem;
-  color: #ffae00;
+  color: var(--portfolio-yellow);
 }
 .footer .box-container .box a {
   font-size: 1.5rem;
@@ -1091,7 +1095,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   display: block;
 }
 .footer .box-container .box a:hover {
-  color: #ffae00;
+  color: var(--portfolio-yellow);
 }
 .footer .box-container .box .share {
   display: flex;
@@ -1115,7 +1119,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   background: transparent;
   transform: scale(0.98);
   border: 0.1rem solid rgb(180, 178, 178);
-  color: #ffae00;
+  color: var(--portfolio-yellow);
 }
 .footer .credit {
   padding: 1rem 0 0 0;
@@ -1127,7 +1131,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   border-top: 0.1rem solid #fff3;
 }
 .footer .credit a {
-  color: #ffae00;
+  color: var(--portfolio-yellow);
 }
 .footer .fa {
   color: #e90606;
@@ -1186,7 +1190,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
   right: 2rem;
   padding: 1rem 1.5rem;
   font-size: 2rem;
-  background: #ffae00;
+  background: var(--portfolio-yellow);
   color: rgb(13, 0, 44);
   border-radius: 50%;
   transition: 1s linear;
@@ -1216,7 +1220,7 @@ html[data-motion="on"] .contact-visual[data-visible]::after {
 }
 .whatsapp-link:focus-visible,
 #music-toggle:focus-visible {
-  outline: 2px solid #ffb000;
+  outline: 2px solid var(--portfolio-yellow);
   outline-offset: 3px;
 }
 #music-toggle {
