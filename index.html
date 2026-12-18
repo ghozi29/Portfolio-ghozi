@@ -8,9 +8,9 @@
     <meta name="description" content="Portofolio Ghozi Yusuf Matdoan. Kenali pengalaman dan proyek saya di bidang teknik elektro, otomasi industri, dan IoT." />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./assets/css/palette.css?v=15">
-    <link rel="stylesheet" href="./assets/css/site-chrome.css?v=17">
+    <link rel="stylesheet" href="./assets/css/site-chrome.css?v=19">
     <link rel="stylesheet" href="./assets/css/style.css?v=18">
-    <link rel="stylesheet" href="./assets/css/certificates.css?v=18">
+    <link rel="stylesheet" href="./assets/css/certificates.css?v=19">
     <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
     <link rel="stylesheet" href="./assets/css/experience.css?v=16">
@@ -31,11 +31,11 @@
     <ul lang="en">
       <li><a aria-current="location" href="#home">Home</a></li>
       <li><a href="#about">About Me</a></li>
+      <li><a href="#skills">Skill</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#work">Project</a></li>
-      <li><a href="#skills">Skill</a></li>
-      <li><a href="#certification">Certification</a></li>
       <li><a href="#education">Education</a></li>
+      <li><a href="#certification">Certification</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -119,6 +119,16 @@
 </section>
 <!-- about section ends -->
 
+<section class="skills" id="skills">
+
+    <h2 class="heading"><i class="fas fa-laptop-code"></i> Keterampilan <span>teknis</span></h2>
+
+    <div class="skill-filters" id="skillFilters" role="group" aria-label="Saring keterampilan berdasarkan kategori" hidden></div>
+    <div class="skills-groups" id="skillsContainer"></div>
+    <p class="skill-filter-status" id="skillFilterStatus" role="status"></p>
+    <p id="skills-status" role="status"></p>
+</section>
+
 <section class="experience" id="experience">
   <h2 class="heading"><i class="fas fa-briefcase" aria-hidden="true"></i> Pengalaman</h2>
   <ol class="experience-list">
@@ -172,35 +182,6 @@
 
 </section>
 
-<section class="skills" id="skills">
-
-    <h2 class="heading"><i class="fas fa-laptop-code"></i> Keterampilan <span>teknis</span></h2>
-
-    <div class="skill-filters" id="skillFilters" role="group" aria-label="Saring keterampilan berdasarkan kategori" hidden></div>
-    <div class="skills-groups" id="skillsContainer"></div>
-    <p class="skill-filter-status" id="skillFilterStatus" role="status"></p>
-    <p id="skills-status" role="status"></p>
-</section>
-
-<section class="certification" id="certification">
-  <h2 class="heading"><i class="fas fa-award" aria-hidden="true"></i> <span>Sertifikasi</span></h2>
-  <ul class="certificate-list">
-    <li class="certificate">
-      <h3>Penanggung Jawab Pengendalian Pencemaran Air</h3>
-      <p>Sertifikasi BNSP melalui PT Cendikia Azza C · <time datetime="2026">2026</time></p>
-    </li>
-    <li class="certificate">
-      <h3>Penanggung Jawab Pengendalian Pencemaran Udara</h3>
-      <p>Sertifikasi BNSP melalui PT Cendikia Azza C · <time datetime="2026">2026</time></p>
-    </li>
-    <li class="certificate">
-      <h3>K3 Listrik</h3>
-      <p>Pelatihan · Detech Corporation · <time datetime="2026">2026</time></p>
-    </li>
-  </ul>
-  <a class="certificate-action" href="./certificates/">Lihat semua sertifikat <span aria-hidden="true">→</span></a>
-</section>
-
 <section class="education" id="education">
 
   <h2 class="heading"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Riwayat <span>pendidikan</span></h2>
@@ -219,6 +200,32 @@
     </div>
 
 </div>
+</section>
+
+<section class="certification" id="certification" aria-labelledby="certification-heading">
+  <div class="certificate-preview">
+    <div class="certificate-preview-intro">
+      <h2 id="certification-heading">Sertifikasi</h2>
+      <a class="certificate-action" href="./certificates/">Lihat semua sertifikat</a>
+    </div>
+  <div class="certificate-chapter">
+    <time class="certificate-year" datetime="2026">2026</time>
+    <ul class="certificate-list">
+      <li class="certificate">
+        <h3>Penanggung Jawab Pengendalian Pencemaran Air</h3>
+        <p>Sertifikasi BNSP melalui PT Cendikia Azza C</p>
+      </li>
+      <li class="certificate">
+        <h3>Penanggung Jawab Pengendalian Pencemaran Udara</h3>
+        <p>Sertifikasi BNSP melalui PT Cendikia Azza C</p>
+      </li>
+      <li class="certificate">
+        <h3>K3 Listrik</h3>
+        <p>Pelatihan · Detech Corporation</p>
+      </li>
+    </ul>
+  </div>
+  </div>
 </section>
 
 <!-- contact section starts -->
@@ -264,16 +271,11 @@
 
 
 <footer class="footer">
-  <h2>Kontak</h2>
   <address>
     <ul class="footer-details">
       <li><a href="tel:+6285776254687"><i class="fas fa-phone" aria-hidden="true"></i> +62 857-7625-4687</a></li>
       <li><a href="mailto:ghoziskripsi@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> ghoziskripsi@gmail.com</a></li>
       <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Jakarta, Indonesia</li>
-    </ul>
-    <ul class="footer-socials">
-      <li><a href="https://linkedin.com/in/ghozi-yusuf-matdoan" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
-      <li><a href="https://github.com/ghozi2908" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a></li>
     </ul>
   </address>
 </footer>
