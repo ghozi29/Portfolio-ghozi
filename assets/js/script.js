@@ -1,5 +1,5 @@
-import { readJson, renderProjects } from './project-cards.js?v=16';
-import { enableTilt, isMotionEnabled } from './interactions.js?v=16';
+import { readJson, renderProjects } from './project-cards.js?v=17';
+import { enableTilt, isMotionEnabled } from './interactions.js?v=17';
 
 const skillsContainer = document.querySelector('#skillsContainer');
 const skillFilters = document.querySelector('#skillFilters');
@@ -9,13 +9,15 @@ const form = document.querySelector('#contact-form');
 const contactStatus = document.querySelector('#contact-status');
 const contactVisual = document.querySelector('.contact-visual');
 const contactCard = contactVisual.closest('.contact-card');
-const music = document.querySelector('#bg-music');
-const musicToggle = document.querySelector('#music-toggle');
 
 function initializeAboutGallery(gallery) {
     const stack = gallery.querySelector('.about-photo-stack');
     const photos = [...stack.querySelectorAll('.about-photo')];
+    const updateStack = index => photos.forEach((photo, position) => {
+        photo.style.setProperty('--stack-depth', (position - index + photos.length) % photos.length);
+    });
     let activeIndex = 0;
+    updateStack(activeIndex);
     let inView = !('IntersectionObserver' in window);
     let timer;
 
@@ -26,6 +28,7 @@ function initializeAboutGallery(gallery) {
         outgoing.setAttribute('aria-hidden', 'true');
 
         activeIndex = (activeIndex + 1) % photos.length;
+        updateStack(activeIndex);
         const incoming = photos[activeIndex];
         incoming.classList.remove('is-rotating-back');
         incoming.classList.add('is-active');
@@ -110,12 +113,13 @@ function renderSkillFilters(categories) {
         button.setAttribute('aria-pressed', String(!category));
         return button;
     }));
+    const buttons = [...skillFilters.querySelectorAll('.skill-filter')];
+    const initial = buttons.find(button => button.dataset.category === 'Otomasi industri') ?? buttons[0];
+    selectSkillFilter(initial);
     skillFilters.hidden = false;
 }
 
-skillFilters.addEventListener('click', event => {
-    const selected = event.target.closest('.skill-filter');
-    if (!selected) return;
+function selectSkillFilter(selected) {
     const category = selected.dataset.category;
 
     for (const button of skillFilters.querySelectorAll('.skill-filter')) {
@@ -130,6 +134,11 @@ skillFilters.addEventListener('click', event => {
     skillFilterStatus.textContent = category
         ? `Menampilkan ${visibleCount} keterampilan dalam kategori ${category}.`
         : `Menampilkan semua ${visibleCount} keterampilan.`;
+}
+
+skillFilters.addEventListener('click', event => {
+    const selected = event.target.closest('.skill-filter');
+    if (selected) selectSkillFilter(selected);
 });
 
 document.querySelectorAll('[data-tilt]').forEach(photo => enableTilt(photo, photo.querySelector('img'), 15));
@@ -139,7 +148,7 @@ readJson('./skills.json?v=16')
     .catch(() => { document.querySelector('#skills-status').textContent = 'Daftar keterampilan belum dapat ditampilkan. Silakan coba lagi nanti.'; });
 
 readJson('./projects/projects.json?v=16')
-    .then(projects => renderProjects(projectsContainer, projects.filter(project => project.category !== 'android').slice(0, 6)))
+    .then(projects => renderProjects(projectsContainer, projects.filter(project => project.category !== 'android').slice(0, 3)))
     .catch(() => { projectsContainer.textContent = 'Daftar proyek belum dapat ditampilkan. Silakan coba lagi nanti.'; });
 
 if ('IntersectionObserver' in window) {
@@ -207,18 +216,3 @@ form.addEventListener('submit', async event => {
         submitButton.disabled = false;
     }
 });
-
-musicToggle.addEventListener('click', async () => {
-    if (!music.paused) {
-        music.pause();
-        return;
-    }
-
-    try {
-        await music.play();
-    } catch {
-        musicToggle.textContent = 'Coba putar musik lagi';
-    }
-});
-music.addEventListener('play', () => { musicToggle.textContent = 'Jeda musik latar'; });
-music.addEventListener('pause', () => { musicToggle.textContent = 'Putar musik latar'; });

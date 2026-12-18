@@ -1,44 +1,48 @@
 const motionKey = 'portfolio-motion';
 const toggle = document.querySelector('#motion-toggle');
-let motionEnabled = true;
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionOverride;
 
 try {
-    motionEnabled = localStorage.getItem(motionKey) !== 'off';
+    const saved = localStorage.getItem(motionKey);
+    if (saved === 'on' || saved === 'off') motionOverride = saved === 'on';
 } catch {
     // The page control still works when browser storage is unavailable.
 }
 
 export function isMotionEnabled() {
-    return motionEnabled;
+    return motionOverride ?? !motionPreference.matches;
 }
 
 function applyMotionPreference() {
+    const motionEnabled = isMotionEnabled();
     document.documentElement.dataset.motion = motionEnabled ? 'on' : 'off';
-    if (toggle) toggle.textContent = motionEnabled ? 'Jeda animasi' : 'Putar animasi';
+    toggle?.setAttribute('aria-label', motionEnabled ? 'Jeda animasi' : 'Putar animasi');
+    document.dispatchEvent(new Event('portfolio-motion-change'));
 }
 
 applyMotionPreference();
+motionPreference.addEventListener('change', applyMotionPreference);
 if (toggle) {
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
-        motionEnabled = !motionEnabled;
+        motionOverride = !isMotionEnabled();
         try {
-            localStorage.setItem(motionKey, motionEnabled ? 'on' : 'off');
+            localStorage.setItem(motionKey, motionOverride ? 'on' : 'off');
         } catch {
             // Keep the choice for this page when storage is unavailable.
         }
         applyMotionPreference();
-        document.dispatchEvent(new Event('portfolio-motion-change'));
     });
 }
 
 export function enableTilt(element, surface = element, degrees = 10) {
     surface.dataset.tiltSurface = '';
     element.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse' && motionEnabled) surface.dataset.tiltActive = '';
+        if (event.pointerType === 'mouse' && isMotionEnabled()) surface.dataset.tiltActive = '';
     });
     element.addEventListener('pointermove', event => {
-        if (event.pointerType !== 'mouse' || !motionEnabled) return;
+        if (event.pointerType !== 'mouse' || !isMotionEnabled()) return;
 
         const bounds = element.getBoundingClientRect();
         if (!bounds.width || !bounds.height) return;
@@ -66,7 +70,7 @@ let lastStarTime = -Infinity;
 let colorIndex = 0;
 
 document.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !motionEnabled ||
+    if (event.pointerType !== 'mouse' || !isMotionEnabled() ||
         event.timeStamp - lastStarTime < 30 || stars.childElementCount >= 18) return;
 
     lastStarTime = event.timeStamp;
@@ -88,7 +92,7 @@ document.querySelectorAll('.experience-card, .education .box-container .box')
     .forEach(card => enableTilt(card, card, 4));
 
 document.addEventListener('portfolio-motion-change', () => {
-    if (!motionEnabled) {
+    if (!isMotionEnabled()) {
         stars.replaceChildren();
         for (const surface of document.querySelectorAll('[data-tilt-active]')) {
             delete surface.dataset.tiltActive;

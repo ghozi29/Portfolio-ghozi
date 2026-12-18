@@ -1,4 +1,4 @@
-import { enableTilt } from './interactions.js?v=16';
+import { enableTilt } from './interactions.js?v=17';
 
 export async function readJson(url) {
     const response = await fetch(url);

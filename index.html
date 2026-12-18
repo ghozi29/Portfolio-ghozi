@@ -8,7 +8,8 @@
     <meta name="description" content="Portofolio Ghozi Yusuf Matdoan. Kenali pengalaman dan proyek saya di bidang teknik elektro, otomasi industri, dan IoT." />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./assets/css/palette.css?v=15">
-    <link rel="stylesheet" href="./assets/css/style.css?v=16">
+    <link rel="stylesheet" href="./assets/css/site-chrome.css?v=17">
+    <link rel="stylesheet" href="./assets/css/style.css?v=17">
     <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
     <link rel="stylesheet" href="./assets/css/experience.css?v=16">
@@ -21,29 +22,29 @@
 <body>
 
 <!-- navbar starts -->
-<header>
-        <a href="./" class="logo"><i class="fab fa-node-js"></i> Ghozi</a>
-
-        <button type="button" id="menu" aria-label="Buka menu navigasi"
-                aria-controls="main-nav" aria-expanded="false"></button>
-        <nav class="navbar" id="main-nav" aria-label="Navigasi utama">
-            <ul>
-            <li><a class="active" href="#home">Beranda</a></li>
-            <li><a href="#about">Tentang</a></li>
-            <li><a href="#skills">Keterampilan</a></li>
-            <li><a href="#education">Pendidikan</a></li>
-            <li><a href="#work">Proyek</a></li>
-            <li><a href="#experience">Pengalaman</a></li>
-            <li><a href="#contact">Kontak</a></li>
-            </ul>
-        </nav>
+<header class="site-header">
+  <a href="./" class="logo"><i class="fas fa-microchip" aria-hidden="true"></i> Ghozi</a>
+  <button type="button" id="menu" aria-label="Buka menu navigasi"
+          aria-controls="main-nav" aria-expanded="false"></button>
+  <nav class="navbar" id="main-nav" aria-label="Navigasi utama">
+    <ul lang="en">
+      <li><a aria-current="location" href="#home">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#work">Project</a></li>
+      <li><a href="#skills">Skill</a></li>
+      <li><a href="#certification">Certification</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 <!-- navbar ends -->
 <!-- hero section starts -->
 <section class="home" id="home">
-    <div id="particles-js" aria-hidden="true"></div>
+    <canvas class="hero-circuit" aria-hidden="true"></canvas>
     <div class="content">
-    <h2>Halo!<br/> Saya Ghozi Yusuf<span> Matdoan</span></h2>
+    <h1 lang="en">Hi, I’m Ghozi Yusuf<span> Matdoan</span></h1>
     <p class="hero-role">
       <span class="hero-role-accessible">Saya tertarik pada teknologi IoT dan otomasi industri.</span>
       <span class="hero-role-visual notranslate" translate="no" aria-hidden="true">
@@ -55,15 +56,11 @@
       <a href="#about" class="btn"><span>Tentang saya</span>
         <i class="fas fa-arrow-circle-down" aria-hidden="true"></i>
       </a>
-      <button type="button" class="motion-toggle" id="motion-toggle" hidden>Jeda animasi</button>
     </div>
     <div class="socials">
         <ul class="social-icons">
           <li><a class="linkedin" aria-label="LinkedIn" href="https://linkedin.com/in/ghozi-yusuf-matdoan" target="_blank"><i class="fab fa-linkedin"></i></a></li> 
           <li><a class="github" aria-label="GitHub" href="https://github.com/ghozi2908" target="_blank"><i class="fab fa-github"></i></a></li>
-          <li><a class="telegram" aria-label="Telegram" href="https://t.me/GhoziYusuf" target="_blank"><i class="fab fa-telegram-plane"></i></a></li>
-          <li><a class="instagram" aria-label="Instagram" href="https://www.instagram.com/ghozi.ym"><i class="fab fa-instagram" target="_blank"></i></a></li>
-          <li><a class="youtube" aria-label="YouTube" href="https://youtube.com/@tualgaming7868?si=3u6uIV0njtuRmdeK" target="_blank"><i class="fab fa-youtube"></i></a></li>
         </ul>
       </div>
     </div>
@@ -71,6 +68,7 @@
     <img src="./assets/images/ghozi-portrait-original.jpg"
          width="853" height="1280" fetchpriority="high" alt="Potret resmi Ghozi Yusuf Matdoan">
 </div>
+<button type="button" class="motion-toggle" id="motion-toggle" aria-label="Jeda animasi" hidden></button>
 </section>
 <!-- hero section ends -->
 
@@ -92,20 +90,18 @@
         </div>
     </div>
     <div class="content">
-        <h3>Saya Ghozi</h3>
+        <h3>Ghozi Yusuf Matdoan</h3>
         <span class="tag">Insinyur elektro</span>
 
-        <p>Saya bekerja sebagai supervisor pemeliharaan dan teknik di industri farmasi. Saya lulus dari program sarjana Teknik Elektro dengan konsentrasi Instrumentasi dan Kendali. Dalam pekerjaan sehari-hari, saya mengawasi perawatan mesin produksi dan sistem utilitas, mengoordinasikan mandor dan teknisi, serta menyusun dokumen teknis. Saya melaporkan hasil pekerjaan langsung kepada manajer.</p>
-
-        <p>Selain memimpin tim dan mengelola kegiatan operasional, saya memprogram PLC, mengatur inverter, serta mengembangkan sistem IoT, situs web, dan aplikasi pembelajaran mesin. Saya juga merancang sistem elektronika tegangan rendah dan papan sirkuit cetak (PCB), serta menganalisis skema kelistrikan.</p>
+        <p>Sebagai supervisor pemeliharaan dan teknik di industri farmasi, saya mengoordinasikan tim teknisi dan mengawasi perawatan mesin produksi serta sistem utilitas.</p>
+        <p>Latar belakang Teknik Elektro dengan konsentrasi Instrumentasi dan Kendali mendukung pekerjaan saya dalam pemrograman PLC, pengaturan inverter, pengembangan IoT, dan perancangan rangkaian elektronik.</p>
 
         <div class="box-container">
             <div class="box">
-              <p><span>Surel:</span> ghoziskripsi@gmail.com</p>
-              <p><span>Lokasi:</span> Jakarta Selatan, Indonesia</p>
+              <p lang="en"><span>Location:</span> South Jakarta, Indonesia</p>
             </div>
         </div>
-        
+
         <div class="resumebtn">
             <a href="https://drive.google.com/drive/folders/1gYgnNAHXrvBEEp55tyXb6-wsHM4pv7SK?usp=sharing" target="_blank" class="btn"><span>Daftar riwayat hidup (CV)</span>
                 <i class="fas fa-chevron-right"></i>
@@ -117,72 +113,6 @@
 </section>
 <!-- about section ends -->
 
-<!-- skills section starts -->
-<section class="skills" id="skills">
-
-    <h2 class="heading"><i class="fas fa-laptop-code"></i> Keterampilan <span>teknis</span></h2>
-
-    <div class="skill-filters" id="skillFilters" role="group" aria-label="Saring keterampilan berdasarkan kategori" hidden></div>
-    <div class="skills-groups" id="skillsContainer"></div>
-    <p class="skill-filter-status" id="skillFilterStatus" role="status"></p>
-    <p id="skills-status" role="status"></p>
-</section>
-<!-- skills section ends -->
-
-
-<!-- education section starts -->
-<section class="education" id="education">
-
-  <h1 class="heading"><i class="fas fa-graduation-cap"></i> Riwayat <span>pendidikan</span></h1>
-
-    <p class="qoute">Pendidikan melatih kita untuk berpikir dan memahami hal-hal yang kita pelajari.</p>
-
-    <div class="box-container">
-
-    <div class="box">
-        <div class="image">
-        <img src="./assets/images/educat/universitas.png" loading="lazy" decoding="async" alt="">
-        </div>
-        <div class="content">
-        <h3>Teknik Elektro</h3>
-        <p>Universitas Sultan Ageng Tirtayasa · IPK 3,64 dari 4,00</p>
-        <h4>2020–2024 · Lulus</h4>
-        </div>
-    </div>
-
-    <div class="box">
-      <div class="image">
-      <img src="./assets/images/educat/sekolah.png" loading="lazy" decoding="async" alt="">
-      </div>
-      <div class="content">
-      <h3>Matematika dan Ilmu Pengetahuan Alam (MIPA)</h3>
-      <p>SMAN 7 Jakarta</p>
-      <h4>2017–2020 · Lulus</h4>
-      </div>
-    </div>
-
-</div>
-</section>
-<!-- education section ends -->
-
-
-<!-- work project section starts -->
-<section class="work" id="work">
-
-  <h2 class="heading"><i class="fas fa-laptop-code"></i> Proyek <span>saya</span></h2>
-
-  <div class="box-container"></div>
-
-<div class="viewall">
-  <a href="./projects/" class="btn"><span>Lihat semua proyek</span>
-    <i class="fas fa-arrow-right"></i>
-</a>
-</div>
-
-</section>
-<!-- work project section ends -->
-
-<!-- experience section starts -->
 <section class="experience" id="experience">
   <h2 class="heading"><i class="fas fa-briefcase" aria-hidden="true"></i> Pengalaman</h2>
   <ol class="experience-list">
@@ -221,7 +151,88 @@
     <span>Lihat semua pengalaman</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
   </a>
 </section>
-<!-- experience section ends -->
+
+<section class="work" id="work">
+
+  <h2 class="heading"><i class="fas fa-laptop-code"></i> Proyek <span>saya</span></h2>
+
+  <div class="box-container"></div>
+
+<div class="viewall">
+  <a href="./projects/" class="btn"><span>Lihat semua proyek</span>
+    <i class="fas fa-arrow-right"></i>
+</a>
+</div>
+
+</section>
+
+<section class="skills" id="skills">
+
+    <h2 class="heading"><i class="fas fa-laptop-code"></i> Keterampilan <span>teknis</span></h2>
+
+    <div class="skill-filters" id="skillFilters" role="group" aria-label="Saring keterampilan berdasarkan kategori" hidden></div>
+    <div class="skills-groups" id="skillsContainer"></div>
+    <p class="skill-filter-status" id="skillFilterStatus" role="status"></p>
+    <p id="skills-status" role="status"></p>
+</section>
+
+<section class="certification" id="certification">
+  <h2 class="heading"><i class="fas fa-award" aria-hidden="true"></i> <span>Sertifikasi</span></h2>
+  <ul class="certificate-list">
+    <li class="certificate">
+      <h3>Penanggung Jawab Pengendalian Pencemaran Air</h3>
+      <p>Sertifikasi BNSP melalui PT Cendikia Azza C · <time datetime="2026">2026</time></p>
+    </li>
+    <li class="certificate">
+      <h3>Penanggung Jawab Pengendalian Pencemaran Udara</h3>
+      <p>Sertifikasi BNSP melalui PT Cendikia Azza C · <time datetime="2026">2026</time></p>
+    </li>
+    <li class="certificate">
+      <h3>K3 Listrik</h3>
+      <p>Pelatihan · Detech Corporation · <time datetime="2026">2026</time></p>
+    </li>
+    <li class="certificate">
+      <h3>Instalasi Sistem Pneumatik Berbasis PLC</h3>
+      <p>Sertifikasi BNSP · <time datetime="2024">2024</time></p>
+    </li>
+    <li class="certificate">
+      <h3>Kendali Kelistrikan dan Pneumatik Berbasis PLC</h3>
+      <p>Pelatihan · BBPVP Serang</p>
+    </li>
+    <li class="certificate">
+      <h3>Magang Riset dan Pengembangan Teknik</h3>
+      <p>PT Origin Wiracipta Lestari · <time datetime="2024">2024</time></p>
+    </li>
+    <li class="certificate">
+      <h3>Studi Independen Kecerdasan Buatan</h3>
+      <p>PT Orbit Ventura Academy · <time datetime="2023">2023</time></p>
+    </li>
+    <li class="certificate">
+      <h3>Asisten Laboratorium</h3>
+      <p>Universitas Sultan Ageng Tirtayasa · <time datetime="2023">2023</time></p>
+    </li>
+  </ul>
+</section>
+
+<section class="education" id="education">
+
+  <h2 class="heading"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Riwayat <span>pendidikan</span></h2>
+
+    <div class="box-container">
+
+    <div class="box">
+        <div class="image">
+        <img src="./assets/images/educat/universitas.png" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="content">
+        <h3>Sarjana Teknik Elektro</h3>
+        <p>Universitas Sultan Ageng Tirtayasa · IPK 3,64 dari 4,00</p>
+        <h4>2020–2024 · Lulus</h4>
+        </div>
+    </div>
+
+</div>
+</section>
 
 <!-- contact section starts -->
 <section class="contact" id="contact">
@@ -265,48 +276,20 @@
 <!-- contact section ends -->
 
 
-<!-- footer section starts -->
-<section class="footer">
-
-  <div class="box-container">
-
-      <div class="box">
-          <h3>Portofolio Ghozi</h3>
-          <p>Terima kasih sudah melihat portofolio saya. Anda bisa menghubungi saya lewat media sosial atau WhatsApp.</p>
-          <button type="button" id="music-toggle" aria-controls="bg-music">Putar musik latar</button>
-          <audio id="bg-music" preload="none" loop src="./assets/music/Victory.mp3"></audio>
-      </div>
-
-      <div class="box">
-          <h3>Tautan cepat</h3>
-          <a href="#home"><i class="fas fa-chevron-circle-right"></i> Beranda</a>
-          <a href="#about"><i class="fas fa-chevron-circle-right"></i> Tentang</a>
-          <a href="#skills"><i class="fas fa-chevron-circle-right"></i> Keterampilan</a>
-          <a href="#education"><i class="fas fa-chevron-circle-right"></i> Pendidikan</a>
-          <a href="#work"><i class="fas fa-chevron-circle-right"></i> Proyek</a>
-          <a href="#experience"><i class="fas fa-chevron-circle-right"></i> Pengalaman</a>
-      </div>
-
-      <div class="box">
-        <h3>Informasi kontak</h3>
-        <p> <i class="fas fa-phone"></i>+62 857-7625-4687</p>
-        <p> <i class="fas fa-envelope"></i>ghoziskripsi@gmail.com</p>
-        <p> <i class="fas fa-map-marked-alt"></i>Jakarta, Indonesia</p>
-        <div class="share">
-
-            <a href="https://linkedin.com/in/ghozi-yusuf-matdoan" class="fab fa-linkedin" aria-label="LinkedIn" target="_blank"></a>
-            <a href="https://github.com/ghozi2908" class="fab fa-github" aria-label="GitHub" target="_blank"></a>
-            <a href="mailto:ghoziyusuf1@gmail.com" class="fas fa-envelope" aria-label="Surel" target="_blank"></a>
-            <a href="https://youtube.com/@tualgaming7868?si=3u6uIV0njtuRmdeK" class="fab fa-youtube" aria-label="YouTube" target="_blank"></a>
-            <a href="https://t.me/GhoziYusuf" class="fab fa-telegram-plane" aria-label="Telegram" target="_blank"></a>
-        </div>
-      </div>
-  </div>
-
-  <h1 class="credit">Dibuat oleh <i class="fa fa-heart pulse" aria-hidden="true"></i> <a href="https://linkedin.com/in/ghozi-yusuf-matdoan"> Ghozi Yusuf Matdoan</a></h1>
-
-</section>
-<!-- footer section ends -->
+<footer class="footer">
+  <h2>Kontak</h2>
+  <address>
+    <ul class="footer-details">
+      <li><a href="tel:+6285776254687"><i class="fas fa-phone" aria-hidden="true"></i> +62 857-7625-4687</a></li>
+      <li><a href="mailto:ghoziskripsi@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> ghoziskripsi@gmail.com</a></li>
+      <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Jakarta, Indonesia</li>
+    </ul>
+    <ul class="footer-socials">
+      <li><a href="https://linkedin.com/in/ghozi-yusuf-matdoan" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+      <li><a href="https://github.com/ghozi2908" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+    </ul>
+  </address>
+</footer>
 
 <a class="whatsapp-link" href="https://wa.me/6285776254687" aria-label="Hubungi saya lewat WhatsApp"
    target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
@@ -316,10 +299,9 @@
 <!-- scroll back to top -->
 
 
-<script src="./assets/js/navigation.js?v=16" defer></script>
-<script src="./assets/js/particles.min.js" defer></script>
-<script type="module" src="./assets/js/app.js?v=16"></script>
-<script type="module" src="./assets/js/script.js?v=16"></script>
+<script src="./assets/js/navigation.js?v=17" defer></script>
+<script type="module" src="./assets/js/app.js?v=17"></script>
+<script type="module" src="./assets/js/script.js?v=17"></script>
 
 </body>
 </html>
