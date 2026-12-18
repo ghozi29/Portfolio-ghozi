@@ -1029,34 +1029,3 @@ body > section:not(.home, .experience) {
   max-width: 117rem;
   margin-inline: auto;
 }
-
-.certification {
-  background: #f8f4fe;
-}
-.certificate-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
-  gap: 1rem;
-  max-width: 108rem;
-  margin: 2rem auto 0;
-  list-style: none;
-}
-.certificate {
-  padding: 1.4rem 1.5rem;
-  border: 1px solid var(--portfolio-border);
-  border-inline-start: 3px solid var(--portfolio-purple);
-  border-radius: .95rem;
-  background: #fff;
-}
-.certificate h3 {
-  color: var(--portfolio-ink);
-  font-size: 1.5rem;
-  line-height: 1.4;
-}
-.certificate p {
-  margin-top: .5rem;
-  color: var(--portfolio-muted);
-  font-size: 1.35rem;
-  line-height: 1.5;
-  text-align: left;
-}

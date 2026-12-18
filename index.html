@@ -9,7 +9,8 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./assets/css/palette.css?v=15">
     <link rel="stylesheet" href="./assets/css/site-chrome.css?v=17">
-    <link rel="stylesheet" href="./assets/css/style.css?v=17">
+    <link rel="stylesheet" href="./assets/css/style.css?v=18">
+    <link rel="stylesheet" href="./assets/css/certificates.css?v=18">
     <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
     <link rel="stylesheet" href="./assets/css/experience.css?v=16">
@@ -65,8 +66,10 @@
       </div>
     </div>
 <div class="image" data-tilt>
-    <img src="./assets/images/ghozi-portrait-original.jpg"
-         width="853" height="1280" fetchpriority="high" alt="Potret resmi Ghozi Yusuf Matdoan">
+    <img src="./assets/images/ghozi-sky-blue-840.webp"
+         srcset="./assets/images/ghozi-sky-blue-420.webp 420w, ./assets/images/ghozi-sky-blue-840.webp 840w"
+         sizes="(max-width: 850px) 260px, 420px" width="840" height="840"
+         fetchpriority="high" alt="Ghozi Yusuf Matdoan mengenakan jas dan dasi berlatar biru langit">
 </div>
 <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Jeda animasi" hidden></button>
 </section>
@@ -82,10 +85,13 @@
     <div class="about-gallery" role="group" aria-label="Foto Ghozi">
         <div class="about-photo-stack">
             <figure class="about-photo is-active">
-              <img src="./assets/images/ghozi-about-graduation.webp" width="600" height="800" loading="lazy" decoding="async" alt="Ghozi Yusuf Matdoan dalam busana wisuda">
+              <img src="./assets/images/ghozi-about-workwear.webp" width="600" height="870" loading="lazy" decoding="async" alt="Ghozi mengenakan seragam kerja dan pelindung telinga">
             </figure>
             <figure class="about-photo" aria-hidden="true">
-              <img src="./assets/images/ghozi-about-traditional.webp" width="600" height="771" loading="lazy" decoding="async" alt="Ghozi Yusuf Matdoan dalam busana adat">
+              <img src="./assets/images/ghozi-about-formal.webp" width="600" height="800" loading="lazy" decoding="async" alt="Potret seluruh badan Ghozi mengenakan jas dan dasi">
+            </figure>
+            <figure class="about-photo" aria-hidden="true">
+              <img src="./assets/images/ghozi-about-graduation.webp" width="600" height="800" loading="lazy" decoding="async" alt="Ghozi mengenakan busana wisuda">
             </figure>
         </div>
     </div>
@@ -191,27 +197,8 @@
       <h3>K3 Listrik</h3>
       <p>Pelatihan · Detech Corporation · <time datetime="2026">2026</time></p>
     </li>
-    <li class="certificate">
-      <h3>Instalasi Sistem Pneumatik Berbasis PLC</h3>
-      <p>Sertifikasi BNSP · <time datetime="2024">2024</time></p>
-    </li>
-    <li class="certificate">
-      <h3>Kendali Kelistrikan dan Pneumatik Berbasis PLC</h3>
-      <p>Pelatihan · BBPVP Serang</p>
-    </li>
-    <li class="certificate">
-      <h3>Magang Riset dan Pengembangan Teknik</h3>
-      <p>PT Origin Wiracipta Lestari · <time datetime="2024">2024</time></p>
-    </li>
-    <li class="certificate">
-      <h3>Studi Independen Kecerdasan Buatan</h3>
-      <p>PT Orbit Ventura Academy · <time datetime="2023">2023</time></p>
-    </li>
-    <li class="certificate">
-      <h3>Asisten Laboratorium</h3>
-      <p>Universitas Sultan Ageng Tirtayasa · <time datetime="2023">2023</time></p>
-    </li>
   </ul>
+  <a class="certificate-action" href="./certificates/">Lihat semua sertifikat <span aria-hidden="true">→</span></a>
 </section>
 
 <section class="education" id="education">
