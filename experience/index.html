@@ -5,7 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../assets/css/palette.css?v=15">
-    <link rel="stylesheet" href="./style.css?v=16">
+    <link rel="stylesheet" href="../assets/css/site-chrome.css?v=17">
+    <link rel="stylesheet" href="./style.css?v=17">
     <link rel="stylesheet" href="../assets/css/interactions.css?v=9">
     <link rel="stylesheet" href="../assets/css/experience.css?v=16">
     <!-- Font Awesome -->
@@ -17,22 +18,22 @@
 <body>
 
 <!-- navbar starts -->
-<header>
-        <a href="../" class="logo"><i class="fab fa-node-js"></i> Ghozi</a>
-
-        <button type="button" id="menu" aria-label="Buka menu navigasi"
-                aria-controls="main-nav" aria-expanded="false"></button>
-        <nav class="navbar" id="main-nav" aria-label="Navigasi utama">
-            <ul>
-            <li><a href="../#home">Beranda</a></li>
-            <li><a href="../#about">Tentang</a></li>
-            <li><a href="../#skills">Keterampilan</a></li>
-            <li><a href="../#education">Pendidikan</a></li>
-            <li><a href="../#work">Proyek</a></li>
-            <li><a class="active" href="../#experience">Pengalaman</a></li>
-            <li><a href="../#contact">Kontak</a></li>
-            </ul>
-        </nav>
+<header class="site-header">
+  <a href="../" class="logo"><i class="fas fa-microchip" aria-hidden="true"></i> Ghozi</a>
+  <button type="button" id="menu" aria-label="Buka menu navigasi"
+          aria-controls="main-nav" aria-expanded="false"></button>
+  <nav class="navbar" id="main-nav" aria-label="Navigasi utama">
+    <ul lang="en">
+      <li><a href="../#home">Home</a></li>
+      <li><a href="../#about">About Me</a></li>
+      <li><a aria-current="page" href="../#experience">Experience</a></li>
+      <li><a href="../#work">Project</a></li>
+      <li><a href="../#skills">Skill</a></li>
+      <li><a href="../#certification">Certification</a></li>
+      <li><a href="../#education">Education</a></li>
+      <li><a href="../#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 <!-- navbar ends -->
 
@@ -231,54 +232,28 @@
 </section>
 <!-- experience section ends -->
 
-<!-- footer section starts -->
-<section class="footer">
-
-  <div class="box-container">
-
-      <div class="box">
-          <h3>Portofolio Ghozi</h3>
-          <p>Terima kasih sudah melihat portofolio saya. Anda bisa menghubungi saya lewat media sosial atau WhatsApp.</p>
-      </div>
-
-      <div class="box">
-          <h3>Tautan cepat</h3>
-          <a href="../#home"><i class="fas fa-chevron-circle-right"></i> Beranda</a>
-          <a href="../#about"><i class="fas fa-chevron-circle-right"></i> Tentang</a>
-          <a href="../#skills"><i class="fas fa-chevron-circle-right"></i> Keterampilan</a>
-          <a href="../#education"><i class="fas fa-chevron-circle-right"></i> Pendidikan</a>
-          <a href="../#work"><i class="fas fa-chevron-circle-right"></i> Proyek</a>
-          <a href="../#experience"><i class="fas fa-chevron-circle-right"></i> Pengalaman</a>
-      </div>
-
-      <div class="box">
-         <h3>Informasi kontak</h3>
-          <p> <i class="fas fa-phone"></i>+62 857-7625-4687</p>
-          <p> <i class="fas fa-envelope"></i>ghoziskripsi@gmail.com</p>
-          <p> <i class="fas fa-map-marked-alt"></i>Jakarta, Indonesia</p>
-          <div class="share">
-
-              <a href="https://linkedin.com/in/ghozi-yusuf-matdoan" class="fab fa-linkedin" aria-label="LinkedIn" target="_blank"></a>
-              <a href="https://github.com/ghozi2908" class="fab fa-github" aria-label="GitHub" target="_blank"></a>
-              <a href="mailto:ghoziskripsi@gmail.com" class="fas fa-envelope" aria-label="Surel" target="_blank"></a>
-              <a href="https://youtube.com/@tualgaming7868?si=3u6uIV0njtuRmdeK" class="fab fa-youtube" aria-label="YouTube" target="_blank"></a>
-              <a href="https://t.me/GhoziYusuf" class="fab fa-telegram-plane" aria-label="Telegram" target="_blank"></a>
-          </div>
-      </div>
-  </div>
-
-  <h1 class="credit">Dibuat oleh <i class="fa fa-heart pulse" aria-hidden="true"></i> <a href="https://linkedin.com/in/ghozi-yusuf-matdoan"> Ghozi Yusuf Matdoan</a></h1>
-
-</section>
-<!-- footer section ends -->
+<footer class="footer">
+  <h2>Kontak</h2>
+  <address>
+    <ul class="footer-details">
+      <li><a href="tel:+6285776254687"><i class="fas fa-phone" aria-hidden="true"></i> +62 857-7625-4687</a></li>
+      <li><a href="mailto:ghoziskripsi@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> ghoziskripsi@gmail.com</a></li>
+      <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Jakarta, Indonesia</li>
+    </ul>
+    <ul class="footer-socials">
+      <li><a href="https://linkedin.com/in/ghozi-yusuf-matdoan" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+      <li><a href="https://github.com/ghozi2908" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+    </ul>
+  </address>
+</footer>
 
 <!-- scroll top btn -->
 <a href="#experience" aria-label="Kembali ke atas" class="fas fa-angle-up" id="scroll-top"></a>
 <!-- scroll back to top -->
 
 
-<script src="../assets/js/navigation.js?v=16" defer></script>
-<script type="module" src="../assets/js/interactions.js?v=16"></script>
+<script src="../assets/js/navigation.js?v=17" defer></script>
+<script type="module" src="../assets/js/interactions.js?v=17"></script>
 
 </body>
 </html>

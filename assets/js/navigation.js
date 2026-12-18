@@ -26,16 +26,16 @@ const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')]
     .filter(({ section }) => section);
 
 let frame;
-let activeLink;
+let activeLink = navigation.querySelector('a[aria-current="location"]');
 function updateNavigation() {
     frame = undefined;
-    scrollTopLink.classList.toggle('active', window.scrollY > 60);
-    const current = sectionLinks.findLast(({ section }) => section.getBoundingClientRect().top <= 110);
+    scrollTopLink?.classList.toggle('active', window.scrollY > 60);
+    const nearBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = nearBottom ? sectionLinks.at(-1)
+        : sectionLinks.findLast(({ section }) => section.getBoundingClientRect().top <= 110);
     if (current && current.link !== activeLink) {
-        activeLink?.classList.remove('active');
         activeLink?.removeAttribute('aria-current');
         activeLink = current.link;
-        activeLink.classList.add('active');
         activeLink.setAttribute('aria-current', 'location');
     }
 }

@@ -1,32 +1,77 @@
-import { isMotionEnabled } from './interactions.js?v=16';
+import { isMotionEnabled } from './interactions.js?v=17';
 
-if (typeof window.particlesJS === 'function') {
-    particlesJS('particles-js', {
-        particles: {
-            number: { value: window.innerWidth <= 850 ? 30 : 52, density: { enable: false } },
-            color: { value: '#42206c' },
-            shape: { type: 'circle' },
-            opacity: { value: 0.6 },
-            size: { value: 4, random: true },
-            line_linked: { enable: true, distance: 145, color: '#5d377f', opacity: 0.45, width: 1 },
-            move: { enable: false, speed: 3.6 },
-        },
-        interactivity: {
-            events: {
-                onhover: { enable: window.matchMedia('(any-hover: hover)').matches, mode: 'repulse' },
-                onclick: { enable: false },
-                resize: true,
-            },
-            modes: { repulse: { distance: 95 } },
-        },
-        retina_detect: true,
-    });
-}
-
-const particleCanvas = window.pJSDom?.at(-1)?.pJS;
 const hero = document.querySelector('#home');
+const circuit = document.querySelector('.hero-circuit');
+const context = circuit.getContext('2d');
 const typing = document.querySelector('#hero-typing');
 const roles = ['teknologi IoT', 'otomasi industri'];
+
+const routes = [
+    [[0, 15], [13, 15], [17, 23], [30, 23], [34, 30]],
+    [[0, 22], [12, 22], [17, 32], [25, 32]],
+    [[0, 79], [14, 79], [19, 70], [32, 70], [37, 61], [44, 61]],
+    [[2, 92], [15, 92], [21, 81], [37, 81], [41, 74], [50, 74]],
+    [[37, 12], [47, 12], [52, 21], [67, 21], [71, 29]],
+    [[64, 8], [77, 8], [82, 17], [92, 17], [97, 26], [100, 26]],
+    [[77, 32], [86, 32], [90, 24], [100, 24]],
+    [[69, 78], [77, 78], [82, 68], [92, 68], [96, 60], [100, 60]],
+    [[60, 93], [76, 93], [81, 84], [91, 84], [96, 75], [100, 75]],
+    [[86, 96], [92, 96], [97, 87], [100, 87]],
+];
+
+let tracks = [];
+let circuitFrame;
+
+function sizeCircuit() {
+    if (!context) return;
+    const { width, height } = circuit.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    circuit.width = Math.round(width * scale);
+    circuit.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+
+    tracks = routes.map(route => {
+        const points = route.map(([x, y]) => [x * width / 100, y * height / 100]);
+        const path = new Path2D();
+        path.moveTo(...points[0]);
+        let length = 0;
+        for (let index = 1; index < points.length; index++) {
+            const [x, y] = points[index];
+            const [previousX, previousY] = points[index - 1];
+            length += Math.hypot(x - previousX, y - previousY);
+            path.lineTo(x, y);
+        }
+        return { path, length, end: points.at(-1) };
+    });
+    syncHeroMotion();
+}
+
+function drawCircuit(time, animate) {
+    if (!context) return;
+    context.clearRect(0, 0, circuit.width, circuit.height);
+    context.lineJoin = 'round';
+    context.lineCap = 'round';
+
+    tracks.forEach(({ path, length, end }, index) => {
+        context.setLineDash([]);
+        context.lineWidth = 1.3;
+        context.strokeStyle = 'rgba(95, 55, 156, .25)';
+        context.stroke(path);
+        context.beginPath();
+        context.arc(...end, 3.1, 0, Math.PI * 2);
+        context.stroke();
+
+        if (!animate || length < 4) return;
+        const offset = (time * .052 + 48 * index) % (length + 80);
+        context.lineWidth = 2.5;
+        context.strokeStyle = index % 3 === 0 ? '#c28a29' : '#8653dd';
+        context.setLineDash([16, length + 80]);
+        context.lineDashOffset = -offset;
+        context.stroke(path);
+    });
+
+    if (animate) circuitFrame = requestAnimationFrame(next => drawCircuit(next, true));
+}
 
 let heroVisible = true;
 let role = 0;
@@ -54,14 +99,8 @@ function advanceText() {
 function syncHeroMotion() {
     const animate = heroVisible && !document.hidden && isMotionEnabled();
 
-    if (particleCanvas && particleCanvas.particles.move.enable !== animate) {
-        particleCanvas.particles.move.enable = animate;
-        if (animate) {
-            particleCanvas.fn.vendors.draw();
-        } else {
-            cancelAnimationFrame(particleCanvas.fn.drawAnimFrame);
-        }
-    }
+    cancelAnimationFrame(circuitFrame);
+    drawCircuit(performance.now(), animate);
 
     typing.classList.toggle('is-typing', animate);
     if (animate) {
@@ -95,3 +134,5 @@ window.addEventListener('pageshow', updateHeroVisibility);
 document.addEventListener('visibilitychange', updateHeroVisibility);
 document.addEventListener('portfolio-motion-change', syncHeroMotion);
 updateHeroVisibility();
+
+new ResizeObserver(sizeCircuit).observe(circuit);
