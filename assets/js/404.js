@@ -1,8 +1,11 @@
 $(document).ready(function(){
 
     $('#menu').click(function(){
-        $(this).toggleClass('fa-times');
-        $('.navbar').toggleClass('nav-toggle');
+        const open = this.getAttribute('aria-expanded') === 'false';
+        this.setAttribute('aria-expanded', String(open));
+        this.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        $(this).toggleClass('fa-times', open);
+        $('.navbar').toggleClass('nav-toggle', open);
     });
 });
 

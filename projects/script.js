@@ -1,14 +1,14 @@
-import { readJson, renderProjects } from '../assets/js/project-cards.js?v=9';
+import { readJson, renderProjects } from '../assets/js/project-cards.js?v=16';
 
 const container = document.querySelector('.work .box-container');
 const filters = document.querySelector('#filters');
 
-readJson('./projects.json')
+readJson('./projects.json?v=16')
     .then(projects => {
         renderProjects(container, projects);
         applyFilter(filters.querySelector('.is-checked'));
     })
-    .catch(() => { container.textContent = 'Projects are temporarily unavailable.'; });
+    .catch(() => { container.textContent = 'Daftar proyek belum dapat ditampilkan. Silakan coba lagi nanti.'; });
 
 function applyFilter(button) {
     const category = button.dataset.filter;

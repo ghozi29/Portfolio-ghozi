@@ -14,7 +14,7 @@ export function isMotionEnabled() {
 
 function applyMotionPreference() {
     document.documentElement.dataset.motion = motionEnabled ? 'on' : 'off';
-    if (toggle) toggle.textContent = motionEnabled ? 'Pause animations' : 'Play animations';
+    if (toggle) toggle.textContent = motionEnabled ? 'Jeda animasi' : 'Putar animasi';
 }
 
 applyMotionPreference();

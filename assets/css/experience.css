@@ -125,7 +125,6 @@
   font-size: 1.25rem;
   font-weight: 600;
   text-align: left;
-  white-space: nowrap;
 }
 
 .experience-duties {
@@ -143,15 +142,6 @@
 
 .experience-duties li::marker {
   color: #9e4c03;
-}
-
-.experience .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .experience-link {

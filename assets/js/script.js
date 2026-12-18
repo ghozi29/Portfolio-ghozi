@@ -1,5 +1,5 @@
-import { readJson, renderProjects } from './project-cards.js?v=9';
-import { enableTilt, isMotionEnabled } from './interactions.js?v=9';
+import { readJson, renderProjects } from './project-cards.js?v=16';
+import { enableTilt, isMotionEnabled } from './interactions.js?v=16';
 
 const skillsContainer = document.querySelector('#skillsContainer');
 const skillFilters = document.querySelector('#skillFilters');
@@ -99,7 +99,7 @@ function renderSkills(skills) {
 }
 
 function renderSkillFilters(categories) {
-    const filterItems = [['All skills', ''], ...Array.from(categories, category => [category, category])];
+    const filterItems = [['Semua keterampilan', ''], ...Array.from(categories, category => [category, category])];
     skillFilters.replaceChildren(...filterItems.map(([label, category]) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -128,19 +128,19 @@ skillFilters.addEventListener('click', event => {
         if (!group.hidden) visibleCount += group.querySelectorAll('.skill-list > li').length;
     }
     skillFilterStatus.textContent = category
-        ? `${visibleCount} skills in ${category}.`
-        : `Showing all ${visibleCount} skills.`;
+        ? `Menampilkan ${visibleCount} keterampilan dalam kategori ${category}.`
+        : `Menampilkan semua ${visibleCount} keterampilan.`;
 });
 
 document.querySelectorAll('[data-tilt]').forEach(photo => enableTilt(photo, photo.querySelector('img'), 15));
 
-readJson('./skills.json?v=14')
+readJson('./skills.json?v=16')
     .then(renderSkills)
-    .catch(() => { document.querySelector('#skills-status').textContent = 'Skills are temporarily unavailable.'; });
+    .catch(() => { document.querySelector('#skills-status').textContent = 'Daftar keterampilan belum dapat ditampilkan. Silakan coba lagi nanti.'; });
 
-readJson('./projects/projects.json')
+readJson('./projects/projects.json?v=16')
     .then(projects => renderProjects(projectsContainer, projects.filter(project => project.category !== 'android').slice(0, 6)))
-    .catch(() => { projectsContainer.textContent = 'Projects are temporarily unavailable.'; });
+    .catch(() => { projectsContainer.textContent = 'Daftar proyek belum dapat ditampilkan. Silakan coba lagi nanti.'; });
 
 if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -177,19 +177,32 @@ function loadEmailLibrary() {
     return emailLibrary;
 }
 
+form.addEventListener('invalid', event => {
+    const field = event.target;
+    if (field.validity.valueMissing) {
+        field.setCustomValidity('Silakan isi kolom ini.');
+    } else if (field.validity.typeMismatch) {
+        field.setCustomValidity('Masukkan alamat surel yang valid, misalnya nama@contoh.com.');
+    }
+}, true);
+
+form.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+});
+
 form.addEventListener('submit', async event => {
     event.preventDefault();
     const submitButton = form.querySelector('button[type="submit"]');
     submitButton.disabled = true;
-    contactStatus.textContent = 'Sending…';
+    contactStatus.textContent = 'Mengirim pesan…';
 
     try {
         const email = await loadEmailLibrary();
         await email.sendForm('service_haz061a', 'template_zty815a', form);
         form.reset();
-        contactStatus.textContent = 'Message sent.';
+        contactStatus.textContent = 'Pesan Anda sudah terkirim. Terima kasih!';
     } catch {
-        contactStatus.textContent = 'Could not send your message. Please try again or contact me via WhatsApp.';
+        contactStatus.textContent = 'Pesan belum terkirim. Silakan coba lagi atau hubungi saya lewat WhatsApp.';
     } finally {
         submitButton.disabled = false;
     }
@@ -204,8 +217,8 @@ musicToggle.addEventListener('click', async () => {
     try {
         await music.play();
     } catch {
-        musicToggle.textContent = 'Retry background music';
+        musicToggle.textContent = 'Coba putar musik lagi';
     }
 });
-music.addEventListener('play', () => { musicToggle.textContent = 'Pause background music'; });
-music.addEventListener('pause', () => { musicToggle.textContent = 'Play background music'; });
+music.addEventListener('play', () => { musicToggle.textContent = 'Jeda musik latar'; });
+music.addEventListener('pause', () => { musicToggle.textContent = 'Putar musik latar'; });

@@ -7,7 +7,6 @@
   box-sizing: border-box;
   text-decoration: none;
   outline: none; border: none;
-  text-transform:capitalize;
   transition: all .2s linear;
 }
 html{
@@ -92,18 +91,20 @@ header .navbar ul li a:hover{
 
 /* hamburger icon starts*/
 #menu{
+  background: transparent;
   font-size: 3rem;
   cursor: pointer;
   color: rgb(24, 2, 63);
   display: none;
 }
-@media(max-width:768px){
+@media(max-width:900px){
   #menu{
       display: block;
   }
   header .navbar{
     position: fixed;
     top: 6.5rem; right: -120%;
+    visibility: hidden;
     width: 75%;
     height: 100%;
     text-align: left;
@@ -139,6 +140,7 @@ header .navbar ul li a:hover{
     transform: rotate(180deg);
   }
   header .navbar.nav-toggle{
+    visibility: visible;
     right: 0;
   }
 }
