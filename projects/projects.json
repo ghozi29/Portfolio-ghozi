@@ -1,7 +1,7 @@
 [
   {
-    "name": "Machine Learning+IoT Agriculture Aplication",
-    "desc": "I created a website integrated with machine learning YOLO and CNN for detecting maize plant diseases, equipped with IoT for garden monitoring.",
+    "name": "Penerapan Pembelajaran Mesin dan IoT untuk Pertanian",
+    "desc": "Situs web ini mendeteksi penyakit tanaman jagung dengan YOLO dan CNN, serta menggunakan perangkat IoT untuk memantau kondisi kebun.",
     "image": "machinelearning",
     "category": "ml",
     "links": {
@@ -10,8 +10,8 @@
     }
   },
   {
-    "name": "Scale for Impaired people",
-    "desc": "I created a scale with voice output to assist visually impaired people",
+    "name": "Timbangan Bersuara untuk Pengguna Tunanetra",
+    "desc": "Timbangan ini membacakan hasil pengukuran agar pengguna tunanetra dapat mengetahui berat tanpa membaca layar.",
     "image": "timbangantunanetra",
     "category": "IoT",
     "links": {
@@ -20,8 +20,8 @@
     }
   },
   {
-    "name": "IoT-based Automatic CCTV",
-    "desc": "I created a CCTV that automatically takes photos of objects using ESP32 with a PIR sensor and Firebase as the database.",
+    "name": "Kamera CCTV Otomatis Berbasis IoT",
+    "desc": "Sensor gerak PIR memicu ESP32 untuk mengambil foto secara otomatis. Sistem ini menggunakan Firebase sebagai basis data.",
     "image": "CCTViot",
     "category": "IoT",
     "links": {
@@ -30,8 +30,8 @@
     }
   },
   {
-    "name": "Oil viscosity measuring instrument",
-    "desc": "I created a used cooking oil viscosity detection device using a magnetic sensor for biodiesel based on the Internet of Things",
+    "name": "Alat Ukur Kekentalan Minyak Jelantah",
+    "desc": "Alat berbasis IoT ini menggunakan sensor magnetik untuk mengukur kekentalan minyak jelantah dalam proses pengolahan biodiesel.",
     "image": "Minyakjelantah",
     "category": "noniot",
     "links": {
@@ -40,8 +40,8 @@
     }
   },
   {
-    "name": "Heart rate and body temperature monitoring",
-    "desc": "I created a device for detecting heart rate and body temperature using the MAX100 sensor and the Ubidots platform for remote monitoring.",
+    "name": "Pemantauan Detak Jantung dan Suhu Tubuh",
+    "desc": "Alat ini mengukur detak jantung dan suhu tubuh dengan sensor MAX100. Hasilnya dapat dipantau dari jarak jauh melalui Ubidots.",
     "image": "detakjantung",
     "category": "IoT",
     "links": {
@@ -50,8 +50,8 @@
     }
   },
   {
-    "name": "Robot Arm IoT",
-    "desc": "I created a 3-DOF robotic arm that can move objects based on their color using inverse kinematics and a website for monitoring.",
+    "name": "Lengan Robot Berbasis IoT",
+    "desc": "Lengan robot dengan tiga derajat kebebasan memindahkan benda berdasarkan warna dengan metode kinematika invers. Kinerjanya dapat dipantau melalui situs web.",
     "image": "arm",
     "category": "IoT",
     "links": {
@@ -60,8 +60,8 @@
     }
   },
   {
-    "name": "A stove for cooking palm sap and a Brix meter.",
-    "desc": "I created a tool for cooking palm sap (over 100 KG) and an automatic Brix value calculator to process it into palm sugar, based on the Internet of Things.",
+    "name": "Alat Pemasak Nira dan Pengukur Brix",
+    "desc": "Perangkat berbasis IoT ini dirancang untuk memasak lebih dari 100 kg nira menjadi gula aren dan mengukur nilai Brix secara otomatis.",
     "image": "kompor nira",
     "category": "IoT",
     "links": {
@@ -70,8 +70,8 @@
     }
   },
   {
-    "name": "An automatic laundry machine with receipt printing",
-    "desc": "I developed a machine for automated laundry services, where users simply place their dirty clothes on a scale, input their name, the number of clothes, and the desired laundry service speed. Then, the billing receipt is printed automatically, and the customer data is stored in the owner's database.",
+    "name": "Mesin Penatu Otomatis dengan Pencetak Struk",
+    "desc": "Pelanggan menimbang pakaian, lalu memasukkan nama, jumlah pakaian, dan pilihan durasi layanan. Mesin mencetak struk secara otomatis dan menyimpan data pelanggan ke basis data pengelola.",
     "image": "Laundry Automatic",
     "category": "IoT",
     "links": {
@@ -80,8 +80,8 @@
     }
   },
   {
-    "name": "A facial moisture monitoring device.",
-    "desc": "I developed a facial moisture monitoring device using a microE sensor for a clinic, where patient data is stored in a database.",
+    "name": "Alat Pemantau Kelembapan Kulit Wajah",
+    "desc": "Alat untuk klinik ini mengukur kelembapan kulit wajah dengan sensor microE dan menyimpan data pasien dalam basis data.",
     "image": "Moistur skin",
     "category": "IoT",
     "links": {
@@ -90,8 +90,8 @@
     }
   },
   {
-    "name": "Dam Height Measurement Instruments",
-    "desc": "I am developing a dam height measurement instrument using the US-100 sensor, with the data stored in Google Spreadsheets.",
+    "name": "Alat Ukur Ketinggian Bendungan",
+    "desc": "Alat ini menggunakan sensor US-100 untuk mengukur ketinggian di bendungan. Hasil pengukuran disimpan di Google Sheets.",
     "image": "tinggi bendungan",
     "category": "IoT",
     "links": {
@@ -100,8 +100,8 @@
     }
   },
   {
-    "name": "Calorie Scale for the Visually Impaired",
-    "desc": "That sounds like a very innovative and helpful solution! A calorie scale for the visually impaired with voice feedback and recommendations via a Telegram bot is an excellent application of technology. If you need assistance with any technical aspects or ideas for further development, feel free to ask!",
+    "name": "Timbangan Kalori untuk Pengguna Tunanetra",
+    "desc": "Timbangan ini memberikan informasi melalui suara dan menyampaikan rekomendasi melalui bot Telegram.",
     "image": "timbangan kalori",
     "category": "IoT",
     "links": {
@@ -110,8 +110,8 @@
     }
   },
   {
-    "name": "BMI (Body Mass Index) Sale",
-    "desc": "Design of a digital weighing and height measurement device integrated with the BMI formula to determine human body mass, based on a Telegram Bot.",
+    "name": "Alat Ukur Indeks Massa Tubuh",
+    "desc": "Alat ini mengukur berat dan tinggi badan untuk menghitung indeks massa tubuh (IMT). Hasilnya tersedia melalui bot Telegram.",
     "image": "gambar bmi",
     "category": "IoT",
     "links": {
@@ -120,8 +120,8 @@
     }
   },
   {
-    "name": "Monitoring pH & Nutrisi Tanaman",
-    "desc": "I am developing a rice plant pH and nutrition monitoring device for remote monitoring, utilizing the Ubidots platform for real-time data interface from sensors.",
+    "name": "Pemantauan pH dan Nutrisi Tanaman Padi",
+    "desc": "Sistem ini memantau pH dan nutrisi tanaman padi dari jarak jauh. Data sensor ditampilkan secara langsung melalui Ubidots.",
     "image": "phdht",
     "category": "IoT",
     "links": {
@@ -130,8 +130,8 @@
     }
   },
   {
-    "name": "Absen RFID IoT",
-    "desc": "I have created an attendance system using RFID card tap, where student attendance data is collected in a spreadsheet database.",
+    "name": "Sistem Presensi RFID Berbasis IoT",
+    "desc": "Siswa menempelkan kartu RFID untuk mencatat kehadiran. Data presensi tersimpan dalam lembar kerja elektronik.",
     "image": "rfid",
     "category": "IoT",
     "links": {
@@ -140,8 +140,8 @@
     }
   },
   {
-    "name": "Vape",
-    "desc": "I am  developing an electronic cigarette using the LGTM microcontroller, which is used to generate PWM signals to activate the coil in the electronic cigarette.",
+    "name": "Prototipe Rokok Elektronik",
+    "desc": "Prototipe ini menggunakan mikrokontroler LGTM untuk menghasilkan sinyal modulasi lebar pulsa (PWM) yang mengaktifkan elemen pemanas.",
     "image": "Vape",
     "category": "noniot",
     "links": {
@@ -150,8 +150,8 @@
     }
   },
   {
-    "name": "Automatic fish feeder and pond quality monitoring device.",
-    "desc": "Design of an automatic fish feeder and pond water quality monitoring device using pH and turbidity sensors, integrated with the BLYNK platform for remote monitoring.[IMAGE ILUSTRATION]",
+    "name": "Pemberi Pakan Ikan Otomatis dan Pemantau Kualitas Air",
+    "desc": "Sistem ini memberi pakan secara otomatis dan memantau pH serta kekeruhan air kolam. Hasil pengukuran dapat dipantau dari jarak jauh melalui Blynk. Gambar yang ditampilkan adalah ilustrasi.",
     "image": "pakan ikan",
     "category": "IoT",
     "links": {
@@ -160,8 +160,8 @@
     }
   },
   {
-    "name": "Detection of people using Raspberry Pi.",
-    "desc": "A device for detecting people using YOLO technology, where a buzzer and LED will activate when a person is detected. Raspberry Pi is used to develop the embedded system for this detection device.",
+    "name": "Deteksi Orang dengan Raspberry Pi",
+    "desc": "Raspberry Pi menjalankan model YOLO untuk mendeteksi orang. Saat seseorang terdeteksi, bel elektronik berbunyi dan lampu LED menyala.",
     "image": "yolo raspi",
     "category": "IoT",
     "links": {
@@ -170,8 +170,8 @@
     }
   },
   {
-    "name": "PWM PCB Design",
-    "desc": "I designed a PCB to create an adjustable PWM module, designed with the help of EasyEDA software.",
+    "name": "Rancangan PCB untuk Modul PWM",
+    "desc": "Papan sirkuit cetak ini dirancang di EasyEDA untuk modul PWM yang dapat disetel.",
     "image": "pcbpwm",
     "category": "pcb",
     "links": {
@@ -180,8 +180,8 @@
     }
   },
   {
-    "name": "PCB Design",
-    "desc": "I designed a PCB for an embedded system device that I have created, which is an automatic laundry service machine, designed with the help of EasyEDA software.",
+    "name": "Rancangan PCB untuk Mesin Penatu Otomatis",
+    "desc": "Papan sirkuit cetak untuk sistem tertanam pada mesin penatu otomatis ini dirancang di EasyEDA.",
     "image": "pcbjuan",
     "category": "pcb",
     "links": {
@@ -190,8 +190,8 @@
     }
   },
   {
-    "name": "PCB Design",
-    "desc": "I designed a PCB for an embedded system device that I previously created, which is a facial skin humidity monitoring tool., designed with the help of EasyEDA software.",
+    "name": "Rancangan PCB untuk Pemantau Kelembapan Kulit",
+    "desc": "Papan sirkuit cetak untuk alat pemantau kelembapan kulit wajah ini dirancang di EasyEDA.",
     "image": "pcbmarsha",
     "category": "pcb",
     "links": {
@@ -200,8 +200,8 @@
     }
   },
   {
-    "name": "Smart chicken coop system schematic.",
-    "desc": "The schematic of an Internet of Things (IoT)-based poultry coop monitoring and control device. This schematic is designed to develop a prototype of a smart poultry coop that can be monitored through Telegram.",
+    "name": "Skema Sistem Kandang Ayam Pintar",
+    "desc": "Skema ini menjadi dasar pembuatan prototipe berbasis IoT untuk memantau dan mengendalikan kandang ayam. Pemantauan dapat dilakukan melalui Telegram.",
     "image": "skema kandang ayama",
     "category": "skema",
     "links": {
@@ -210,8 +210,8 @@
     }
   },
   {
-    "name": "GPS tracker schematic.",
-    "desc": "An electrical schematic design of a GPS tracker system based on a microcontroller.",
+    "name": "Skema Pelacak GPS",
+    "desc": "Skema kelistrikan untuk sistem pelacak GPS berbasis mikrokontroler.",
     "image": "skema gps tracker",
     "category": "skema",
     "links": {
@@ -220,8 +220,8 @@
     }
   },
   {
-    "name": "Electrical schematic for height measurement.",
-    "desc": "An electrical schematic for a height measurement system with a maximum reading limit of up to 4.5 meters.",
+    "name": "Skema Alat Ukur Ketinggian",
+    "desc": "Skema kelistrikan untuk sistem pengukuran ketinggian dengan jangkauan hingga 4,5 meter.",
     "image": "skema distance",
     "category": "skema",
     "links": {
@@ -230,8 +230,8 @@
     }
   },
   {
-    "name": "Electrical schematic for a vape.",
-    "desc": "Electrical schematic for an electronic cigarette design with a PWM system.",
+    "name": "Skema Kelistrikan Rokok Elektronik",
+    "desc": "Skema kelistrikan untuk prototipe rokok elektronik yang menggunakan sinyal PWM.",
     "image": "skema vape",
     "category": "skema",
     "links": {
@@ -240,8 +240,8 @@
     }
   },
   {
-    "name": "Electrical schematic for monitoring pH, turbidity, and nutrients.",
-    "desc": "A device for a smart farming system to detect pH, turbidity, and nutrients based on the Internet of Things.",
+    "name": "Skema Pemantauan pH, Kekeruhan, dan Nutrisi",
+    "desc": "Skema perangkat berbasis IoT untuk memantau pH, kekeruhan, dan nutrisi pada sistem pertanian.",
     "image": "skema pgtds",
     "category": "skema",
     "links": {
@@ -250,8 +250,8 @@
     }
   },
   {
-    "name": "Electrical schematic for a smart trash bin.",
-    "desc": "A smart trash bin device to detect methane gas content, waste density, and integrated with a solar panel as a power source for the microcontroller.",
+    "name": "Skema Tempat Sampah Pintar",
+    "desc": "Skema ini menunjukkan cara perangkat mendeteksi gas metana dan kepadatan sampah. Panel surya menjadi sumber daya mikrokontroler.",
     "image": "skema smart trash",
     "category": "skema",
     "links": {
@@ -260,8 +260,8 @@
     }
   },
   {
-    "name": "Schematic for a noise detection system.",
-    "desc": "An electrical schematic for reading noise levels in decibels.",
+    "name": "Skema Alat Ukur Kebisingan",
+    "desc": "Skema kelistrikan untuk perangkat yang mengukur tingkat kebisingan dalam desibel.",
     "image": "skema decibel",
     "category": "skema",
     "links": {
@@ -270,8 +270,8 @@
     }
   },
   {
-    "name": "Down Counter Mod-15",
-    "desc": "A down counter 15 is a logic gate circuit capable of performing a countdown with a 4-bit value. This circuit is a simplified version of an IC down counter.",
+    "name": "Rangkaian Pencacah Mundur Modulo 15",
+    "desc": "Rangkaian gerbang logika ini mencacah mundur dengan nilai 4 bit. Rancangannya menyederhanakan fungsi IC pencacah mundur.",
     "image": "down counter mod15",
     "category": "skema",
     "links": {
@@ -280,8 +280,8 @@
     }
   },
   {
-    "name": "**Measurement of PTC and NTC Characteristics**",
-    "desc": "The circuit above is a simple circuit to determine the voltage and current characteristics of NTC and PTC, with the aim of understanding how each sensor works.",
+    "name": "Pengukuran Karakteristik Termistor PTC dan NTC",
+    "desc": "Rangkaian ini mengukur tegangan dan arus untuk mempelajari cara kerja termistor PTC dan NTC.",
     "image": "ptc dan ntc",
     "category": "skema",
     "links": {
@@ -290,8 +290,8 @@
     }
   },
   {
-    "name": "Light sensor module with op-amp",
-    "desc": "It is a design of an op-amp sensor controlled analogically using a comparator op-amp, with the aim of understanding the analog electrical performance before the creation of digital electricity with a microcontroller.",
+    "name": "Modul Sensor Cahaya dengan Penguat Operasional",
+    "desc": "Modul ini menggunakan penguat operasional sebagai komparator untuk mempelajari cara kerja rangkaian sensor cahaya analog sebelum menerapkannya pada sistem digital berbasis mikrokontroler.",
     "image": "sensor cahaya",
     "category": "skema",
     "links": {
@@ -300,8 +300,8 @@
     }
   },
   {
-    "name": "quiz bell",
-    "desc": "A PLC ladder diagram for a quiz bell where the fastest button press activates the buzzer and other buzzers remain off.",
+    "name": "Bel Kuis Berbasis PLC",
+    "desc": "Diagram tangga PLC ini mengaktifkan bel dari tombol yang ditekan pertama kali dan menjaga bel lainnya tetap mati.",
     "image": "bel cerdascermat plc",
     "category": "omron",
     "links": {
@@ -310,8 +310,8 @@
     }
   },
   {
-    "name": "Automatic timer circuit for star-delta motor",
-    "desc": "A ladder diagram to control the timer in an automatic star-delta motor circuit.",
+    "name": "Pewaktu Otomatis Motor Bintang–Segitiga",
+    "desc": "Diagram tangga ini mengatur waktu peralihan dari hubungan bintang ke segitiga pada rangkaian pengasutan motor.",
     "image": "star delta plc",
     "category": "omron",
     "links": {
@@ -320,8 +320,8 @@
     }
   },
   {
-    "name": "Timer Light Circuit",
-    "desc": "A ladder diagram for an Omron PLC to activate a light for a certain period when the push button is pressed.",
+    "name": "Rangkaian Pewaktu Lampu",
+    "desc": "Diagram tangga untuk PLC Omron ini menyalakan lampu selama durasi tertentu setelah tombol ditekan.",
     "image": "lampu timer plc",
     "category": "omron",
     "links": {
@@ -330,8 +330,8 @@
     }
   },
   {
-    "name": "Automatic Traffic Light",
-    "desc": "A ladder diagram to control traffic lights automatically with adjustable timing allows you to control the duration of each light phase (red, yellow, and green) based on your desired timing settings.",
+    "name": "Lampu Lalu Lintas Otomatis",
+    "desc": "Diagram tangga ini mengatur siklus lampu lalu lintas secara otomatis. Durasi lampu merah, kuning, dan hijau dapat disetel.",
     "image": "lampu merah plc",
     "category": "omron",
     "links": {
@@ -340,8 +340,8 @@
     }
   },
   {
-    "name": "PLC Latch Circuit",
-    "desc": "is used to maintain an output (coil) in an ON state until a reset condition is met, even if the triggering input (push button) is no longer active. ",
+    "name": "Rangkaian Pengunci Keluaran PLC",
+    "desc": "Rangkaian ini mempertahankan keluaran PLC tetap aktif setelah tombol dilepas. Keluaran baru berhenti saat kondisi setel ulang terpenuhi.",
     "image": "rangkaian latch plc",
     "category": "omron",
     "links": {
@@ -350,8 +350,8 @@
     }
   },
   {
-    "name": "Remote on-off light control",
-    "desc": "An Internet of Things (IoT) device that can remotely turn a light on and off through a website user interface built using HTML, CSS, and JavaScript, utilizing Firebase as the database.",
+    "name": "Kendali Lampu Jarak Jauh",
+    "desc": "Perangkat IoT ini menyalakan dan mematikan lampu dari jarak jauh melalui situs yang dibuat dengan HTML, CSS, dan JavaScript. Sistem ini menggunakan Firebase sebagai basis data.",
     "image": "lampuiot",
     "category": "IoT",
     "links": {
@@ -360,8 +360,8 @@
     }
   },
   {
-    "name": "Automatic light & fan control",
-    "desc": "A device that can control the on-off state of a fan using an NTC 10K sensor and control the on-off state of a light using an LDR sensor. This device operates automatically based on the applied sensors.",
+    "name": "Kendali Otomatis Lampu dan Kipas",
+    "desc": "Sensor NTC 10 kΩ mengendalikan kipas berdasarkan suhu, sedangkan sensor LDR mengendalikan lampu berdasarkan intensitas cahaya.",
     "image": "lampukipasiot",
     "category": "noniot",
     "links": {
@@ -370,8 +370,8 @@
     }
   },
   {
-    "name": "Flip-Flop Lamp Circuit",
-    "desc": "A single-phase electrical circuit with 2 timers, 2 contactors, and 2 auxiliary relays. Operating principle: The lamps turn on alternately every 3 seconds.",
+    "name": "Rangkaian Lampu Bergantian",
+    "desc": "Rangkaian satu fase ini memakai dua pewaktu, dua kontaktor, dan dua relai bantu. Kedua lampu menyala bergantian setiap tiga detik.",
     "image": "lampuflipflop",
     "category": "listrik",
     "links": {
@@ -380,8 +380,8 @@
     }
   },
   {
-    "name": "Sequential Lamp Circuit",
-    "desc": "A sequential lamp circuit is a lamp circuit that can only be turned on in order, starting from push button 1 and then push button 2. If it starts from push button 2, the indicator lamp will not turn on.",
+    "name": "Rangkaian Lampu Berurutan",
+    "desc": "Lampu indikator menyala jika tombol 1 ditekan terlebih dahulu, lalu tombol 2. Jika urutannya terbalik, lampu tetap mati.",
     "image": "lampuberurutan",
     "category": "listrik",
     "links": {
@@ -390,8 +390,8 @@
     }
   },
   {
-    "name": "OR & AND Circuit",
-    "desc": "OR is an electrical circuit where pressing any push button will turn on the indicator lamp, while AND is an electrical circuit that requires pressing multiple buttons to turn on the indicator lamp.",
+    "name": "Rangkaian Logika OR dan AND",
+    "desc": "Pada rangkaian OR, satu tombol saja cukup untuk menyalakan lampu indikator. Pada rangkaian AND, semua tombol yang disyaratkan harus ditekan.",
     "image": "rangkaianorand",
     "category": "listrik",
     "links": {

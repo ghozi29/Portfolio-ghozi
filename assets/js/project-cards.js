@@ -1,4 +1,4 @@
-import { enableTilt } from './interactions.js?v=9';
+import { enableTilt } from './interactions.js?v=16';
 
 export async function readJson(url) {
     const response = await fetch(url);
@@ -80,7 +80,7 @@ export function renderProjects(container, projects) {
         const links = document.createElement('div');
         links.className = 'project-links';
 
-        for (const [label, url] of [['View', project.links.view], ['Code', project.links.code]]) {
+        for (const [label, url] of [['Lihat proyek', project.links.view], ['Lihat kode', project.links.code]]) {
             if (!url || url.trim() === '#') continue;
             const link = document.createElement('a');
             link.href = url;

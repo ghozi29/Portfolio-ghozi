@@ -1,4 +1,4 @@
-import { isMotionEnabled } from './interactions.js?v=9';
+import { isMotionEnabled } from './interactions.js?v=16';
 
 if (typeof window.particlesJS === 'function') {
     particlesJS('particles-js', {
@@ -26,7 +26,7 @@ if (typeof window.particlesJS === 'function') {
 const particleCanvas = window.pJSDom?.at(-1)?.pJS;
 const hero = document.querySelector('#home');
 const typing = document.querySelector('#hero-typing');
-const roles = ['Internet of Things Enthusiast', 'Automation Enthusiast'];
+const roles = ['teknologi IoT', 'otomasi industri'];
 
 let heroVisible = true;
 let role = 0;
