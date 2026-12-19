@@ -4,7 +4,7 @@ const scrollTopLink = document.querySelector('#scroll-top');
 
 function setMenuOpen(open) {
     menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     navigation.classList.toggle('nav-toggle', open);
 }
 

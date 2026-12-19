@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://portfolio-ghozi.vercel.app/</loc>
+    <image:image>
+      <image:loc>https://portfolio-ghozi.vercel.app/assets/images/ghozi-sky-blue-840.webp</image:loc>
+    </image:image>
+  </url>
+  <url><loc>https://portfolio-ghozi.vercel.app/projects/</loc></url>
+  <url><loc>https://portfolio-ghozi.vercel.app/experience/</loc></url>
+  <url><loc>https://portfolio-ghozi.vercel.app/certificates/</loc></url>
+</urlset>

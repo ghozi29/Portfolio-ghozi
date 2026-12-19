@@ -2,241 +2,241 @@
   {
     "name": "PLC Hitachi",
     "icon": "https://img.icons8.com/?size=48&id=bQbX7tMYRcoT&format=png&color=F98C1A",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
     "name": "PLC Mitsubishi",
     "icon": "https://img.icons8.com/?size=48&id=bQbX7tMYRcoT&format=png&color=EB3414",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
     "name": "PLC Omron",
     "icon": "https://img.icons8.com/?size=48&id=bQbX7tMYRcoT&format=png&color=339AF0",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
     "name": "HMI",
     "icon": "https://img.icons8.com/?size=48&id=en0E1oYuhgYn&format=png&color=000000",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
     "name": "Nextion",
     "icon": "https://img.icons8.com/?size=48&id=LNVWqWItdBRu&format=png&color=7950F2",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
-    "name": "Panel listrik",
+    "name": "Electrical panels",
     "icon": "https://img.icons8.com/?size=48&id=KNH0PiwTSCK5&format=png&color=737373",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
     "name": "Inverter Delixi",
     "icon": "https://img.icons8.com/?size=48&id=Gz2alfVXw7CQ&format=png&color=F91A1A",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
     "name": "Inverter Wecon",
     "icon": "https://img.icons8.com/?size=48&id=Gz2alfVXw7CQ&format=png&color=1AF9C1",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
     "name": "Inverter ZONCN",
     "icon": "https://img.icons8.com/?size=48&id=Gz2alfVXw7CQ&format=png&color=000000",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
-    "name": "Pneumatik",
+    "name": "Pneumatics",
     "icon": "https://img.icons8.com/?size=48&id=69pxBEn8zDta&format=png&color=7950F2",
-    "category": "Otomasi industri"
+    "category": "Industrial automation"
   },
   {
     "name": "AutoCAD 2013",
     "icon": "./assets/images/logo-skill/autocad-2013.svg",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
     "name": "EasyEDA",
     "icon": "assets/images/logo-skill/easyeda-logo.jpg",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
     "name": "Fritzing",
     "icon": "https://img.icons8.com/?size=48&id=wADDWzKObioY&format=png&color=000000",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
     "name": "Proteus",
     "icon": "assets/images/logo-skill/proteus_logo.png",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
     "name": "Multisim",
     "icon": "assets/images/logo-skill/multisim-logo.png",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
-    "name": "Pengabelan",
+    "name": "Wiring",
     "icon": "https://img.icons8.com/?size=48&id=vhUJBRoeNnwg&format=png&color=000000",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
-    "name": "Penyolderan",
+    "name": "Soldering",
     "icon": "https://img.icons8.com/?size=48&id=65576&format=png&color=000000",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
-    "name": "Pengukuran",
+    "name": "Measurement",
     "icon": "https://img.icons8.com/?size=48&id=3OoorMP0Lvag&format=png&color=000000",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
-    "name": "Fotovoltaik",
+    "name": "Photovoltaics",
     "icon": "https://img.icons8.com/?size=48&id=26258&format=png&color=000000",
-    "category": "Elektronika, PCB, dan CAD"
+    "category": "Electronics, PCB, and CAD"
   },
   {
-    "name": "IoT industri",
+    "name": "Industrial IoT",
     "icon": "https://img.icons8.com/?size=48&id=pBsTtF9llJOh&format=png&color=22C3E6",
-    "category": "Sistem tertanam dan IoT"
+    "category": "Embedded systems and IoT"
   },
   {
-    "name": "Mikrokontroler",
+    "name": "Microcontrollers",
     "icon": "https://img.icons8.com/?size=48&id=KUGLfaePhFk3&format=png&color=000000",
-    "category": "Sistem tertanam dan IoT"
+    "category": "Embedded systems and IoT"
   },
   {
     "name": "Raspberry Pi",
     "icon": "https://img.icons8.com/?size=48&id=13443&format=png&color=000000",
-    "category": "Sistem tertanam dan IoT"
+    "category": "Embedded systems and IoT"
   },
   {
     "name": "Arduino IDE",
     "icon": "https://img.icons8.com/?size=48&id=13444&format=png&color=000000",
-    "category": "Sistem tertanam dan IoT"
+    "category": "Embedded systems and IoT"
   },
   {
     "name": "RTOS",
     "icon": "https://img.icons8.com/?size=48&id=43666&format=png&color=000000",
-    "category": "Sistem tertanam dan IoT"
+    "category": "Embedded systems and IoT"
   },
   {
     "name": "Node-RED",
     "icon": "https://img.icons8.com/?size=48&id=32285&format=png&color=FA5252",
-    "category": "Sistem tertanam dan IoT"
+    "category": "Embedded systems and IoT"
   },
   {
     "name": "Wokwi",
     "icon": "assets/images/logo-skill/wokwi-logo.png",
-    "category": "Sistem tertanam dan IoT"
+    "category": "Embedded systems and IoT"
   },
   {
     "name": "WinBox",
     "icon": "./assets/images/logo-skill/winbox.svg",
-    "category": "Jaringan dan perangkat"
+    "category": "Networks and device tools"
   },
   {
     "name": "MQTT",
     "icon": "https://i0.wp.com/iot4beginners.com/wp-content/uploads/2020/11/mqtt-ver.png?resize=48%2C48&ssl=1",
-    "category": "Jaringan dan perangkat"
+    "category": "Networks and device tools"
   },
   {
     "name": "HTTP",
     "icon": "https://img.icons8.com/?size=48&id=ZJTsytBQmICl&format=png&color=000000",
-    "category": "Jaringan dan perangkat"
+    "category": "Networks and device tools"
   },
   {
     "name": "LoRa",
     "icon": "https://img.icons8.com/?size=48&id=43680&format=png&color=000000",
-    "category": "Jaringan dan perangkat"
+    "category": "Networks and device tools"
   },
   {
     "name": "BLE",
     "icon": "https://img.icons8.com/?size=48&id=52506&format=png&color=000000",
-    "category": "Jaringan dan perangkat"
+    "category": "Networks and device tools"
   },
   {
-    "name": "Pemasangan CCTV",
+    "name": "CCTV installation",
     "icon": "https://img.icons8.com/?size=48&id=pG5FhXhj1HBa&format=png&color=FA5252",
-    "category": "Jaringan dan perangkat"
+    "category": "Networks and device tools"
   },
   {
     "name": "UnlockTool",
     "icon": "https://img.icons8.com/?size=48&id=51klKaE0CMrN&format=png&color=000000",
-    "category": "Jaringan dan perangkat"
+    "category": "Networks and device tools"
   },
   {
     "name": "C/C++",
     "icon": "https://img.icons8.com/color/48/000000/c-plus-plus-logo.png",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "Python",
     "icon": "https://img.icons8.com/?size=48&id=l75OEUJkPAk4&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "JavaScript",
     "icon": "https://img.icons8.com/?size=48&id=PXTY4q2Sq2lG&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "HTML5",
     "icon": "https://img.icons8.com/?size=48&id=20909&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "CSS",
     "icon": "https://img.icons8.com/?size=48&id=3BTBsJs5myRy&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "Bootstrap",
     "icon": "https://img.icons8.com/?size=48&id=PndQWK6M1Hjo&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "jQuery",
     "icon": "https://img.icons8.com/?size=48&id=HKNzD81eiiSc&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "Leaflet",
     "icon": "https://img.icons8.com/?size=48&id=S6rvNbebKM9i&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "JSON",
     "icon": "https://img.icons8.com/?size=48&id=114474&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "MySQL",
     "icon": "https://img.icons8.com/?size=48&id=UFXRpPFebwa2&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "Firebase",
     "icon": "https://img.icons8.com/?size=48&id=62452&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "GitHub",
     "icon": "https://img.icons8.com/glyph-neue/48/24243e/github.png",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "VS Code",
     "icon": "https://img.icons8.com/?size=48&id=9OGIyU8hrxW5&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "Kodular",
     "icon": "assets/images/logo-skill/kodular-logo.png",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   },
   {
     "name": "MATLAB",
     "icon": "https://img.icons8.com/?size=48&id=r5Y16PcDkoWI&format=png&color=000000",
-    "category": "Pemrograman dan web"
+    "category": "Programming and web"
   }
 ]

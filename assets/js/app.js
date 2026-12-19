@@ -1,10 +1,10 @@
-import { isMotionEnabled } from './interactions.js?v=17';
+import { isMotionEnabled } from './interactions.js?v=20';
 
 const hero = document.querySelector('#home');
 const circuit = document.querySelector('.hero-circuit');
 const context = circuit.getContext('2d');
 const typing = document.querySelector('#hero-typing');
-const roles = ['teknologi IoT', 'otomasi industri'];
+const roles = ['industrial automation', 'Internet of Things technology', 'machine learning', 'electronics'];
 
 const routes = [
     [[0, 15], [13, 15], [17, 23], [30, 23], [34, 30]],
@@ -55,7 +55,7 @@ function drawCircuit(time, animate) {
     tracks.forEach(({ path, length, end }, index) => {
         context.setLineDash([]);
         context.lineWidth = 1.3;
-        context.strokeStyle = 'rgba(95, 55, 156, .25)';
+        context.strokeStyle = 'rgba(189, 167, 251, .38)';
         context.stroke(path);
         context.beginPath();
         context.arc(...end, 3.1, 0, Math.PI * 2);
@@ -64,10 +64,13 @@ function drawCircuit(time, animate) {
         if (!animate || length < 4) return;
         const offset = (time * .052 + 48 * index) % (length + 80);
         context.lineWidth = 2.5;
-        context.strokeStyle = index % 3 === 0 ? '#c28a29' : '#8653dd';
-        context.setLineDash([16, length + 80]);
+        context.strokeStyle = index % 3 === 0 ? '#f7c773' : '#b8bcff';
+        context.setLineDash([21, length + 80]);
+        context.shadowColor = context.strokeStyle;
+        context.shadowBlur = 8;
         context.lineDashOffset = -offset;
         context.stroke(path);
+        context.shadowBlur = 0;
     });
 
     if (animate) circuitFrame = requestAnimationFrame(next => drawCircuit(next, true));
