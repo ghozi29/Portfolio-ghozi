@@ -1,5 +1,5 @@
-import { readJson, renderProjects } from './project-cards.js?v=17';
-import { enableTilt, isMotionEnabled } from './interactions.js?v=17';
+import { readJson, renderProjects } from './project-cards.js?v=20';
+import { enableTilt, isMotionEnabled } from './interactions.js?v=20';
 
 const skillsContainer = document.querySelector('#skillsContainer');
 const skillFilters = document.querySelector('#skillFilters');
@@ -102,7 +102,7 @@ function renderSkills(skills) {
 }
 
 function renderSkillFilters(categories) {
-    const filterItems = [['Semua keterampilan', ''], ...Array.from(categories, category => [category, category])];
+    const filterItems = [['All skills', ''], ...Array.from(categories, category => [category, category])];
     skillFilters.replaceChildren(...filterItems.map(([label, category]) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -114,7 +114,7 @@ function renderSkillFilters(categories) {
         return button;
     }));
     const buttons = [...skillFilters.querySelectorAll('.skill-filter')];
-    const initial = buttons.find(button => button.dataset.category === 'Otomasi industri') ?? buttons[0];
+    const initial = buttons.find(button => button.dataset.category === 'Industrial automation') ?? buttons[0];
     selectSkillFilter(initial);
     skillFilters.hidden = false;
 }
@@ -132,8 +132,8 @@ function selectSkillFilter(selected) {
         if (!group.hidden) visibleCount += group.querySelectorAll('.skill-list > li').length;
     }
     skillFilterStatus.textContent = category
-        ? `Menampilkan ${visibleCount} keterampilan dalam kategori ${category}.`
-        : `Menampilkan semua ${visibleCount} keterampilan.`;
+        ? `Showing ${visibleCount} skills in ${category}.`
+        : `Showing all ${visibleCount} skills.`;
 }
 
 skillFilters.addEventListener('click', event => {
@@ -143,13 +143,13 @@ skillFilters.addEventListener('click', event => {
 
 document.querySelectorAll('[data-tilt]').forEach(photo => enableTilt(photo, photo.querySelector('img'), 15));
 
-readJson('./skills.json?v=16')
+readJson('./skills.json?v=20')
     .then(renderSkills)
-    .catch(() => { document.querySelector('#skills-status').textContent = 'Daftar keterampilan belum dapat ditampilkan. Silakan coba lagi nanti.'; });
+    .catch(() => { document.querySelector('#skills-status').textContent = 'Skills are currently unavailable. Please try again later.'; });
 
-readJson('./projects/projects.json?v=16')
+readJson('./projects/projects.json?v=20')
     .then(projects => renderProjects(projectsContainer, projects.filter(project => project.category !== 'android').slice(0, 3)))
-    .catch(() => { projectsContainer.textContent = 'Daftar proyek belum dapat ditampilkan. Silakan coba lagi nanti.'; });
+    .catch(() => { projectsContainer.textContent = 'Projects are currently unavailable. Please try again later.'; });
 
 if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -189,9 +189,9 @@ function loadEmailLibrary() {
 form.addEventListener('invalid', event => {
     const field = event.target;
     if (field.validity.valueMissing) {
-        field.setCustomValidity('Silakan isi kolom ini.');
+        field.setCustomValidity('Please fill out this field.');
     } else if (field.validity.typeMismatch) {
-        field.setCustomValidity('Masukkan alamat surel yang valid, misalnya nama@contoh.com.');
+        field.setCustomValidity('Enter a valid email address, such as name@example.com.');
     }
 }, true);
 
@@ -203,15 +203,15 @@ form.addEventListener('submit', async event => {
     event.preventDefault();
     const submitButton = form.querySelector('button[type="submit"]');
     submitButton.disabled = true;
-    contactStatus.textContent = 'Mengirim pesan…';
+    contactStatus.textContent = 'Sending…';
 
     try {
         const email = await loadEmailLibrary();
         await email.sendForm('service_haz061a', 'template_zty815a', form);
         form.reset();
-        contactStatus.textContent = 'Pesan Anda sudah terkirim. Terima kasih!';
+        contactStatus.textContent = 'Message sent. Thank you!';
     } catch {
-        contactStatus.textContent = 'Pesan belum terkirim. Silakan coba lagi atau hubungi saya lewat WhatsApp.';
+        contactStatus.textContent = 'Your message could not be sent. Try again or reach me on WhatsApp.';
     } finally {
         submitButton.disabled = false;
     }

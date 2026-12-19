@@ -17,7 +17,7 @@ export function isMotionEnabled() {
 function applyMotionPreference() {
     const motionEnabled = isMotionEnabled();
     document.documentElement.dataset.motion = motionEnabled ? 'on' : 'off';
-    toggle?.setAttribute('aria-label', motionEnabled ? 'Jeda animasi' : 'Putar animasi');
+    toggle?.setAttribute('aria-label', motionEnabled ? 'Pause animations' : 'Resume animations');
     document.dispatchEvent(new Event('portfolio-motion-change'));
 }
 
