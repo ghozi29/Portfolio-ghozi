@@ -24,9 +24,19 @@
   font-weight: 700;
 }
 
-.site-header .logo i {
-  color: var(--portfolio-yellow);
-  font-size: 1.8rem;
+.brand-monogram {
+  display: grid;
+  flex: none;
+  width: 3.15rem;
+  height: 3.15rem;
+  place-items: center;
+  border: 1px solid #ffe358;
+  border-radius: .65rem;
+  background: #ffde32;
+  color: var(--portfolio-purple-dark);
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
 }
 
 .site-header .navbar ul {
