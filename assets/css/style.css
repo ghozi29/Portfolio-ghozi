@@ -147,7 +147,10 @@ html[data-motion="on"] .home .image img:not([data-tilt-active]) {
   max-width: 100%;
   width: fit-content;
   min-width: 2rem;
-  color: #895800;
+  color: var(--portfolio-yellow);
+  -webkit-text-stroke: 1.35px #76500c;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 0 #76500c;
   overflow-wrap: anywhere;
   line-height: 1.35;
 }
@@ -614,7 +617,7 @@ html[data-motion="on"] .skill-list li:active img {
   overflow: hidden;
   border: 1px solid #efbe20;
   border-radius: 1.2rem;
-  background: #ffe048;
+  background: var(--portfolio-yellow);
   box-shadow: 0 14px 35px rgb(49 28 81 / 9%);
 }
 .degree-photo {
@@ -755,7 +758,7 @@ html[data-motion="on"] .skill-list li:active img {
 }
 .contact-service-screen {
   position: absolute;
-  inset: auto 1rem 1rem auto;
+  inset: 1rem 1rem auto auto;
   width: min(calc(100% - 2rem), 24rem);
   padding: .9rem 1.05rem;
   border: 1px solid #bb98f2;
@@ -770,24 +773,42 @@ html[data-motion="on"] .skill-list li:active img {
   font-size: 1.45rem;
   line-height: 1.2;
 }
-.contact-service-screen ul {
+.contact-service-screen ol {
   display: grid;
   gap: .18rem;
-  list-style: none;
+  padding-inline-start: 2.45ch;
+  list-style: decimal;
   font: 600 clamp(1.1rem, 2.4vw, 1.25rem)/1.35 "Courier New", monospace;
 }
 .contact-service-screen li span {
   display: inline-block;
 }
+.contact-service-screen li::marker { color: #ffea59; }
+
 html[data-motion="on"] .contact-visual[data-visible] .contact-service-screen li span {
-  animation: type-service var(--typing-time, .8s) steps(var(--letters, 20), end) var(--typing-delay, .15s) both;
+  animation: var(--service-line) 7s steps(var(--letters), end) infinite;
 }
-.contact-service-screen li:nth-child(2) { --typing-delay: 1s; --typing-time: .42s; --letters: 10; }
-.contact-service-screen li:nth-child(3) { --typing-delay: 1.48s; --typing-time: .9s; --letters: 22; }
-.contact-service-screen li:nth-child(4) { --typing-delay: 2.42s; --typing-time: .85s; --letters: 20; }
-@keyframes type-service {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+
+.contact-service-screen li:nth-child(1) { --service-line: type-service-first; --letters: 20; }
+.contact-service-screen li:nth-child(2) { --service-line: type-service-second; --letters: 10; }
+.contact-service-screen li:nth-child(3) { --service-line: type-service-third; --letters: 22; }
+.contact-service-screen li:nth-child(4) { --service-line: type-service-fourth; --letters: 20; }
+
+@keyframes type-service-first {
+  0% { clip-path: inset(0 100% 0 0); }
+  15%, 100% { clip-path: inset(0); }
+}
+@keyframes type-service-second {
+  0%, 16% { clip-path: inset(0 100% 0 0); }
+  25%, 100% { clip-path: inset(0); }
+}
+@keyframes type-service-third {
+  0%, 26% { clip-path: inset(0 100% 0 0); }
+  42%, 100% { clip-path: inset(0); }
+}
+@keyframes type-service-fourth {
+  0%, 43% { clip-path: inset(0 100% 0 0); }
+  58%, 100% { clip-path: inset(0); }
 }
 html[data-motion="on"] .contact-visual[data-visible] img {
   animation: contact-image-drift 8s ease-in-out infinite alternate;
@@ -896,7 +917,7 @@ html[data-motion="on"] .contact-visual[data-visible] img {
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
   .contact-visual { min-height: 0; aspect-ratio: 1.65; }
   .contact-visual img { object-position: center 39%; }
-  .contact-in-view :is(.whatsapp-link, #scroll-top) { visibility: hidden; }
+  .contact-in-view :is(.phone-buy-banner, #scroll-top) { visibility: hidden; }
 }
 
 @media (max-width: 400px) {
@@ -945,25 +966,42 @@ html[data-motion="on"] .contact-visual[data-visible] img {
 }
 /* scroll top ends */
 
-.whatsapp-link {
+.phone-buy-banner {
   position: fixed;
-  right: 2rem;
-  bottom: 2rem;
+  right: clamp(.85rem, 2vw, 2rem);
+  bottom: max(1.2rem, env(safe-area-inset-bottom));
   z-index: 999;
+  display: flex;
+  min-height: 47px;
+  max-width: calc(100vw - 5.5rem);
+  align-items: center;
+  gap: .7rem;
+  padding: .38rem .95rem .38rem .4rem;
+  border: 1px solid #ffed7e;
+  border-radius: 3rem;
+  background: var(--portfolio-yellow);
+  color: #34204c;
+  font-size: clamp(1.2rem, 3.3vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 8px 22px rgb(46 26 69 / 22%);
+}
+.phone-buy-banner:hover { background: #ffed68; }
+.phone-buy-banner:focus-visible {
+  outline: 2px solid var(--portfolio-purple-dark);
+  outline-offset: 3px;
+}
+.phone-buy-icon {
   display: grid;
+  flex: none;
+  width: 3.35rem;
+  height: 3.35rem;
   place-items: center;
-  width: 54px;
-  height: 54px;
   border-radius: 50%;
-  background: #087c43;
+  background: var(--portfolio-purple-dark);
   color: #fff;
-  font-size: 2.8rem;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 24%);
 }
-.whatsapp-link:hover {
-  background: #066638;
-}
-.whatsapp-link:focus-visible,
+
 #contact-status {
   margin-top: 1rem;
   font-size: 1.4rem;

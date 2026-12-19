@@ -9,8 +9,8 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./assets/css/palette.css?v=21">
     <link rel="stylesheet" href="./assets/css/site-chrome.css?v=22">
-    <link rel="stylesheet" href="./assets/css/style.css?v=23">
-    <link rel="stylesheet" href="./assets/css/certificates.css?v=23">
+    <link rel="stylesheet" href="./assets/css/style.css?v=24">
+    <link rel="stylesheet" href="./assets/css/certificates.css?v=24">
     <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
     <link rel="stylesheet" href="./assets/css/experience.css?v=21">
@@ -242,7 +242,7 @@
   <div class="certificate-book" id="certificate-book">
     <button class="certificate-cover" type="button" aria-expanded="false" aria-controls="certificate-spread">
       <i class="fas fa-award" aria-hidden="true"></i>
-      <span>Certification List</span>
+      <span>Certification Gallery</span>
     </button>
     <div class="certificate-spread" id="certificate-spread" hidden>
       <div class="certificate-book-art" aria-hidden="true"><i class="fas fa-award"></i></div>
@@ -270,12 +270,12 @@
            loading="lazy" decoding="async" alt="">
       <div class="contact-service-screen">
         <h3>Services</h3>
-        <ul>
+        <ol>
           <li><span>I buy damaged phones</span></li>
           <li><span>PCB design</span></li>
           <li><span>Control panel assembly</span></li>
           <li><span>Programming services</span></li>
-        </ul>
+        </ol>
       </div>
     </div>
     <form id="contact-form" class="contact-form" aria-labelledby="contact-heading">
@@ -322,8 +322,13 @@
   </address>
 </footer>
 
-<a class="whatsapp-link" href="https://wa.me/6285776254687" aria-label="Contact me on WhatsApp"
-   target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+<a class="phone-buy-banner" href="https://wa.me/6285776254687?text=Halo%2C%20saya%20ingin%20menawarkan%20HP%20rusak%20untuk%20dijual.%20Bisa%20saya%20kirim%20detailnya%3F"
+   lang="id" aria-label="Menerima HP rusak. Tawarkan HP Anda lewat WhatsApp."
+   target="_blank" rel="noopener noreferrer">
+  <span class="phone-buy-icon" aria-hidden="true"><i class="fas fa-mobile-alt"></i></span>
+  <span>Menerima HP rusak</span>
+  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+</a>
 
 <!-- scroll top btn -->
 <a href="#home" aria-label="Back to top" class="fas fa-angle-up" id="scroll-top"></a>
@@ -336,7 +341,7 @@
 
 <script type="module" src="./assets/js/experience.js?v=21"></script>
 
-<script src="./certificates/script.js?v=23" defer></script>
+<script src="./certificates/script.js?v=24" defer></script>
 
 </body>
 </html>

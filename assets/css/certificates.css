@@ -56,6 +56,7 @@
 
 .certificate-book {
   --book-height: 30rem;
+  perspective: 1100px;
   display: grid;
   place-items: center;
   width: min(100%, 74rem);
@@ -79,10 +80,13 @@
   width: min(100%, 27rem);
   padding: 1.9rem;
   border: 1px solid #70509c;
-  border-inline-start: .65rem solid #311650;
-  border-radius: .45rem .9rem .9rem .45rem;
-  background: linear-gradient(140deg, #64409d, #3d215f);
-  box-shadow: 4px 6px 0 #fff, 7px 9px 0 #ccb6e8, 9px 13px 24px rgb(51 27 87 / 23%);
+  border-inline-start: 1.1rem solid #30164d;
+  border-radius: .52rem 1rem .9rem .48rem;
+  background:
+    linear-gradient(90deg, #412060 0, #60358c 13%, transparent 18%),
+    linear-gradient(140deg, #7950ba, #422466 75%);
+  box-shadow: 3px 1px 0 #faf4ff, 6px 3px 0 #e5d5f1, 8px 5px 0 #fff,
+    11px 7px 0 #d8c4e9, 13px 9px 0 #492b6c, 17px 21px 29px rgb(51 27 87 / 27%);
   color: #fffdf5;
   line-height: 1.2;
   font-family: inherit;
@@ -90,22 +94,25 @@
   font-weight: 700;
   cursor: pointer;
   transform-origin: left center;
-  transition: transform 220ms ease;
+  transform: rotateY(-17deg) rotateX(8deg) rotateZ(-3deg);
+  transition: transform 260ms ease;
 }
 .certificate-cover i { color: #ffdf30; font-size: 1.8em; }
 .certificate-cover:hover,
-.certificate-cover:focus-visible { transform: perspective(680px) rotateY(-12deg); }
+.certificate-cover:focus-visible { transform: rotateY(-27deg) rotateX(5deg) rotateZ(-3deg); }
 
 .certificate-spread {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, .55fr) minmax(0, 1fr);
+  perspective: 1300px;
   width: 100%;
   overflow: hidden;
   border: 4px solid #4c267b;
   border-radius: .95rem;
   background: #fff;
-  box-shadow: 0 5px 0 #d9caed, 0 8px 0 #c6b1e0, 0 16px 28px rgb(50 20 85 / 12%);
+  box-shadow: 0 3px 0 #fdfaff, 0 5px 0 #d9caed, 0 7px 0 #fff,
+    0 9px 0 #c6b1e0, 0 17px 28px rgb(50 20 85 / 16%);
 }
 .certificate-book-art {
   display: grid;
@@ -164,9 +171,34 @@
   font-size: 1.23rem;
   font-weight: 600;
 }
+.certificate-turn-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.certificate-turn-front,
+.certificate-turn-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.certificate-turn-front {
+  box-shadow: 1px 0 11px rgb(53 32 76 / 19%);
+}
+.certificate-turn-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(90deg, #d7c6e5, #fcf9ff 30%, #f0e8f8);
+  box-shadow: -5px 0 14px rgb(53 32 76 / 23%);
+}
+
 .certificate-page-turn {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: grid;
   align-items: end;
   justify-items: end;
@@ -206,5 +238,7 @@
   .certificate-spread { grid-template-columns: minmax(0, .27fr) minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .certificate-cover { transition: none; }
+  .certificate-cover,
+  .certificate-cover:hover,
+  .certificate-cover:focus-visible { transition: none; }
 }
