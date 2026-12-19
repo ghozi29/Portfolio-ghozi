@@ -9,8 +9,8 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./assets/css/palette.css?v=21">
     <link rel="stylesheet" href="./assets/css/site-chrome.css?v=22">
-    <link rel="stylesheet" href="./assets/css/style.css?v=22">
-    <link rel="stylesheet" href="./assets/css/certificates.css?v=22">
+    <link rel="stylesheet" href="./assets/css/style.css?v=23">
+    <link rel="stylesheet" href="./assets/css/certificates.css?v=23">
     <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
     <link rel="stylesheet" href="./assets/css/experience.css?v=21">
@@ -238,22 +238,26 @@
 </section>
 
 <section class="certification" id="certification" aria-labelledby="certification-heading">
-  <div class="certificate-preview">
-    <div class="certificate-preview-intro">
-      <h2 id="certification-heading"><i class="fas fa-award" aria-hidden="true"></i> Certifications</h2>
-      <a class="certificate-action" href="./certificates/#certificate-book">Open certificate book</a>
+  <h2 class="certificate-heading" id="certification-heading"><i class="fas fa-award" aria-hidden="true"></i> Certifications</h2>
+  <div class="certificate-book" id="certificate-book">
+    <button class="certificate-cover" type="button" aria-expanded="false" aria-controls="certificate-spread">
+      <i class="fas fa-award" aria-hidden="true"></i>
+      <span>Certification List</span>
+    </button>
+    <div class="certificate-spread" id="certificate-spread" hidden>
+      <div class="certificate-book-art" aria-hidden="true"><i class="fas fa-award"></i></div>
+      <div class="certificate-leaf" aria-live="polite" aria-atomic="true">
+        <p class="certificate-leaf-meta"></p>
+        <h3 class="certificate-leaf-title"></h3>
+        <p class="certificate-leaf-provider"></p>
+        <p class="certificate-leaf-description"></p>
+        <p class="certificate-page-number"></p>
+      </div>
+      <button class="certificate-page-turn" type="button" aria-label="Turn to the next certificate">
+        <span aria-hidden="true">Next page <i class="fas fa-chevron-right"></i></span>
+      </button>
     </div>
-    <a class="certificate-cover-link" href="./certificates/#certificate-book" aria-label="Open the certificate book">
-      <span class="certificate-cover-preview" aria-hidden="true">
-        <span>Water Pollution Control Officer</span>
-        <span>Air Pollution Control Officer</span>
-        <span>Electrical Safety Training</span>
-      </span>
-      <span class="certificate-cover" aria-hidden="true">
-        <i class="fas fa-award"></i>
-        <span>Certificate<br>book</span>
-      </span>
-    </a>
+    <noscript><p class="certificate-noscript">Enable JavaScript to open the certificate book.</p></noscript>
   </div>
 </section>
 
@@ -261,9 +265,18 @@
 <section class="contact" id="contact">
   <h2 class="heading" id="contact-heading">Get in <span>touch</span></h2>
   <div class="contact-layout">
-    <div class="contact-visual" aria-hidden="true">
+    <div class="contact-visual">
       <img src="./assets/images/contact-technician-illustration.webp" width="960" height="720"
            loading="lazy" decoding="async" alt="">
+      <div class="contact-service-screen">
+        <h3>Services</h3>
+        <ul>
+          <li><span>I buy damaged phones</span></li>
+          <li><span>PCB design</span></li>
+          <li><span>Control panel assembly</span></li>
+          <li><span>Programming services</span></li>
+        </ul>
+      </div>
     </div>
     <form id="contact-form" class="contact-form" aria-labelledby="contact-heading">
       <div class="contact-fields">
@@ -322,6 +335,8 @@
 <script type="module" src="./assets/js/script.js?v=21"></script>
 
 <script type="module" src="./assets/js/experience.js?v=21"></script>
+
+<script src="./certificates/script.js?v=23" defer></script>
 
 </body>
 </html>
