@@ -21,35 +21,60 @@ const description = leaf.querySelector('.certificate-leaf-description');
 const number = leaf.querySelector('.certificate-page-number');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
-let flip;
+let activeSheet;
 
-function renderPage(direction) {
+function renderPage() {
     const [type, year, name, issuer, summary] = entries[current];
     meta.textContent = year ? `${type} · ${year}` : type;
     title.textContent = name;
     provider.textContent = issuer;
     description.textContent = summary;
     number.textContent = `Page ${current + 1} of ${entries.length}`;
+}
 
-    flip?.cancel();
-    if (!reducedMotion.matches && document.documentElement.dataset.motion !== 'off') {
-        flip = leaf.animate([
-            { transform: `perspective(920px) translateX(${direction * 16}%) rotateY(${direction * -52}deg)`, opacity: .55 },
-            { transform: 'perspective(920px) translateX(0) rotateY(0)', opacity: 1 },
-        ], { duration: 460, easing: 'cubic-bezier(.2,.74,.28,1)' });
+function animateOutgoingPage(direction) {
+    if (reducedMotion.matches || document.documentElement.dataset.motion === 'off') return;
+
+    const sheet = document.createElement('div');
+    sheet.className = 'certificate-turn-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
+    sheet.style.transformOrigin = direction > 0 ? 'left center' : 'right center';
+
+    const front = leaf.cloneNode(true);
+    front.removeAttribute('aria-live');
+    front.classList.add('certificate-turn-front');
+    const back = document.createElement('div');
+    back.className = 'certificate-turn-back';
+    sheet.append(front, back);
+    spread.append(sheet);
+
+    const animation = sheet.animate([
+        { transform: 'rotateY(0deg) translateZ(1px)' },
+        { transform: `rotateY(${direction * -100}deg) translateZ(12px)`, offset: .62 },
+        { transform: `rotateY(${direction * -175}deg)`, opacity: 0 },
+    ], { duration: 610, easing: 'cubic-bezier(.27,.28,.28,1)' });
+
+    activeSheet = { sheet, animation };
+    function removeSheet() {
+        sheet.remove();
+        if (activeSheet?.sheet === sheet) activeSheet = undefined;
     }
+    animation.finished.then(removeSheet, removeSheet);
 }
 
 function turnPage(direction) {
+    if (activeSheet) return;
+
+    animateOutgoingPage(direction);
     current = (current + direction + entries.length) % entries.length;
-    renderPage(direction);
+    renderPage();
 }
 
 cover.addEventListener('click', () => {
     cover.setAttribute('aria-expanded', 'true');
     cover.hidden = true;
     spread.hidden = false;
-    renderPage(1);
+    renderPage();
     turn.focus({ preventScroll: true });
 });
 turn.addEventListener('click', () => turnPage(1));
@@ -58,7 +83,7 @@ turn.addEventListener('keydown', event => {
         event.preventDefault();
         turnPage(event.key === 'ArrowLeft' ? -1 : 1);
     } else if (event.key === 'Escape') {
-        flip?.cancel();
+        activeSheet?.animation.cancel();
         spread.hidden = true;
         cover.hidden = false;
         cover.setAttribute('aria-expanded', 'false');
