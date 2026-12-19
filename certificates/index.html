@@ -5,8 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../assets/css/palette.css?v=21">
-    <link rel="stylesheet" href="../assets/css/site-chrome.css?v=21">
-    <link rel="stylesheet" href="../assets/css/certificates.css?v=21">
+    <link rel="stylesheet" href="../assets/css/site-chrome.css?v=22">
+    <link rel="stylesheet" href="../assets/css/certificates.css?v=22">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <meta name="description" content="Professional certifications, technical training, and practical credentials earned by Ghozi Yusuf Matdoan.">
@@ -19,7 +19,7 @@
 
 <!-- navbar starts -->
 <header class="site-header">
-  <a href="../" class="logo"><i class="fab fa-node-js" aria-hidden="true"></i> Ghozi</a>
+  <a href="../" class="logo"><span class="brand-monogram" aria-hidden="true">GM</span> Ghozi</a>
   <button type="button" id="menu" aria-label="Open navigation"
           aria-controls="main-nav" aria-expanded="false"></button>
   <nav class="navbar" id="main-nav" aria-label="Main navigation">
@@ -40,9 +40,28 @@
 <main class="certificate-page" id="certificates">
   <div class="certificate-page-header">
     <a class="certificate-back" href="../#certification">Back to home</a>
-    <h1>Certifications</h1>
+    <h1><i class="fas fa-award" aria-hidden="true"></i> Certifications</h1>
     <p>Professional certifications, technical training, and practical experience.</p>
   </div>
+
+  <section class="certificate-book" id="certificate-book" aria-label="Certificate book" hidden>
+    <div class="certificate-spread">
+      <div class="certificate-book-art" aria-hidden="true">
+        <i class="fas fa-award"></i>
+      </div>
+      <div class="certificate-leaf" aria-live="polite" aria-atomic="true">
+        <p class="certificate-leaf-meta"></p>
+        <h2 class="certificate-leaf-title"></h2>
+        <p class="certificate-leaf-provider"></p>
+        <p class="certificate-leaf-description"></p>
+      </div>
+    </div>
+    <div class="certificate-book-controls">
+      <button type="button" data-turn="-1" aria-label="Previous certificate"><i class="fas fa-chevron-left" aria-hidden="true"></i> <span>Previous</span></button>
+      <span class="certificate-page-number" aria-label="Current page"></span>
+      <button type="button" data-turn="1" aria-label="Next certificate"><span>Next</span> <i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+  </section>
 
   <div class="credential-controls" role="group" aria-label="Filter credentials" hidden>
     <button type="button" data-filter="" aria-pressed="true" aria-controls="credential-list">All credentials</button>
@@ -55,17 +74,17 @@
   <div class="certificate-chapter">
     <time class="certificate-year" datetime="2026">2026</time>
     <ul class="certificate-list">
-      <li class="certificate" data-category="certification">
+      <li class="certificate" data-category="certification" data-description="Certification in water pollution control responsibilities.">
         <span class="credential-type">Certification</span>
         <h2>Water Pollution Control Officer</h2>
         <p>BNSP certification via PT Cendikia Azza C</p>
       </li>
-      <li class="certificate" data-category="certification">
+      <li class="certificate" data-category="certification" data-description="Certification in air pollution control responsibilities.">
         <span class="credential-type">Certification</span>
         <h2>Air Pollution Control Officer</h2>
         <p>BNSP certification via PT Cendikia Azza C</p>
       </li>
-      <li class="certificate" data-category="training">
+      <li class="certificate" data-category="training" data-description="Training in occupational safety for electrical work.">
         <span class="credential-type">Training</span>
         <h2>Electrical Safety Training</h2>
         <p>Detech Corporation</p>
@@ -75,12 +94,12 @@
   <div class="certificate-chapter">
     <time class="certificate-year" datetime="2024">2024</time>
     <ul class="certificate-list">
-      <li class="certificate" data-category="certification">
+      <li class="certificate" data-category="certification" data-description="Competency certification for installing PLC-controlled pneumatic systems.">
         <span class="credential-type">Certification</span>
         <h2>PLC-Based Pneumatic System Installation</h2>
         <p>BNSP certification</p>
       </li>
-      <li class="certificate" data-category="practice">
+      <li class="certificate" data-category="practice" data-description="Engineering research and development internship work.">
         <span class="credential-type">Practical experience</span>
         <h2>Engineering Research and Development Internship</h2>
         <p>PT Origin Wiracipta Lestari</p>
@@ -90,12 +109,12 @@
   <div class="certificate-chapter">
     <time class="certificate-year" datetime="2023">2023</time>
     <ul class="certificate-list">
-      <li class="certificate" data-category="practice">
+      <li class="certificate" data-category="practice" data-description="Independent study in artificial intelligence.">
         <span class="credential-type">Practical experience</span>
         <h2>Independent Study in Artificial Intelligence</h2>
         <p>PT Orbit Ventura Academy</p>
       </li>
-      <li class="certificate" data-category="practice">
+      <li class="certificate" data-category="practice" data-description="Practical experience supporting laboratory instruction.">
         <span class="credential-type">Practical experience</span>
         <h2>Laboratory Assistant</h2>
         <p>Universitas Sultan Ageng Tirtayasa</p>
@@ -104,7 +123,7 @@
   </div>
   <div class="certificate-chapter">
     <ul class="certificate-list">
-      <li class="certificate" data-category="training">
+      <li class="certificate" data-category="training" data-description="Training in PLC-based electrical control and pneumatic systems.">
         <span class="credential-type">Training</span>
         <h2>PLC-Based Electrical Controls and Pneumatics</h2>
         <p>BBPVP Serang</p>
@@ -126,7 +145,7 @@
 
 <script src="../assets/js/navigation.js?v=20" defer></script>
 
-<script src="./script.js?v=20" defer></script>
+<script src="./script.js?v=22" defer></script>
 
 </body>
 </html>

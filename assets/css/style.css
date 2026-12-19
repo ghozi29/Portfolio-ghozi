@@ -144,7 +144,13 @@ html[data-motion="on"] .home .image img:not([data-tilt-active]) {
 .hero-role-title {
   display: block;
   min-height: 2.7em;
-  color: #60339b;
+  max-width: 100%;
+  width: fit-content;
+  min-width: 2rem;
+  padding: .1em .42em;
+  border-radius: .3em;
+  background: #3b225f;
+  color: #ffeb32;
   overflow-wrap: anywhere;
   line-height: 1.35;
 }
@@ -158,7 +164,7 @@ html[data-motion="on"] .home .image img:not([data-tilt-active]) {
   vertical-align: -.08em;
 }
 @media (min-width: 950px) {
-  .hero-role-title { min-height: 1.35em; }
+  .hero-role-title { min-height: 1.55em; }
 }
 .hero-actions {
   display: flex;
@@ -601,34 +607,33 @@ html[data-motion="on"] .skill-list li:active img {
 .education {
   background: var(--portfolio-grid), #f3effb;
 }
+.education .heading i { color: var(--portfolio-purple); }
 .degree {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.55fr);
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.52fr);
+  align-items: center;
   max-width: 96rem;
-  min-height: 23rem;
   margin: 2rem auto 0;
   overflow: hidden;
-  border: 1px solid var(--portfolio-border);
+  border: 1px solid #efbe20;
   border-radius: 1.2rem;
-  background: #fff;
+  background: #ffe048;
   box-shadow: 0 14px 35px rgb(49 28 81 / 9%);
 }
 .degree-photo {
-  position: relative;
-  min-height: 15rem;
-  background: #38255c;
+  padding: clamp(1rem, 2.4vw, 2rem);
 }
 .degree-photo img {
-  position: absolute;
-  inset: 0;
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: min(100%, 332px);
+  height: auto;
+  margin-inline: auto;
+  border: 4px solid #fff8d6;
+  border-radius: .85rem;
+  filter: brightness(1.03) contrast(1.09) saturate(1.08);
 }
 .degree-content {
-  padding: clamp(1.9rem, 4vw, 3.5rem);
-  border-top: 4px solid var(--portfolio-purple);
+  padding: clamp(1.8rem, 3.8vw, 3.4rem);
 }
 .degree-period {
   margin-bottom: .65rem;
@@ -648,33 +653,13 @@ html[data-motion="on"] .skill-list li:active img {
   font-size: 1.5rem;
   text-align: left;
 }
-.degree-disclosure { margin-top: 1.2rem; }
-.degree-disclosure summary {
-  width: fit-content;
-  min-height: 44px;
-  padding: .85rem 1.1rem;
-  border: 1px solid var(--portfolio-border);
-  border-radius: .55rem;
-  background: var(--portfolio-lavender);
-  color: var(--portfolio-purple-dark);
-  font-size: 1.4rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.degree-disclosure summary:hover {
-  background: var(--portfolio-tint);
-}
-.degree-disclosure summary:focus-visible {
-  outline: 2px solid var(--portfolio-purple);
-  outline-offset: 3px;
-}
 .degree-details {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 3rem;
   margin-top: 1.45rem;
   padding-top: 1.15rem;
-  border-top: 1px solid var(--portfolio-border);
+  border-top: 1px solid rgb(62 36 96 / 25%);
 }
 .degree-details dt {
   color: var(--portfolio-muted);
@@ -688,6 +673,7 @@ html[data-motion="on"] .skill-list li:active img {
 }
 @media (max-width: 650px) {
   .degree { grid-template-columns: minmax(0, 1fr); }
+  .degree-photo { padding-bottom: 0; }
 }
 
 /* work section starts */
