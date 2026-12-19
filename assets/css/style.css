@@ -759,17 +759,15 @@ html[data-motion="on"] .skill-list li:active img {
 .contact-service-screen {
   position: absolute;
   inset: 1rem 1rem auto auto;
-  width: min(calc(100% - 2rem), 24rem);
-  padding: .9rem 1.05rem;
-  border: 1px solid #bb98f2;
-  border-radius: .7rem;
-  background: rgb(35 21 61 / 96%);
-  color: #fff6ca;
-  box-shadow: 0 0 0 .25rem rgb(195 163 247 / 25%), 0 5px 22px rgb(37 15 70 / 32%);
+  width: max-content;
+  max-width: 56%;
+  color: #2e164d;
+  text-shadow: 1px 1px 0 #fff7ef, -1px 1px 0 #fff7ef, 1px -1px 0 #fff7ef, -1px -1px 0 #fff7ef;
+  pointer-events: none;
 }
 .contact-service-screen h3 {
-  margin-bottom: .48rem;
-  color: #ffea59;
+  margin-bottom: .42rem;
+  color: #4b267c;
   font-size: 1.45rem;
   line-height: 1.2;
 }
@@ -778,12 +776,12 @@ html[data-motion="on"] .skill-list li:active img {
   gap: .18rem;
   padding-inline-start: 2.45ch;
   list-style: decimal;
-  font: 600 clamp(1.1rem, 2.4vw, 1.25rem)/1.35 "Courier New", monospace;
+  font: 600 clamp(10px, 2.95vw, 13px)/1.35 "Courier New", monospace;
 }
 .contact-service-screen li span {
   display: inline-block;
 }
-.contact-service-screen li::marker { color: #ffea59; }
+.contact-service-screen li::marker { color: #4b267c; }
 
 html[data-motion="on"] .contact-visual[data-visible] .contact-service-screen li span {
   animation: var(--service-line) 7s steps(var(--letters), end) infinite;
@@ -915,7 +913,7 @@ html[data-motion="on"] .contact-visual[data-visible] img {
 
 @media (max-width: 760px) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
-  .contact-visual { min-height: 0; aspect-ratio: 1.65; }
+  .contact-visual { min-height: 0; aspect-ratio: 4 / 3; }
   .contact-visual img { object-position: center 39%; }
   .contact-in-view :is(.phone-buy-banner, #scroll-top) { visibility: hidden; }
 }
@@ -962,7 +960,7 @@ html[data-motion="on"] .contact-visual[data-visible] img {
   z-index: 1000;
 }
 #scroll-top.active {
-  top: calc(100% - 12rem);
+  top: calc(100% - 14.5rem);
 }
 /* scroll top ends */
 
@@ -976,15 +974,30 @@ html[data-motion="on"] .contact-visual[data-visible] img {
   max-width: calc(100vw - 5.5rem);
   align-items: center;
   gap: .7rem;
-  padding: .38rem .95rem .38rem .4rem;
+  padding: .64rem .9rem .64rem .55rem;
   border: 1px solid #ffed7e;
-  border-radius: 3rem;
+  border-radius: 1.15rem;
   background: var(--portfolio-yellow);
   color: #34204c;
   font-size: clamp(1.2rem, 3.3vw, 1.45rem);
   font-weight: 700;
   line-height: 1.2;
   box-shadow: 0 8px 22px rgb(46 26 69 / 22%);
+}
+.phone-buy-copy {
+  display: grid;
+  gap: .14rem;
+}
+.phone-buy-copy strong { font-weight: 700; }
+.phone-buy-copy > span {
+  color: #452e45;
+  font-size: clamp(1.02rem, 2.7vw, 1.15rem);
+  font-weight: 600;
+}
+.phone-buy-banner > i {
+  flex: none;
+  color: #3e245e;
+  font-size: 1.75rem;
 }
 .phone-buy-banner:hover { background: #ffed68; }
 .phone-buy-banner:focus-visible {
