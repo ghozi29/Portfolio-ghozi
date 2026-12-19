@@ -11,4 +11,10 @@
   --portfolio-purple-section: linear-gradient(155deg, #4b169e, #351477);
   --portfolio-footer: #2c2045;
   --portfolio-yellow: #ffd900;
+  --portfolio-grid:
+    linear-gradient(rgb(91 53 147 / 8%) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgb(91 53 147 / 8%) 1px, transparent 1px) 0 0 / 32px 32px;
+  --portfolio-grid-on-purple:
+    linear-gradient(rgb(255 255 255 / 9%) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgb(255 255 255 / 9%) 1px, transparent 1px) 0 0 / 32px 32px;
 }
