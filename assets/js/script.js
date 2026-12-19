@@ -1,4 +1,4 @@
-import { readJson, renderProjects } from './project-cards.js?v=20';
+import { readJson, renderProjects } from './project-cards.js?v=21';
 import { enableTilt, isMotionEnabled } from './interactions.js?v=20';
 
 const skillsContainer = document.querySelector('#skillsContainer');
@@ -8,7 +8,7 @@ const projectsContainer = document.querySelector('#work .box-container');
 const form = document.querySelector('#contact-form');
 const contactStatus = document.querySelector('#contact-status');
 const contactVisual = document.querySelector('.contact-visual');
-const contactCard = contactVisual.closest('.contact-card');
+const contactLayout = contactVisual.closest('.contact-layout');
 
 function initializeAboutGallery(gallery) {
     const stack = gallery.querySelector('.about-photo-stack');
@@ -162,7 +162,7 @@ if ('IntersectionObserver' in window) {
         }
     });
     observer.observe(contactVisual);
-    observer.observe(contactCard);
+    observer.observe(contactLayout);
 } else {
     contactVisual.setAttribute('data-visible', '');
 }

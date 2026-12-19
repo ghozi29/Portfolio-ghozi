@@ -7,13 +7,13 @@
     <meta name="keywords" content="Ghozi Yusuf Matdoan, electrical engineering, industrial automation, embedded systems, IoT" />
     <meta name="description" content="Explore Ghozi Yusuf Matdoan’s work in electrical engineering, industrial automation, embedded systems, and IoT." />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/palette.css?v=15">
-    <link rel="stylesheet" href="./assets/css/site-chrome.css?v=19">
-    <link rel="stylesheet" href="./assets/css/style.css?v=20">
-    <link rel="stylesheet" href="./assets/css/certificates.css?v=20">
+    <link rel="stylesheet" href="./assets/css/palette.css?v=21">
+    <link rel="stylesheet" href="./assets/css/site-chrome.css?v=21">
+    <link rel="stylesheet" href="./assets/css/style.css?v=21">
+    <link rel="stylesheet" href="./assets/css/certificates.css?v=21">
     <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
-    <link rel="stylesheet" href="./assets/css/experience.css?v=16">
+    <link rel="stylesheet" href="./assets/css/experience.css?v=21">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Favicon -->
@@ -52,7 +52,7 @@
 
 <!-- navbar starts -->
 <header class="site-header">
-  <a href="./" class="logo"><i class="fas fa-microchip" aria-hidden="true"></i> Ghozi</a>
+  <a href="./" class="logo"><i class="fab fa-node-js" aria-hidden="true"></i> Ghozi</a>
   <button type="button" id="menu" aria-label="Open navigation"
           aria-controls="main-nav" aria-expanded="false"></button>
   <nav class="navbar" id="main-nav" aria-label="Main navigation">
@@ -162,37 +162,41 @@
   <ol class="experience-list">
     <li class="experience-item">
       <article class="experience-card experience-card--current">
-        <div class="experience-card-heading">
-          <div>
-            <h3>PT Catur Dakwah Crane Farmasi</h3>
-            <p class="experience-role">Maintenance &amp; Engineering Supervisor</p>
-          </div>
-          <p class="experience-period"><time datetime="2025-12">Dec 2025</time> to Present</p>
-        </div>
-        <ul class="experience-duties">
-          <li>Prepare corrective and preventive action (CAPA) documentation and standard operating procedures.</li>
-          <li>Create 2D and 3D engineering drawings in AutoCAD.</li>
-          <li>Plan work assignments and assess staff performance across Engineering, Maintenance, and IT.</li>
-          <li>Train staff on PLCs, electrical systems, IoT, boilers, generators, air handling units, and compressors.</li>
-        </ul>
+        <details class="experience-disclosure">
+          <summary class="experience-card-heading">
+            <span class="experience-summary-text">
+              <span class="experience-company">PT Catur Dakwah Crane Farmasi</span>
+              <span class="experience-role">Maintenance &amp; Engineering Supervisor</span>
+            </span>
+            <span class="experience-period"><time datetime="2025-12">Dec 2025</time> to Present</span>
+          </summary>
+          <ul class="experience-duties">
+            <li>Prepare corrective and preventive action (CAPA) documentation and standard operating procedures.</li>
+            <li>Create 2D and 3D engineering drawings in AutoCAD.</li>
+            <li>Plan work assignments and assess staff performance across Engineering, Maintenance, and IT.</li>
+            <li>Train staff on PLCs, electrical systems, IoT, boilers, generators, air handling units, and compressors.</li>
+          </ul>
+        </details>
       </article>
     </li>
     <li class="experience-item">
       <article class="experience-card">
-        <div class="experience-card-heading">
-          <div>
-            <h3>PT Camar Fastener Indonesia</h3>
-            <p class="experience-role">Electrical Maintenance Engineer</p>
-          </div>
-          <p class="experience-period"><time datetime="2025-03">Mar 2025</time> to <time datetime="2025-11">Nov 2025</time></p>
-        </div>
-        <ul class="experience-duties">
-          <li>Maintained industrial machinery using electrical test instruments.</li>
-          <li>Troubleshot PLC-controlled equipment, variable-frequency drives, and pneumatic systems.</li>
-          <li>Designed and developed IoT projects to monitor production output.</li>
-          <li>Carried out factory electrical installations in line with safety standards.</li>
-          <li>Prepared daily reports on equipment maintenance, repairs, and improvements.</li>
-        </ul>
+        <details class="experience-disclosure">
+          <summary class="experience-card-heading">
+            <span class="experience-summary-text">
+              <span class="experience-company">PT Camar Fastener Indonesia</span>
+              <span class="experience-role">Electrical Maintenance Engineer</span>
+            </span>
+            <span class="experience-period"><time datetime="2025-03">Mar 2025</time> to <time datetime="2025-12">Dec 2025</time></span>
+          </summary>
+          <ul class="experience-duties">
+            <li>Maintained industrial machinery using electrical test instruments.</li>
+            <li>Troubleshot PLC-controlled equipment, variable-frequency drives, and pneumatic systems.</li>
+            <li>Designed and developed IoT projects to monitor production output.</li>
+            <li>Carried out factory electrical installations in line with safety standards.</li>
+            <li>Prepared daily reports on equipment maintenance, repairs, and improvements.</li>
+          </ul>
+        </details>
       </article>
     </li>
   </ol>
@@ -225,10 +229,13 @@
       <p class="degree-period"><time datetime="2020">2020</time>–<time datetime="2024">2024</time></p>
       <h3>Bachelor’s in Electrical Engineering</h3>
       <p class="degree-institution">Universitas Sultan Ageng Tirtayasa</p>
-      <dl class="degree-details">
-        <div><dt>Concentration</dt><dd>Instrumentation and Control</dd></div>
-        <div><dt>GPA</dt><dd>3.64 / 4.00</dd></div>
-      </dl>
+      <details class="degree-disclosure">
+        <summary>Academic details</summary>
+        <dl class="degree-details">
+          <div><dt>Concentration</dt><dd>Instrumentation and Control</dd></div>
+          <div><dt>GPA</dt><dd>3.64 / 4.00</dd></div>
+        </dl>
+      </details>
     </div>
   </article>
 </section>
@@ -262,7 +269,7 @@
 <!-- contact section starts -->
 <section class="contact" id="contact">
   <h2 class="heading" id="contact-heading">Get in <span>touch</span></h2>
-  <div class="contact-card">
+  <div class="contact-layout">
     <div class="contact-visual" aria-hidden="true">
       <img src="./assets/images/contact-technician-illustration.webp" width="960" height="720"
            loading="lazy" decoding="async" alt="">
@@ -320,8 +327,10 @@
 
 
 <script src="./assets/js/navigation.js?v=20" defer></script>
-<script type="module" src="./assets/js/app.js?v=20"></script>
-<script type="module" src="./assets/js/script.js?v=20"></script>
+<script type="module" src="./assets/js/app.js?v=21"></script>
+<script type="module" src="./assets/js/script.js?v=21"></script>
+
+<script type="module" src="./assets/js/experience.js?v=21"></script>
 
 </body>
 </html>

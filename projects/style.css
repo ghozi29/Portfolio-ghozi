@@ -55,7 +55,7 @@ section{
 
 /* work section starts */
 .work{
-  background: var(--portfolio-purple-section);
+  background: var(--portfolio-grid-on-purple), var(--portfolio-purple-section);
   margin-top: 5rem;
 }
 .work .heading {

@@ -1,4 +1,4 @@
-import { readJson, renderProjects } from '../assets/js/project-cards.js?v=20';
+import { readJson, renderProjects } from '../assets/js/project-cards.js?v=21';
 
 const container = document.querySelector('.work .box-container');
 const filters = document.querySelector('#filters');

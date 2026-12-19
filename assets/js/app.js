@@ -17,7 +17,12 @@ const routes = [
     [[69, 78], [77, 78], [82, 68], [92, 68], [96, 60], [100, 60]],
     [[60, 93], [76, 93], [81, 84], [91, 84], [96, 75], [100, 75]],
     [[86, 96], [92, 96], [97, 87], [100, 87]],
+    [[0, 53], [4, 53], [7, 46], [8, 46]],
+    [[29, 96], [44, 96], [49, 87], [62, 87], [66, 80]],
+    [[61, 20], [72, 20], [78, 29], [94, 29], [100, 39]],
+    [[86, 61], [93, 61], [98, 52], [100, 52]],
 ];
+const pulseColors = ['#914bf3', '#077de8', '#008d7f', '#da4d94', '#c57606', '#562cbe'];
 
 let tracks = [];
 let circuitFrame;
@@ -55,19 +60,20 @@ function drawCircuit(time, animate) {
     tracks.forEach(({ path, length, end }, index) => {
         context.setLineDash([]);
         context.lineWidth = 1.3;
-        context.strokeStyle = 'rgba(189, 167, 251, .38)';
+        context.strokeStyle = 'rgba(99, 58, 158, .37)';
         context.stroke(path);
         context.beginPath();
         context.arc(...end, 3.1, 0, Math.PI * 2);
         context.stroke();
 
         if (!animate || length < 4) return;
-        const offset = (time * .052 + 48 * index) % (length + 80);
-        context.lineWidth = 2.5;
-        context.strokeStyle = index % 3 === 0 ? '#f7c773' : '#b8bcff';
-        context.setLineDash([21, length + 80]);
+        const spacing = Math.max(44, Math.min(96, length / 3));
+        const offset = (time * (.07 + (index % 3) * .019) + 29 * index) % spacing;
+        context.lineWidth = 3.7;
+        context.strokeStyle = pulseColors[index % pulseColors.length];
+        context.setLineDash([1, spacing - 1]);
         context.shadowColor = context.strokeStyle;
-        context.shadowBlur = 8;
+        context.shadowBlur = 7;
         context.lineDashOffset = -offset;
         context.stroke(path);
         context.shadowBlur = 0;
