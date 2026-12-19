@@ -1,86 +1,67 @@
-const controls = document.querySelector('.credential-controls');
-const status = document.querySelector('.credential-status');
-const chapters = document.querySelectorAll('.certificate-register .certificate-chapter');
-
-controls.addEventListener('click', event => {
-    const selected = event.target.closest('button[data-filter]');
-    if (!selected) return;
-
-    const category = selected.dataset.filter;
-    let total = 0;
-    for (const chapter of chapters) {
-        let shown = 0;
-        for (const card of chapter.querySelectorAll('.certificate')) {
-            card.hidden = Boolean(category) && card.dataset.category !== category;
-            if (!card.hidden) shown++;
-        }
-        chapter.hidden = shown === 0;
-        total += shown;
-    }
-
-    for (const button of controls.querySelectorAll('button[data-filter]')) {
-        button.setAttribute('aria-pressed', String(button === selected));
-    }
-    status.textContent = `${total} credentials shown`;
-});
-
-controls.hidden = false;
+const entries = [
+    ["Certification", "2026", "Water Pollution Control Officer", "BNSP certification via PT Cendikia Azza C", "Certification in water pollution control responsibilities."],
+    ["Certification", "2026", "Air Pollution Control Officer", "BNSP certification via PT Cendikia Azza C", "Certification in air pollution control responsibilities."],
+    ["Training", "2026", "Electrical Safety Training", "Detech Corporation", "Training in occupational safety for electrical work."],
+    ["Certification", "2024", "PLC-Based Pneumatic System Installation", "BNSP certification", "Competency certification for installing PLC-controlled pneumatic systems."],
+    ["Practical experience", "2024", "Engineering Research and Development Internship", "PT Origin Wiracipta Lestari", "Engineering research and development internship work."],
+    ["Practical experience", "2023", "Independent Study in Artificial Intelligence", "PT Orbit Ventura Academy", "Independent study in artificial intelligence."],
+    ["Practical experience", "2023", "Laboratory Assistant", "Universitas Sultan Ageng Tirtayasa", "Practical experience supporting laboratory instruction."],
+    ["Training", "", "PLC-Based Electrical Controls and Pneumatics", "BBPVP Serang", "Training in PLC-based electrical control and pneumatic systems."],
+];
 
 const book = document.querySelector('.certificate-book');
+const cover = book.querySelector('.certificate-cover');
+const spread = book.querySelector('.certificate-spread');
 const leaf = book.querySelector('.certificate-leaf');
-const leafMeta = leaf.querySelector('.certificate-leaf-meta');
-const leafTitle = leaf.querySelector('.certificate-leaf-title');
-const leafProvider = leaf.querySelector('.certificate-leaf-provider');
-const leafDescription = leaf.querySelector('.certificate-leaf-description');
-const pageNumber = book.querySelector('.certificate-page-number');
-const bookIcon = book.querySelector('.certificate-book-art i');
-const icons = { certification: 'fa-award', training: 'fa-tools', practice: 'fa-clipboard-list' };
-const entries = Array.from(document.querySelectorAll('.certificate-register .certificate'), card => ({
-    type: card.querySelector('.credential-type').textContent,
-    year: card.closest('.certificate-chapter').querySelector('time')?.textContent,
-    title: card.querySelector('h2').textContent,
-    provider: card.querySelector('p').textContent,
-    description: card.dataset.description,
-    category: card.dataset.category,
-}));
+const turn = book.querySelector('.certificate-page-turn');
+const meta = leaf.querySelector('.certificate-leaf-meta');
+const title = leaf.querySelector('.certificate-leaf-title');
+const provider = leaf.querySelector('.certificate-leaf-provider');
+const description = leaf.querySelector('.certificate-leaf-description');
+const number = leaf.querySelector('.certificate-page-number');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
 let flip;
 
-function renderPage() {
-    const entry = entries[current];
-    leafMeta.textContent = [entry.type, entry.year].filter(Boolean).join(' · ');
-    leafTitle.textContent = entry.title;
-    leafProvider.textContent = entry.provider;
-    leafDescription.textContent = entry.description;
-    bookIcon.className = `fas ${icons[entry.category]}`;
-    pageNumber.textContent = `Page ${current + 1} of ${entries.length}`;
+function renderPage(direction) {
+    const [type, year, name, issuer, summary] = entries[current];
+    meta.textContent = year ? `${type} · ${year}` : type;
+    title.textContent = name;
+    provider.textContent = issuer;
+    description.textContent = summary;
+    number.textContent = `Page ${current + 1} of ${entries.length}`;
+
+    flip?.cancel();
+    if (!reducedMotion.matches && document.documentElement.dataset.motion !== 'off') {
+        flip = leaf.animate([
+            { transform: `perspective(920px) translateX(${direction * 16}%) rotateY(${direction * -52}deg)`, opacity: .55 },
+            { transform: 'perspective(920px) translateX(0) rotateY(0)', opacity: 1 },
+        ], { duration: 460, easing: 'cubic-bezier(.2,.74,.28,1)' });
+    }
 }
 
 function turnPage(direction) {
     current = (current + direction + entries.length) % entries.length;
-    renderPage();
-    flip?.cancel();
-    if (!reducedMotion.matches) {
-        flip = leaf.animate([
-            { transform: `perspective(850px) rotateY(${direction * -50}deg)`, opacity: .65 },
-            { transform: 'perspective(850px) rotateY(0deg)', opacity: 1 },
-        ], { duration: 430, easing: 'cubic-bezier(.2,.7,.25,1)' });
-    }
+    renderPage(direction);
 }
 
-if (entries.length) {
-    renderPage();
-    book.hidden = false;
-    if (window.location.hash === '#certificate-book') book.scrollIntoView();
-    book.addEventListener('click', event => {
-        const button = event.target.closest('button[data-turn]');
-        if (button) turnPage(Number(button.dataset.turn));
-    });
-    book.addEventListener('keydown', event => {
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-            event.preventDefault();
-            turnPage(event.key === 'ArrowLeft' ? -1 : 1);
-        }
-    });
-}
+cover.addEventListener('click', () => {
+    cover.setAttribute('aria-expanded', 'true');
+    cover.hidden = true;
+    spread.hidden = false;
+    renderPage(1);
+    turn.focus({ preventScroll: true });
+});
+turn.addEventListener('click', () => turnPage(1));
+turn.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        turnPage(event.key === 'ArrowLeft' ? -1 : 1);
+    } else if (event.key === 'Escape') {
+        flip?.cancel();
+        spread.hidden = true;
+        cover.hidden = false;
+        cover.setAttribute('aria-expanded', 'false');
+        cover.focus({ preventScroll: true });
+    }
+});
