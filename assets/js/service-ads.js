@@ -2,10 +2,10 @@ import { isMotionEnabled } from './interactions.js?v=20';
 
 const serviceImages = new URL('../images/services/', import.meta.url);
 const services = [
-    { name: 'Damaged Phone Purchases', description: 'Phones with or without a box, including faulty phones and devices beyond repair.', icon: 'fa-mobile-alt', color: 'teal' },
-    { name: 'PCB Schematic Design', description: 'Circuit schematics for prototypes and custom electronics.', icon: 'fa-project-diagram', color: 'indigo' },
-    { name: 'Control Panel Assembly', description: 'Panel assembly and wiring for electrical and automation projects.', icon: 'fa-server', color: 'amber' },
-    { name: 'Embedded Systems Development', description: 'Microcontroller programming and embedded system development.', icon: 'fa-microchip', color: 'blue' },
+    { name: 'Damaged Phone Purchases', description: 'Phones with or without a box, including faulty phones and devices beyond repair.', icon: 'fa-mobile-alt', color: 'teal', image: 'damaged-phone-purchases.webp' },
+    { name: 'PCB Schematic Design', description: 'Circuit schematics for prototypes and custom electronics.', icon: 'fa-project-diagram', color: 'indigo', image: 'pcb-schematic-design.webp' },
+    { name: 'Control Panel Assembly', description: 'Panel assembly and wiring for electrical and automation projects.', icon: 'fa-server', color: 'amber', image: 'control-panel-assembly.webp' },
+    { name: 'Embedded Systems Development', description: 'Microcontroller programming and embedded system development.', icon: 'fa-microchip', color: 'blue', image: 'embedded-systems-development.webp' },
 ];
 
 function createVisual(service) {

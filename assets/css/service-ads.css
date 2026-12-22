@@ -10,7 +10,7 @@
 .service-stage { display: grid; }
 .service-slide {
   display: grid;
-  grid-template-rows: minmax(15.5rem, 1fr) auto;
+  grid-template-rows: auto 1fr;
 }
 .service-slide[hidden],
 .service-play[hidden] { display: none; }
@@ -25,6 +25,7 @@
     var(--ad-color, #166b64);
   color: #fff;
 }
+.service-slide .service-art { aspect-ratio: 16 / 9; }
 .service-art[data-color="indigo"] { --ad-color: #384b8e; }
 .service-art[data-color="amber"] { --ad-color: #93532f; }
 .service-art[data-color="blue"] { --ad-color: #215b83; }
@@ -141,8 +142,7 @@
   background: #fff;
 }
 .service-offer-list .service-art {
-  min-height: 4rem;
-  height: clamp(4rem, 14vw, 6rem);
+  aspect-ratio: 16 / 9;
 }
 .service-offer-list .service-art i { font-size: 1.85rem; }
 .service-offer-list li > span {
