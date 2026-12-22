@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../assets/css/palette.css?v=21">
     <link rel="stylesheet" href="../assets/css/site-chrome.css?v=22">
-    <link rel="stylesheet" href="../assets/css/certificates.css?v=24">
+    <link rel="stylesheet" href="../assets/css/certificates.css?v=26">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <meta name="description" content="Professional certifications, technical training, and practical credentials earned by Ghozi Yusuf Matdoan.">
@@ -48,14 +48,24 @@
       <span>Certification Gallery</span>
     </button>
     <div class="certificate-spread" id="certificate-spread" hidden>
-      <div class="certificate-book-art" aria-hidden="true"><i class="fas fa-award"></i></div>
       <div class="certificate-leaf" aria-live="polite" aria-atomic="true">
-        <p class="certificate-leaf-meta"></p>
         <h2 class="certificate-leaf-title"></h2>
-        <p class="certificate-leaf-provider"></p>
-        <p class="certificate-leaf-description"></p>
-        <p class="certificate-page-number"></p>
+        <p class="certificate-leaf-meta"></p>
+        <dl class="certificate-facts">
+          <div><dt>Issuer</dt><dd class="certificate-leaf-provider"></dd></div>
+          <div><dt>Year</dt><dd class="certificate-leaf-year"></dd></div>
+        </dl>
       </div>
+      <figure class="certificate-photo">
+        <img hidden alt="">
+        <div class="certificate-photo-placeholder">
+          <i class="far fa-image" aria-hidden="true"></i>
+          <span>Certificate image pending</span>
+        </div>
+        <div class="certificate-photo-footer">
+          <p class="certificate-page-number"></p>
+        </div>
+      </figure>
       <button class="certificate-page-turn" type="button" aria-label="Turn to the next certificate">
         <span aria-hidden="true">Next page <i class="fas fa-chevron-right"></i></span>
       </button>
@@ -76,7 +86,7 @@
 
 <script src="../assets/js/navigation.js?v=20" defer></script>
 
-<script src="./script.js?v=24" defer></script>
+<script src="./script.js?v=26" defer></script>
 
 </body>
 </html>

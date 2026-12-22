@@ -7,8 +7,7 @@ const skillFilterStatus = document.querySelector('#skillFilterStatus');
 const projectsContainer = document.querySelector('#work .box-container');
 const form = document.querySelector('#contact-form');
 const contactStatus = document.querySelector('#contact-status');
-const contactVisual = document.querySelector('.contact-visual');
-const contactLayout = contactVisual.closest('.contact-layout');
+const contactLayout = document.querySelector('.contact-layout');
 
 function initializeAboutGallery(gallery) {
     const stack = gallery.querySelector('.about-photo-stack');
@@ -152,19 +151,9 @@ readJson('./projects/projects.json?v=20')
     .catch(() => { projectsContainer.textContent = 'Projects are currently unavailable. Please try again later.'; });
 
 if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-            if (entry.target === contactVisual) {
-                contactVisual.toggleAttribute('data-visible', entry.isIntersecting);
-            } else {
-                document.body.classList.toggle('contact-in-view', entry.isIntersecting);
-            }
-        }
-    });
-    observer.observe(contactVisual);
-    observer.observe(contactLayout);
-} else {
-    contactVisual.setAttribute('data-visible', '');
+    new IntersectionObserver(([entry]) => {
+        document.body.classList.toggle('contact-in-view', entry.isIntersecting);
+    }).observe(contactLayout);
 }
 
 let emailLibrary;
