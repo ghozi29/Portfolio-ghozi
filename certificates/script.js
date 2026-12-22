@@ -9,6 +9,7 @@ const entries = [
     { name: 'Laboratory Assistant', status: 'Practical Experience', issuer: 'Universitas Sultan Ageng Tirtayasa', year: '2023' },
 ];
 
+const sampleImage = 'sample-certificate.webp';
 const certificateImages = new URL('../assets/images/certificates/', document.currentScript.src);
 const book = document.querySelector('.certificate-book');
 const cover = book.querySelector('.certificate-cover');
@@ -23,6 +24,7 @@ const year = leaf.querySelector('.certificate-leaf-year');
 const image = photo.querySelector('img');
 const placeholder = photo.querySelector('.certificate-photo-placeholder');
 const number = photo.querySelector('.certificate-page-number');
+const sampleLabel = photo.querySelector('.certificate-sample-label');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
 let activeSheet;
@@ -34,19 +36,17 @@ function renderPage() {
     provider.textContent = entry.issuer;
     year.textContent = entry.year || 'Pending confirmation';
     number.textContent = `${current + 1} / ${entries.length}`;
-    image.hidden = !entry.image;
-    placeholder.hidden = Boolean(entry.image);
-    if (entry.image) {
-        image.src = new URL(entry.image, certificateImages);
-        image.alt = `${entry.name} certificate`;
-    } else {
-        image.removeAttribute('src');
-        image.alt = '';
-    }
+    const imageUrl = new URL(entry.image || sampleImage, certificateImages).href;
+    image.alt = entry.image ? `${entry.name} certificate` : 'Sample certificate template';
+    sampleLabel.hidden = Boolean(entry.image);
+    placeholder.hidden = true;
+    image.hidden = false;
+    if (image.src !== imageUrl) image.src = imageUrl;
 }
 
 image.addEventListener('error', () => {
     image.hidden = true;
+    sampleLabel.hidden = true;
     placeholder.hidden = false;
 });
 
