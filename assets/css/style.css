@@ -615,9 +615,9 @@ html[data-motion="on"] .skill-list li:active img {
   max-width: 96rem;
   margin: 2rem auto 0;
   overflow: hidden;
-  border: 1px solid #efbe20;
+  border: 1px solid #ce760b;
   border-radius: 1.2rem;
-  background: var(--portfolio-yellow);
+  background: linear-gradient(120deg, #f68c09, #ffb74a);
   box-shadow: 0 14px 35px rgb(49 28 81 / 9%);
 }
 .degree-photo {
@@ -740,82 +740,6 @@ html[data-motion="on"] .skill-list li:active img {
   max-width: 98rem;
   margin: 1.7rem auto 0;
 }
-.contact-visual {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--portfolio-border);
-  border-radius: 1.15rem;
-  background: #eee5fb;
-}
-.contact-visual img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.contact-service-screen {
-  position: absolute;
-  inset: 1rem 1rem auto auto;
-  width: min(calc(100% - 2rem), 24rem);
-  padding: .9rem 1.05rem;
-  border: 1px solid #bb98f2;
-  border-radius: .7rem;
-  background: rgb(35 21 61 / 96%);
-  color: #fff6ca;
-  box-shadow: 0 0 0 .25rem rgb(195 163 247 / 25%), 0 5px 22px rgb(37 15 70 / 32%);
-}
-.contact-service-screen h3 {
-  margin-bottom: .48rem;
-  color: #ffea59;
-  font-size: 1.45rem;
-  line-height: 1.2;
-}
-.contact-service-screen ol {
-  display: grid;
-  gap: .18rem;
-  padding-inline-start: 2.45ch;
-  list-style: decimal;
-  font: 600 clamp(1.1rem, 2.4vw, 1.25rem)/1.35 "Courier New", monospace;
-}
-.contact-service-screen li span {
-  display: inline-block;
-}
-.contact-service-screen li::marker { color: #ffea59; }
-
-html[data-motion="on"] .contact-visual[data-visible] .contact-service-screen li span {
-  animation: var(--service-line) 7s steps(var(--letters), end) infinite;
-}
-
-.contact-service-screen li:nth-child(1) { --service-line: type-service-first; --letters: 20; }
-.contact-service-screen li:nth-child(2) { --service-line: type-service-second; --letters: 10; }
-.contact-service-screen li:nth-child(3) { --service-line: type-service-third; --letters: 22; }
-.contact-service-screen li:nth-child(4) { --service-line: type-service-fourth; --letters: 20; }
-
-@keyframes type-service-first {
-  0% { clip-path: inset(0 100% 0 0); }
-  15%, 100% { clip-path: inset(0); }
-}
-@keyframes type-service-second {
-  0%, 16% { clip-path: inset(0 100% 0 0); }
-  25%, 100% { clip-path: inset(0); }
-}
-@keyframes type-service-third {
-  0%, 26% { clip-path: inset(0 100% 0 0); }
-  42%, 100% { clip-path: inset(0); }
-}
-@keyframes type-service-fourth {
-  0%, 43% { clip-path: inset(0 100% 0 0); }
-  58%, 100% { clip-path: inset(0); }
-}
-html[data-motion="on"] .contact-visual[data-visible] img {
-  animation: contact-image-drift 8s ease-in-out infinite alternate;
-}
-@keyframes contact-image-drift {
-  to { transform: scale(1.035); }
-}
 .contact-form {
   min-width: 0;
   padding: clamp(1.4rem, 2.4vw, 2.15rem);
@@ -915,9 +839,7 @@ html[data-motion="on"] .contact-visual[data-visible] img {
 
 @media (max-width: 760px) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
-  .contact-visual { min-height: 0; aspect-ratio: 1.65; }
-  .contact-visual img { object-position: center 39%; }
-  .contact-in-view :is(.phone-buy-banner, #scroll-top) { visibility: hidden; }
+  .contact-in-view :is(#scroll-top, .service-bubble) { visibility: hidden; }
 }
 
 @media (max-width: 400px) {
@@ -965,42 +887,6 @@ html[data-motion="on"] .contact-visual[data-visible] img {
   top: calc(100% - 12rem);
 }
 /* scroll top ends */
-
-.phone-buy-banner {
-  position: fixed;
-  right: clamp(.85rem, 2vw, 2rem);
-  bottom: max(1.2rem, env(safe-area-inset-bottom));
-  z-index: 999;
-  display: flex;
-  min-height: 47px;
-  max-width: calc(100vw - 5.5rem);
-  align-items: center;
-  gap: .7rem;
-  padding: .38rem .95rem .38rem .4rem;
-  border: 1px solid #ffed7e;
-  border-radius: 3rem;
-  background: var(--portfolio-yellow);
-  color: #34204c;
-  font-size: clamp(1.2rem, 3.3vw, 1.45rem);
-  font-weight: 700;
-  line-height: 1.2;
-  box-shadow: 0 8px 22px rgb(46 26 69 / 22%);
-}
-.phone-buy-banner:hover { background: #ffed68; }
-.phone-buy-banner:focus-visible {
-  outline: 2px solid var(--portfolio-purple-dark);
-  outline-offset: 3px;
-}
-.phone-buy-icon {
-  display: grid;
-  flex: none;
-  width: 3.35rem;
-  height: 3.35rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--portfolio-purple-dark);
-  color: #fff;
-}
 
 #contact-status {
   margin-top: 1rem;

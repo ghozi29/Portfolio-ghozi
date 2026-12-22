@@ -1,73 +1,88 @@
 const entries = [
-    ["Certification", "2026", "Water Pollution Control Officer", "BNSP certification via PT Cendikia Azza C", "Certification in water pollution control responsibilities."],
-    ["Certification", "2026", "Air Pollution Control Officer", "BNSP certification via PT Cendikia Azza C", "Certification in air pollution control responsibilities."],
-    ["Training", "2026", "Electrical Safety Training", "Detech Corporation", "Training in occupational safety for electrical work."],
-    ["Certification", "2024", "PLC-Based Pneumatic System Installation", "BNSP certification", "Competency certification for installing PLC-controlled pneumatic systems."],
-    ["Practical experience", "2024", "Engineering Research and Development Internship", "PT Origin Wiracipta Lestari", "Engineering research and development internship work."],
-    ["Practical experience", "2023", "Independent Study in Artificial Intelligence", "PT Orbit Ventura Academy", "Independent study in artificial intelligence."],
-    ["Practical experience", "2023", "Laboratory Assistant", "Universitas Sultan Ageng Tirtayasa", "Practical experience supporting laboratory instruction."],
-    ["Training", "", "PLC-Based Electrical Controls and Pneumatics", "BBPVP Serang", "Training in PLC-based electrical control and pneumatic systems."],
+    { name: 'Water Pollution Control Officer (PPPA)', status: 'BNSP Certificate', issuer: 'BNSP via PT Cendikia Azza C', year: '2026' },
+    { name: 'Air Pollution Control Officer (PPPU)', status: 'BNSP Certificate', issuer: 'BNSP via PT Cendikia Azza C', year: '2026' },
+    { name: 'Operation of PLC-Based Electrical and Pneumatic Equipment', status: 'BNSP Certificate', issuer: 'BNSP' },
+    { name: 'Programmable Logic Controller (PLC) Training', status: 'Training Certificate', issuer: 'BLK Serang', year: '2025' },
+    { name: 'Electrical Safety Training', status: 'Training Certificate', issuer: 'Detech Corporation', year: '2026' },
+    { name: 'Engineering Research and Development Internship', status: 'Practical Experience', issuer: 'PT Origin Wiracipta Lestari', year: '2024' },
+    { name: 'Independent Study in Artificial Intelligence', status: 'Practical Experience', issuer: 'PT Orbit Ventura Academy', year: '2023' },
+    { name: 'Laboratory Assistant', status: 'Practical Experience', issuer: 'Universitas Sultan Ageng Tirtayasa', year: '2023' },
 ];
 
+const sampleImage = 'sample-certificate.webp';
+const certificateImages = new URL('../assets/images/certificates/', document.currentScript.src);
 const book = document.querySelector('.certificate-book');
 const cover = book.querySelector('.certificate-cover');
 const spread = book.querySelector('.certificate-spread');
 const leaf = book.querySelector('.certificate-leaf');
+const photo = book.querySelector('.certificate-photo');
 const turn = book.querySelector('.certificate-page-turn');
-const meta = leaf.querySelector('.certificate-leaf-meta');
 const title = leaf.querySelector('.certificate-leaf-title');
+const meta = leaf.querySelector('.certificate-leaf-meta');
 const provider = leaf.querySelector('.certificate-leaf-provider');
-const description = leaf.querySelector('.certificate-leaf-description');
-const number = leaf.querySelector('.certificate-page-number');
+const year = leaf.querySelector('.certificate-leaf-year');
+const image = photo.querySelector('img');
+const placeholder = photo.querySelector('.certificate-photo-placeholder');
+const number = photo.querySelector('.certificate-page-number');
+const sampleLabel = photo.querySelector('.certificate-sample-label');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
 let activeSheet;
 
 function renderPage() {
-    const [type, year, name, issuer, summary] = entries[current];
-    meta.textContent = year ? `${type} · ${year}` : type;
-    title.textContent = name;
-    provider.textContent = issuer;
-    description.textContent = summary;
-    number.textContent = `Page ${current + 1} of ${entries.length}`;
+    const entry = entries[current];
+    title.textContent = entry.name;
+    meta.textContent = entry.status;
+    provider.textContent = entry.issuer;
+    year.textContent = entry.year || 'Pending confirmation';
+    number.textContent = `${current + 1} / ${entries.length}`;
+    const imageUrl = new URL(entry.image || sampleImage, certificateImages).href;
+    image.alt = entry.image ? `${entry.name} certificate` : 'Sample certificate template';
+    sampleLabel.hidden = Boolean(entry.image);
+    placeholder.hidden = true;
+    image.hidden = false;
+    if (image.src !== imageUrl) image.src = imageUrl;
 }
 
-function animateOutgoingPage(direction) {
-    if (reducedMotion.matches || document.documentElement.dataset.motion === 'off') return;
+image.addEventListener('error', () => {
+    image.hidden = true;
+    sampleLabel.hidden = true;
+    placeholder.hidden = false;
+});
 
+function animatePageTurn(direction, front) {
     const sheet = document.createElement('div');
     sheet.className = 'certificate-turn-sheet';
     sheet.setAttribute('aria-hidden', 'true');
-    sheet.style.transformOrigin = direction > 0 ? 'left center' : 'right center';
+    sheet.dataset.direction = direction > 0 ? 'forward' : 'back';
+    const back = (direction > 0 ? leaf : photo).cloneNode(true);
 
-    const front = leaf.cloneNode(true);
-    front.removeAttribute('aria-live');
     front.classList.add('certificate-turn-front');
-    const back = document.createElement('div');
-    back.className = 'certificate-turn-back';
+    back.classList.add('certificate-turn-back');
     sheet.append(front, back);
     spread.append(sheet);
 
     const animation = sheet.animate([
-        { transform: 'rotateY(0deg) translateZ(1px)' },
-        { transform: `rotateY(${direction * -100}deg) translateZ(12px)`, offset: .62 },
-        { transform: `rotateY(${direction * -175}deg)`, opacity: 0 },
-    ], { duration: 610, easing: 'cubic-bezier(.27,.28,.28,1)' });
-
-    activeSheet = { sheet, animation };
-    function removeSheet() {
+        { transform: 'rotateY(0deg)' },
+        { transform: `rotateY(${direction * -88}deg) translateZ(12px)`, offset: .51 },
+        { transform: `rotateY(${direction * -180}deg)` },
+    ], { duration: 640, easing: 'cubic-bezier(.28,.55,.28,1)' });
+    activeSheet = animation;
+    function finish() {
         sheet.remove();
-        if (activeSheet?.sheet === sheet) activeSheet = undefined;
+        if (activeSheet === animation) activeSheet = undefined;
     }
-    animation.finished.then(removeSheet, removeSheet);
+    animation.finished.then(finish, finish);
 }
 
 function turnPage(direction) {
     if (activeSheet) return;
 
-    animateOutgoingPage(direction);
+    const animate = !reducedMotion.matches && document.documentElement.dataset.motion !== 'off';
+    const previousPage = animate ? (direction > 0 ? photo : leaf).cloneNode(true) : null;
     current = (current + direction + entries.length) % entries.length;
     renderPage();
+    if (previousPage) animatePageTurn(direction, previousPage);
 }
 
 cover.addEventListener('click', () => {
@@ -83,7 +98,7 @@ turn.addEventListener('keydown', event => {
         event.preventDefault();
         turnPage(event.key === 'ArrowLeft' ? -1 : 1);
     } else if (event.key === 'Escape') {
-        activeSheet?.animation.cancel();
+        activeSheet?.cancel();
         spread.hidden = true;
         cover.hidden = false;
         cover.setAttribute('aria-expanded', 'false');

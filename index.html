@@ -9,8 +9,9 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./assets/css/palette.css?v=21">
     <link rel="stylesheet" href="./assets/css/site-chrome.css?v=22">
-    <link rel="stylesheet" href="./assets/css/style.css?v=24">
-    <link rel="stylesheet" href="./assets/css/certificates.css?v=24">
+    <link rel="stylesheet" href="./assets/css/style.css?v=26">
+    <link rel="stylesheet" href="./assets/css/certificates.css?v=28">
+    <link rel="stylesheet" href="./assets/css/service-ads.css?v=27">
     <link rel="stylesheet" href="./assets/css/project-cards.css?v=13">
     <link rel="stylesheet" href="./assets/css/interactions.css?v=9">
     <link rel="stylesheet" href="./assets/css/experience.css?v=21">
@@ -245,14 +246,25 @@
       <span>Certification Gallery</span>
     </button>
     <div class="certificate-spread" id="certificate-spread" hidden>
-      <div class="certificate-book-art" aria-hidden="true"><i class="fas fa-award"></i></div>
       <div class="certificate-leaf" aria-live="polite" aria-atomic="true">
-        <p class="certificate-leaf-meta"></p>
         <h3 class="certificate-leaf-title"></h3>
-        <p class="certificate-leaf-provider"></p>
-        <p class="certificate-leaf-description"></p>
-        <p class="certificate-page-number"></p>
+        <p class="certificate-leaf-meta"></p>
+        <dl class="certificate-facts">
+          <div><dt>Issuer</dt><dd class="certificate-leaf-provider"></dd></div>
+          <div><dt>Year</dt><dd class="certificate-leaf-year"></dd></div>
+        </dl>
       </div>
+      <figure class="certificate-photo">
+        <img hidden alt="">
+        <div class="certificate-photo-placeholder">
+          <i class="far fa-image" aria-hidden="true"></i>
+          <span>Certificate image pending</span>
+        </div>
+        <figcaption class="certificate-photo-footer">
+          <span class="certificate-sample-label" hidden>Sample certificate</span>
+          <span class="certificate-page-number"></span>
+        </figcaption>
+      </figure>
       <button class="certificate-page-turn" type="button" aria-label="Turn to the next certificate">
         <span aria-hidden="true">Next page <i class="fas fa-chevron-right"></i></span>
       </button>
@@ -265,18 +277,9 @@
 <section class="contact" id="contact">
   <h2 class="heading" id="contact-heading">Get in <span>touch</span></h2>
   <div class="contact-layout">
-    <div class="contact-visual">
-      <img src="./assets/images/contact-technician-illustration.webp" width="960" height="720"
-           loading="lazy" decoding="async" alt="">
-      <div class="contact-service-screen">
-        <h3>Services</h3>
-        <ol>
-          <li><span>I buy damaged phones</span></li>
-          <li><span>PCB design</span></li>
-          <li><span>Control panel assembly</span></li>
-          <li><span>Programming services</span></li>
-        </ol>
-      </div>
+    <div class="service-gallery service-gallery--contact" role="region" aria-label="Featured services">
+      <div class="service-stage"></div>
+      <noscript><p class="service-fallback">Damaged phone purchases, PCB schematic design, control panel assembly, and embedded systems development.</p></noscript>
     </div>
     <form id="contact-form" class="contact-form" aria-labelledby="contact-heading">
       <div class="contact-fields">
@@ -322,13 +325,19 @@
   </address>
 </footer>
 
-<a class="phone-buy-banner" href="https://wa.me/6285776254687?text=Halo%2C%20saya%20ingin%20menawarkan%20HP%20rusak%20untuk%20dijual.%20Bisa%20saya%20kirim%20detailnya%3F"
-   lang="id" aria-label="Menerima HP rusak. Tawarkan HP Anda lewat WhatsApp."
-   target="_blank" rel="noopener noreferrer">
-  <span class="phone-buy-icon" aria-hidden="true"><i class="fas fa-mobile-alt"></i></span>
-  <span>Menerima HP rusak</span>
-  <i class="fas fa-arrow-right" aria-hidden="true"></i>
-</a>
+<button class="service-bubble" type="button" popovertarget="service-popover">
+  <i class="fas fa-bullhorn" aria-hidden="true"></i>
+  <span>Service offers</span>
+</button>
+
+<div class="service-popover" id="service-popover" popover="auto" role="dialog" aria-labelledby="service-popover-title">
+  <button class="service-popover-close" type="button" popovertarget="service-popover" popovertargetaction="hide" aria-label="Close service offers" autofocus>×</button>
+  <h2 id="service-popover-title">Service offers</h2>
+  <ul class="service-offer-list"></ul>
+  <a class="service-whatsapp" href="https://wa.me/6285776254687" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
+  </a>
+</div>
 
 <!-- scroll top btn -->
 <a href="#home" aria-label="Back to top" class="fas fa-angle-up" id="scroll-top"></a>
@@ -337,11 +346,13 @@
 
 <script src="./assets/js/navigation.js?v=20" defer></script>
 <script type="module" src="./assets/js/app.js?v=21"></script>
-<script type="module" src="./assets/js/script.js?v=21"></script>
+<script type="module" src="./assets/js/script.js?v=26"></script>
 
 <script type="module" src="./assets/js/experience.js?v=21"></script>
 
-<script src="./certificates/script.js?v=24" defer></script>
+<script src="./certificates/script.js?v=28" defer></script>
+
+<script type="module" src="./assets/js/service-ads.js?v=27"></script>
 
 </body>
 </html>
